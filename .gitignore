@@ -1,0 +1,19 @@
+# Backups and temporary files
+*BACKUP*
+scratch/
+*.tmp
+*.log
+*.bak
+
+# QA / inspection outputs
+prerelease_qa_*
+fase*
+plan_inspect_*
+check_*
+*_qa.jpg
+*_qa.png
+
+# OS / editor artifacts
+.DS_Store
+Thumbs.db
+desktop.ini
