@@ -5,23 +5,41 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Buen Sitio Arquitectura y Comercialización | Diseño BIM, 3D y obras de autor</title>
   <meta name="description" content="Estudio de arquitectura, visualización BIM e interactiva 3D y comercialización de proyectos únicos en Colombia y el exterior. Desde un simple trazo a lápiz hasta una realidad tangible.">
+  <link rel="canonical" href="https://0santiagomoreno.github.io/Proyecto-Buen-Sitio/">
+  <meta property="og:url" content="https://0santiagomoreno.github.io/Proyecto-Buen-Sitio/">
   <meta property="og:title" content="Buen Sitio Arquitectura y Comercialización">
   <meta property="og:description" content="Desde un simple trazo a lápiz hasta una realidad tangible. Explora maquetas 3D, diseño BIM y oportunidades inmobiliarias.">
-  <meta property="og:image" content="./assets/charta-enhanced.webp">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_CO">
+  <meta property="og:image" content="https://0santiagomoreno.github.io/Proyecto-Buen-Sitio/assets/charta-enhanced.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Buen Sitio Arquitectura y Comercialización">
+  <meta name="twitter:description" content="Desde un simple trazo a lápiz hasta una realidad tangible. Explora maquetas 3D, diseño BIM y oportunidades inmobiliarias.">
+  <meta name="twitter:image" content="https://0santiagomoreno.github.io/Proyecto-Buen-Sitio/assets/charta-enhanced.webp">
+  <meta name="theme-color" content="#000000">
   <link rel="icon" type="image/png" href="./assets/favicon-pin.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ArchitecturalFirm",
+    "name": "Buen Sitio Arquitectura y Comercialización",
+    "url": "https://0santiagomoreno.github.io/Proyecto-Buen-Sitio/",
+    "description": "Estudio de arquitectura, visualización BIM e interactiva 3D y comercialización de proyectos únicos en Colombia y el exterior.",
+    "email": "arq.navas79@gmail.com",
+    "telephone": "+573103553572",
+    "areaServed": "Colombia"
+  }
+  </script>
 
-  <!-- Single Primary Typeface: Manrope + Technical Mono: Geist Mono -->
+  <!-- Single Primary Typeface: Manrope + Technical Mono: Geist Mono (non-blocking) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet"></noscript>
 
-  <!-- Phosphor Icons -->
-  <script src="https://unpkg.com/@phosphor-icons/web@2.1.2/src/index.js"></script>
-
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <script src="./src/config/tailwind.config.js"></script>
-
+  <!-- Shared design tokens + precompiled Tailwind CSS (zero runtime CDN) -->
+  <link rel="stylesheet" href="./src/styles/tokens.css">
+  <link rel="stylesheet" href="./src/styles/tailwind.min.css">
   <link rel="stylesheet" href="./src/styles/main.css">
 </head>
 <body class="bg-obsidian text-white selection:bg-accent selection:text-black">
@@ -35,31 +53,31 @@
     <nav id="site-nav" aria-label="Navegación principal" class="pointer-events-auto mt-6 mx-auto w-max max-w-full rounded-full bg-charcoal/90 backdrop-blur-2xl border border-white/10 px-4 py-2 flex items-center gap-4 sm:gap-6">
 
       <!-- Official Brand Logo -->
-      <a href="#inicio" class="flex items-center pl-1 pr-1 shrink-0 transition-opacity duration-500 ease-fluid hover:opacity-85" aria-label="Buen Sitio, inicio">
-        <img src="./assets/logo-dark.png" alt="Buen Sitio" class="h-6 sm:h-7 w-auto block">
+      <a href="#inicio" class="flex items-center min-h-[36px] pl-1 pr-1 shrink-0 transition-opacity duration-500 ease-fluid hover:opacity-85" aria-label="Buen Sitio, inicio">
+        <img src="./assets/logo-dark.webp" alt="Buen Sitio" class="h-6 sm:h-7 w-auto block" width="640" height="121" decoding="async">
       </a>
 
       <!-- Desktop Links -->
       <div class="hidden lg:flex items-center gap-6 text-sm text-neutral-300">
-        <a href="./showroom/index.html" class="text-accent hover:text-white transition-colors duration-500 ease-fluid font-medium">Showroom 360°</a>
-        <a href="#estudio" class="hover:text-white transition-colors duration-500 ease-fluid">Estudio 3D</a>
-        <a href="#proceso" class="hover:text-white transition-colors duration-500 ease-fluid">Proceso</a>
-        <a href="#obras" class="hover:text-white transition-colors duration-500 ease-fluid">Obras</a>
-        <a href="#catalogo" class="hover:text-white transition-colors duration-500 ease-fluid">Catálogo</a>
-        <a href="#inmuebles" class="hover:text-white transition-colors duration-500 ease-fluid">Inmuebles</a>
+        <a href="./showroom/index.html" class="inline-flex items-center min-h-[36px] text-accent hover:text-white transition-colors duration-500 ease-fluid font-medium">Showroom 360°</a>
+        <a href="#estudio" class="inline-flex items-center min-h-[36px] hover:text-white transition-colors duration-500 ease-fluid">Estudio 3D</a>
+        <a href="#proceso" class="inline-flex items-center min-h-[36px] hover:text-white transition-colors duration-500 ease-fluid">Proceso</a>
+        <a href="#obras" class="inline-flex items-center min-h-[36px] hover:text-white transition-colors duration-500 ease-fluid">Obras</a>
+        <a href="#catalogo" class="inline-flex items-center min-h-[36px] hover:text-white transition-colors duration-500 ease-fluid">Catálogo</a>
+        <a href="#inmuebles" class="inline-flex items-center min-h-[36px] hover:text-white transition-colors duration-500 ease-fluid">Inmuebles</a>
       </div>
 
       <!-- Primary Header CTA -->
       <div class="flex items-center gap-2 shrink-0">
-        <a href="#contacto" class="hidden sm:inline-flex items-center gap-2 rounded-full bg-accent text-obsidian px-4 py-2 text-sm font-semibold transition-all duration-700 ease-fluid hover:brightness-110 active:scale-[0.98]">
+        <a href="#contacto" class="hidden sm:inline-flex items-center gap-2 rounded-full bg-accent text-obsidian px-4 py-2 text-sm font-semibold transition-[background-color,border-color,color,opacity,transform] duration-500 ease-fluid hover:brightness-110 active:scale-[0.98]">
           <span>Contactar</span>
-          <i class="ph ph-arrow-up-right text-base"></i>
+          <svg aria-hidden="true" class="inline-block shrink-0 w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
         </a>
 
         <!-- Morphing Hamburger Button -->
         <button id="menu-toggle" aria-label="Abrir menú" aria-expanded="false" class="w-10 h-10 rounded-full bg-graphite border border-white/10 flex items-center justify-center relative transition-colors duration-500 ease-fluid hover:bg-slatearch active:scale-[0.96]">
-          <span id="ham-line-1" class="block w-4 h-[1.5px] bg-white absolute transition-all duration-700 ease-fluid -translate-y-1"></span>
-          <span id="ham-line-2" class="block w-4 h-[1.5px] bg-white absolute transition-all duration-700 ease-fluid translate-y-1"></span>
+          <span id="ham-line-1" class="block w-4 h-[1.5px] bg-white absolute transition-[background-color,border-color,color,opacity,transform] duration-500 ease-fluid -translate-y-1"></span>
+          <span id="ham-line-2" class="block w-4 h-[1.5px] bg-white absolute transition-[background-color,border-color,color,opacity,transform] duration-500 ease-fluid translate-y-1"></span>
         </button>
 
         <!-- Dismiss button visible only when revealed after scroll -->
@@ -77,19 +95,19 @@
   </button>
 
   <!-- FULLSCREEN FLUID MODAL MENU -->
-  <div id="fullscreen-menu" class="fixed inset-0 z-40 bg-black/90 backdrop-blur-3xl opacity-0 pointer-events-none transition-all duration-700 ease-fluid flex flex-col justify-between p-8 sm:p-16">
+  <div id="fullscreen-menu" class="fixed inset-0 z-40 bg-black/90 backdrop-blur-3xl opacity-0 pointer-events-none transition-[background-color,border-color,color,opacity,transform] duration-500 ease-fluid flex flex-col justify-between p-8 sm:p-16">
     <div class="max-w-3xl mx-auto w-full pt-20">
-      <img src="./assets/logo-dark.png" alt="Buen Sitio" class="h-8 sm:h-10 w-auto block mb-10">
-      <p class="font-mono text-xs uppercase tracking-widest text-neutral-500 mb-6">Navegación</p>
+      <img src="./assets/logo-dark.webp" alt="Buen Sitio" class="h-8 sm:h-10 w-auto block mb-10" width="640" height="121" decoding="async">
+      <p class="font-mono text-xs uppercase tracking-widest text-neutral-400 mb-6">Navegación</p>
       <div class="flex flex-col gap-4">
-        <a href="./showroom/index.html" class="menu-stagger translate-y-12 opacity-0 transition-all duration-700 ease-fluid delay-100 text-3xl sm:text-5xl font-medium tracking-tight text-accent hover:text-white">Showroom Virtual 360° / 3D</a>
-        <a href="#estudio" class="menu-stagger translate-y-12 opacity-0 transition-all duration-700 ease-fluid delay-100 text-3xl sm:text-5xl font-medium tracking-tight text-white hover:text-accent">Estudio interactivo 3D</a>
-        <a href="#proceso" class="menu-stagger translate-y-12 opacity-0 transition-all duration-700 ease-fluid delay-150 text-3xl sm:text-5xl font-medium tracking-tight text-white hover:text-accent">Del trazo a la realidad</a>
-        <a href="#obras" class="menu-stagger translate-y-12 opacity-0 transition-all duration-700 ease-fluid delay-200 text-3xl sm:text-5xl font-medium tracking-tight text-white hover:text-accent">Obras insignia</a>
-        <a href="#catalogo" class="menu-stagger translate-y-12 opacity-0 transition-all duration-700 ease-fluid delay-250 text-3xl sm:text-5xl font-medium tracking-tight text-white hover:text-accent">Catálogo arquitectónico</a>
-        <a href="#bim" class="menu-stagger translate-y-12 opacity-0 transition-all duration-700 ease-fluid delay-300 text-3xl sm:text-5xl font-medium tracking-tight text-white hover:text-accent">Metodología BIM</a>
-        <a href="#inmuebles" class="menu-stagger translate-y-12 opacity-0 transition-all duration-700 ease-fluid delay-300 text-3xl sm:text-5xl font-medium tracking-tight text-white hover:text-accent">Marketplace inmobiliario</a>
-        <a href="#contacto" class="menu-stagger translate-y-12 opacity-0 transition-all duration-700 ease-fluid delay-300 text-3xl sm:text-5xl font-medium tracking-tight text-accent hover:text-white">Contactar</a>
+        <a href="./showroom/index.html" class="menu-stagger translate-y-12 opacity-0 transition-[background-color,border-color,color,opacity,transform] duration-500 ease-fluid delay-100 text-3xl sm:text-5xl font-medium tracking-tight text-accent hover:text-white">Showroom Virtual 360° / 3D</a>
+        <a href="#estudio" class="menu-stagger translate-y-12 opacity-0 transition-[background-color,border-color,color,opacity,transform] duration-500 ease-fluid delay-100 text-3xl sm:text-5xl font-medium tracking-tight text-white hover:text-accent">Estudio interactivo 3D</a>
+        <a href="#proceso" class="menu-stagger translate-y-12 opacity-0 transition-[background-color,border-color,color,opacity,transform] duration-500 ease-fluid delay-150 text-3xl sm:text-5xl font-medium tracking-tight text-white hover:text-accent">Del trazo a la realidad</a>
+        <a href="#obras" class="menu-stagger translate-y-12 opacity-0 transition-[background-color,border-color,color,opacity,transform] duration-500 ease-fluid delay-200 text-3xl sm:text-5xl font-medium tracking-tight text-white hover:text-accent">Obras insignia</a>
+        <a href="#catalogo" class="menu-stagger translate-y-12 opacity-0 transition-[background-color,border-color,color,opacity,transform] duration-500 ease-fluid delay-250 text-3xl sm:text-5xl font-medium tracking-tight text-white hover:text-accent">Catálogo arquitectónico</a>
+        <a href="#bim" class="menu-stagger translate-y-12 opacity-0 transition-[background-color,border-color,color,opacity,transform] duration-500 ease-fluid delay-300 text-3xl sm:text-5xl font-medium tracking-tight text-white hover:text-accent">Metodología BIM</a>
+        <a href="#inmuebles" class="menu-stagger translate-y-12 opacity-0 transition-[background-color,border-color,color,opacity,transform] duration-500 ease-fluid delay-300 text-3xl sm:text-5xl font-medium tracking-tight text-white hover:text-accent">Marketplace inmobiliario</a>
+        <a href="#contacto" class="menu-stagger translate-y-12 opacity-0 transition-[background-color,border-color,color,opacity,transform] duration-500 ease-fluid delay-300 text-3xl sm:text-5xl font-medium tracking-tight text-accent hover:text-white">Contactar</a>
       </div>
     </div>
     <div class="max-w-3xl mx-auto w-full pt-8 border-t border-white/10 flex flex-col sm:flex-row justify-between gap-4 text-sm text-neutral-400">
@@ -117,8 +135,8 @@
 
             <!-- Dominant Official Brand Logo -->
             <div class="mb-6">
-              <img src="./assets/logo-dark.png" alt="Buen Sitio Arquitectura y Comercialización" class="h-12 sm:h-16 w-auto block">
-              <p class="font-mono text-xs tracking-widest uppercase text-neutral-500 mt-3">
+              <img src="./assets/logo-dark.webp" alt="Buen Sitio Arquitectura y Comercialización" class="h-12 sm:h-16 w-auto block" width="640" height="121" decoding="async">
+              <p class="font-mono text-xs tracking-widest uppercase text-neutral-400 mt-3">
                 Arquitectura y comercialización
               </p>
             </div>
@@ -135,12 +153,12 @@
 
             <!-- Single Primary CTA Above the Fold + Subtle Anchor -->
             <div class="flex flex-wrap items-center gap-4 mb-10">
-              <a href="#contacto" class="inline-flex items-center gap-3 rounded-xl bg-accent text-obsidian px-6 py-3 text-base font-semibold transition-all duration-700 ease-fluid hover:brightness-110 active:scale-[0.98]">
+              <a href="#contacto" class="inline-flex items-center gap-3 rounded-xl bg-accent text-obsidian px-6 py-3 text-base font-semibold transition-[background-color,border-color,color,opacity,transform] duration-500 ease-fluid hover:brightness-110 active:scale-[0.98]">
                 <span>Contactar</span>
-                <i class="ph ph-arrow-right text-lg"></i>
+                <svg aria-hidden="true" class="inline-block shrink-0 w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
               </a>
-              <a href="./showroom/index.html" class="inline-flex items-center gap-2 rounded-xl bg-charcoal border border-white/10 text-white px-5 py-3 text-base font-medium transition-all duration-700 ease-fluid hover:bg-graphite hover:border-white/25 active:scale-[0.98]">
-                <i class="ph ph-cube text-lg text-accent"></i>
+              <a href="./showroom/index.html" class="inline-flex items-center gap-2 rounded-xl bg-charcoal border border-white/10 text-white px-5 py-3 text-base font-medium transition-[background-color,border-color,color,opacity,transform] duration-500 ease-fluid hover:bg-graphite hover:border-white/25 active:scale-[0.98]">
+                <svg aria-hidden="true" class="inline-block shrink-0 w-[18px] h-[18px] text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3 7v10l9 5 9-5V7l-9-5z"/><path d="m3 7 9 5 9-5M12 12v10"/></svg>
                 <span>Showroom Virtual 360° / 3D</span>
               </a>
             </div>
@@ -148,15 +166,15 @@
             <div class="grid grid-cols-3 gap-4 pt-6 border-t border-white/10">
               <div>
                 <span class="block text-2xl sm:text-3xl font-semibold text-white">150+</span>
-                <span class="font-mono text-xs text-neutral-500">Parcelas en curso</span>
+                <span class="font-mono text-xs text-neutral-400">Parcelas en curso</span>
               </div>
               <div>
                 <span class="block text-2xl sm:text-3xl font-semibold text-white">1.600 m²</span>
-                <span class="font-mono text-xs text-neutral-500">Parque temático</span>
+                <span class="font-mono text-xs text-neutral-400">Parque temático</span>
               </div>
               <div>
                 <span class="block text-2xl sm:text-3xl font-semibold text-accent">BIM 3D</span>
-                <span class="font-mono text-xs text-neutral-500">Cobertura nacional</span>
+                <span class="font-mono text-xs text-neutral-400">Cobertura nacional</span>
               </div>
             </div>
           </div>
@@ -164,12 +182,14 @@
           <!-- Right Column: Enhanced Hero Render with Brand Seal -->
           <div class="lg:col-span-6">
             <div class="rounded-3xl bg-charcoal border border-white/10 p-2 sm:p-3">
-              <div class="relative rounded-2xl overflow-hidden bg-warmblack aspect-[4/3] sm:aspect-[16/11] border border-white/10 group cursor-pointer" onclick="openLightbox('./assets/charta-enhanced.webp', 'Chalet Charta — Render mejorado')">
-                <img src="./assets/charta-enhanced.webp" alt="Render mejorado del proyecto Chalet Charta en ladera" class="w-full h-full object-cover transition-transform duration-700 ease-fluid group-hover:scale-105">
+              <div class="relative rounded-2xl overflow-hidden bg-warmblack aspect-[4/3] sm:aspect-[16/11] border border-white/10 group">
+                <button type="button" onclick="openLightbox('./assets/charta-enhanced.webp', 'Chalet Charta — Render mejorado')" aria-label="Ampliar render de Chalet Charta" class="block w-full h-full cursor-pointer text-left">
+                  <img src="./assets/charta-enhanced.webp" srcset="./assets/charta-enhanced-720.webp 720w, ./assets/charta-enhanced.webp 1400w" sizes="(max-width: 1023px) 100vw, 50vw" alt="Render mejorado del proyecto Chalet Charta en ladera" width="1400" height="788" fetchpriority="high" decoding="async" class="w-full h-full object-cover transition-transform duration-700 ease-fluid group-hover:scale-105">
+                </button>
 
                 <!-- Top Brand Watermark Badge -->
-                <div class="absolute top-4 left-4 rounded-full bg-obsidian/80 backdrop-blur-xl border border-white/15 px-4 py-2 flex items-center gap-3">
-                  <img src="./assets/logo-dark.png" alt="Buen Sitio" class="h-4 w-auto block">
+                <div class="pointer-events-none absolute top-4 left-4 rounded-full bg-obsidian/80 backdrop-blur-xl border border-white/15 px-4 py-2 flex items-center gap-3">
+                  <img src="./assets/logo-dark.webp" alt="Buen Sitio" width="640" height="121" decoding="async" class="h-4 w-auto block">
                 </div>
 
                 <!-- Bottom Info Strip -->
@@ -178,8 +198,8 @@
                     <p class="font-mono text-xs text-accent">Chalet Charta · Santander</p>
                     <p class="text-sm font-medium text-white">Render mejorado a partir del original</p>
                   </div>
-                  <button type="button" onclick="event.stopPropagation(); jumpToStudio('charta')" class="shrink-0 inline-flex items-center gap-2 rounded-lg bg-white text-obsidian px-4 py-2 text-sm font-semibold transition-all duration-500 ease-fluid hover:bg-neutral-200 active:scale-[0.98]">
-                    <i class="ph ph-cube text-base"></i>
+                  <button type="button" onclick="jumpToStudio('charta')" class="shrink-0 inline-flex items-center gap-2 rounded-lg bg-white text-obsidian px-4 py-2 text-sm font-semibold transition-colors duration-300 ease-fluid hover:bg-neutral-200 active:scale-[0.98]">
+                    <svg aria-hidden="true" class="inline-block shrink-0 w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3 7v10l9 5 9-5V7l-9-5z"/><path d="m3 7 9 5 9-5M12 12v10"/></svg>
                     <span>Abrir maqueta 3D</span>
                   </button>
                 </div>
@@ -207,29 +227,29 @@
               Cambia entre las tres maquetas principales, alterna los modos 3D, BIM, CAD o Render y activa las capas estructurales en tiempo real.
             </p>
           </div>
-          <span class="font-mono text-xs text-neutral-500">WebGL local · Fallback CPU automático</span>
+          <span class="font-mono text-xs text-neutral-400">WebGL local · Fallback CPU automático</span>
         </div>
 
         <!-- 3 Model Selector Cards -->
         <div class="reveal grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6" aria-label="Seleccionar proyecto del estudio">
-          <button type="button" class="model-card flex items-center gap-4 rounded-2xl bg-slatearch border border-accent p-3 text-left transition-all duration-500 ease-fluid hover:bg-slatearch" data-model="charta">
-            <img src="./assets/charta-enhanced.webp" alt="Chalet Charta" class="w-20 h-14 object-cover rounded-lg shrink-0">
+          <button type="button" class="model-card flex items-center gap-4 rounded-2xl bg-slatearch border border-accent p-3 text-left transition-[background-color,border-color,color,opacity,transform] duration-300 ease-fluid hover:bg-slatearch" data-model="charta">
+            <img src="./assets/charta-enhanced.webp" alt="Chalet Charta" class="w-20 h-14 object-cover rounded-lg shrink-0" width="1400" height="788" decoding="async" loading="lazy">
             <div>
               <span class="block text-sm font-semibold text-white">Chalet Charta</span>
               <span class="block font-mono text-xs text-neutral-400">Vivienda de autor</span>
             </div>
           </button>
 
-          <button type="button" class="model-card flex items-center gap-4 rounded-2xl bg-charcoal border border-white/10 p-3 text-left transition-all duration-500 ease-fluid hover:bg-graphite" data-model="ruitoque">
-            <img src="./assets/3.webp" alt="Ruitoque Ocean House" class="w-20 h-14 object-cover rounded-lg shrink-0">
+          <button type="button" class="model-card flex items-center gap-4 rounded-2xl bg-charcoal border border-white/10 p-3 text-left transition-[background-color,border-color,color,opacity,transform] duration-300 ease-fluid hover:bg-graphite" data-model="ruitoque">
+            <img src="./assets/3.webp" alt="Ruitoque Ocean House" class="w-20 h-14 object-cover rounded-lg shrink-0" width="1280" height="720" decoding="async" loading="lazy">
             <div>
               <span class="block text-sm font-semibold text-white">Ruitoque Ocean House</span>
               <span class="block font-mono text-xs text-neutral-400">Residencial y club</span>
             </div>
           </button>
 
-          <button type="button" class="model-card flex items-center gap-4 rounded-2xl bg-charcoal border border-white/10 p-3 text-left transition-all duration-500 ease-fluid hover:bg-graphite" data-model="cerro">
-            <img src="./assets/123123123.webp" alt="Cerro de la Cruz" class="w-20 h-14 object-cover rounded-lg shrink-0">
+          <button type="button" class="model-card flex items-center gap-4 rounded-2xl bg-charcoal border border-white/10 p-3 text-left transition-[background-color,border-color,color,opacity,transform] duration-300 ease-fluid hover:bg-graphite" data-model="cerro">
+            <img src="./assets/123123123.webp" alt="Cerro de la Cruz" class="w-20 h-14 object-cover rounded-lg shrink-0" width="1280" height="720" decoding="async" loading="lazy">
             <div>
               <span class="block text-sm font-semibold text-white">Cerro de la Cruz</span>
               <span class="block font-mono text-xs text-neutral-400">Parque y mirador</span>
@@ -244,21 +264,38 @@
               <span class="w-2 h-2 rounded-full bg-accent shrink-0"></span>
               <span id="showroomEmbedTitle" class="font-mono text-xs text-neutral-300 truncate">SHOWROOM VIRTUAL · CHALET CHARTA</span>
             </div>
-            <a id="btnShowroomFullscreen" href="./showroom/index.html?project=charta" class="inline-flex items-center gap-2 rounded-xl bg-charcoal border border-white/15 text-white px-3.5 py-1.5 text-xs font-medium transition-all duration-500 ease-fluid hover:bg-slatearch hover:border-white/30">
-              <i class="ph ph-arrows-out text-sm text-accent"></i>
+            <a id="btnShowroomFullscreen" href="./showroom/index.html?project=charta" class="inline-flex items-center gap-2 min-h-[36px] rounded-xl bg-charcoal border border-white/15 text-white px-3.5 py-1.5 text-xs font-medium transition-[background-color,border-color,color,opacity,transform] duration-300 ease-fluid hover:bg-slatearch hover:border-white/30">
+              <svg aria-hidden="true" class="inline-block shrink-0 w-3.5 h-3.5 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
               <span>Abrir en pantalla completa</span>
             </a>
           </div>
-          <div class="rounded-2xl overflow-hidden border border-white/10 bg-obsidian">
+          <div class="bs-embed-shell rounded-2xl overflow-hidden border border-white/10 bg-obsidian" style="height: min(76dvh, 690px); min-height: 490px;">
             <iframe
               id="showroomEmbedFrame"
-              src="./showroom/index.html?project=charta&amp;embed=1"
+              data-src="./showroom/index.html?project=charta&amp;embed=1"
               title="Showroom Virtual 360° / 3D Buen Sitio"
+              loading="lazy"
               allowfullscreen
               allow="fullscreen"
-              class="w-full block border-0 bg-obsidian"
-              style="height: min(76dvh, 690px); min-height: 490px;"
+              class="w-full h-full block border-0 bg-obsidian"
             ></iframe>
+            <div id="showroomEmbedOverlay" class="bs-embed-overlay">
+              <img id="showroomEmbedPreview" src="./assets/charta-enhanced.webp" alt="" aria-hidden="true" width="1400" height="788" loading="lazy" decoding="async" class="bs-embed-preview">
+              <div class="bs-embed-scrim" aria-hidden="true"></div>
+              <div class="bs-skeleton" aria-hidden="true"></div>
+              <div class="bs-embed-content">
+                <p id="showroomEmbedStatus" class="font-mono text-xs text-neutral-300" aria-live="polite">Vista previa · Chalet Charta</p>
+                <button type="button" id="btnActivateShowroom" class="inline-flex items-center justify-center gap-2 min-h-[44px] rounded-xl bg-accent text-obsidian px-5 py-2.5 text-sm font-semibold hover:brightness-110 transition-opacity active:scale-[0.98]">
+                  <span>Activar showroom interactivo</span>
+                </button>
+                <div id="showroomEmbedError" role="alert" hidden class="space-y-3">
+                  <p class="text-sm text-neutral-200">No se pudo cargar el showroom interactivo. Revisa tu conexión e intenta de nuevo.</p>
+                  <button type="button" id="btnRetryShowroom" class="inline-flex items-center justify-center min-h-[40px] rounded-xl bg-white text-obsidian px-4 py-2 text-sm font-semibold hover:bg-neutral-200 transition-colors">
+                    Reintentar
+                  </button>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
 
@@ -283,16 +320,16 @@
           </div>
 
           <div class="flex flex-wrap gap-2">
-            <button type="button" data-case="charta" class="case-tab px-4 py-2 rounded-xl bg-white text-obsidian hover:text-obsidian text-sm font-semibold transition-all duration-500 ease-fluid">
+            <button type="button" data-case="charta" class="case-tab px-4 py-2 rounded-xl bg-white text-obsidian hover:text-obsidian text-sm font-semibold transition-[background-color,border-color,color,opacity,transform] duration-300 ease-fluid">
               Chalet Charta
             </button>
-            <button type="button" data-case="cerro" class="case-tab px-4 py-2 rounded-xl bg-graphite border border-white/10 text-neutral-300 hover:text-white text-sm font-medium transition-all duration-500 ease-fluid">
+            <button type="button" data-case="cerro" class="case-tab px-4 py-2 rounded-xl bg-graphite border border-white/10 text-neutral-300 hover:text-white text-sm font-medium transition-[background-color,border-color,color,opacity,transform] duration-300 ease-fluid">
               Cerro de la Cruz
             </button>
-            <button type="button" data-case="ruitoque" class="case-tab px-4 py-2 rounded-xl bg-graphite border border-white/10 text-neutral-300 hover:text-white text-sm font-medium transition-all duration-500 ease-fluid">
+            <button type="button" data-case="ruitoque" class="case-tab px-4 py-2 rounded-xl bg-graphite border border-white/10 text-neutral-300 hover:text-white text-sm font-medium transition-[background-color,border-color,color,opacity,transform] duration-300 ease-fluid">
               Obra real Ruitoque
             </button>
-            <button type="button" data-case="torre" class="case-tab px-4 py-2 rounded-xl bg-graphite border border-white/10 text-neutral-300 hover:text-white text-sm font-medium transition-all duration-500 ease-fluid">
+            <button type="button" data-case="torre" class="case-tab px-4 py-2 rounded-xl bg-graphite border border-white/10 text-neutral-300 hover:text-white text-sm font-medium transition-[background-color,border-color,color,opacity,transform] duration-300 ease-fluid">
               Lápiz a 3D
             </button>
           </div>
@@ -305,18 +342,18 @@
             <div class="flex flex-wrap items-center gap-3">
               <span class="font-mono text-xs text-neutral-300" id="caseTagLabel">Vivienda de autor</span>
               <div id="renderChoice" class="inline-flex items-center rounded-lg bg-obsidian border border-white/10 p-1 gap-1">
-                <button type="button" data-render-choice="original" class="px-2.5 py-1 rounded text-xs font-medium bg-white text-obsidian hover:text-obsidian transition-colors">Render original</button>
-                <button type="button" data-render-choice="enhanced" class="px-2.5 py-1 rounded text-xs font-medium text-neutral-400 hover:text-white transition-colors">Render mejorado</button>
+                <button type="button" data-render-choice="original" class="min-h-[36px] inline-flex items-center px-3 py-1 rounded text-xs font-medium bg-white text-obsidian hover:text-obsidian transition-colors">Render original</button>
+                <button type="button" data-render-choice="enhanced" class="min-h-[36px] inline-flex items-center px-3 py-1 rounded text-xs font-medium text-neutral-400 hover:text-white transition-colors">Render mejorado</button>
               </div>
             </div>
 
             <div class="flex items-center gap-3">
-              <button type="button" id="compareViewToggle" aria-pressed="false" class="inline-flex items-center gap-2 rounded-lg bg-charcoal border border-white/10 px-3 py-1.5 text-xs font-medium text-neutral-200 hover:bg-slatearch transition-colors">
-                <i class="ph ph-columns text-sm text-accent"></i>
+              <button type="button" id="compareViewToggle" aria-pressed="false" class="inline-flex items-center gap-2 min-h-[36px] rounded-lg bg-charcoal border border-white/10 px-3 py-1.5 text-xs font-medium text-neutral-200 hover:bg-slatearch transition-colors">
+                <svg aria-hidden="true" class="inline-block shrink-0 w-3.5 h-3.5 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16"/></svg>
                 <span>Ver lado a lado</span>
               </button>
-              <button type="button" id="caseStudioBtn" class="inline-flex items-center gap-2 rounded-lg bg-accent text-obsidian px-3 py-1.5 text-xs font-semibold hover:brightness-110 transition-all">
-                <i class="ph ph-cube text-sm"></i>
+              <button type="button" id="caseStudioBtn" class="inline-flex items-center gap-2 min-h-[36px] rounded-lg bg-accent text-obsidian px-3 py-1.5 text-xs font-semibold hover:brightness-110 transition-[background-color,border-color,color,opacity,transform]">
+                <svg aria-hidden="true" class="inline-block shrink-0 w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3 7v10l9 5 9-5V7l-9-5z"/><path d="m3 7 9 5 9-5M12 12v10"/></svg>
                 <span>Explorar maqueta 3D</span>
               </button>
             </div>
@@ -325,13 +362,13 @@
           <!-- Slider Mode -->
           <div id="caseSliderPanel">
             <div class="compare-stage rounded-2xl aspect-[16/9] bg-obsidian relative border border-white/10" id="compare-stage">
-              <img id="img-after" src="./assets/74574574575.webp" alt="Resultado arquitectónico final" class="w-full h-full object-cover block">
+              <img id="img-after" src="./assets/74574574575.webp" alt="Resultado arquitectónico final" class="w-full h-full object-cover block" width="1280" height="720" decoding="async" loading="lazy">
               <span id="label-after" class="absolute bottom-4 right-4 z-10 rounded-lg bg-obsidian/85 backdrop-blur-md border border-white/15 px-3 py-1.5 font-mono text-xs text-white">
                 02 Render 3D en ladera
               </span>
 
               <div class="compare-before" id="compare-before">
-                <img id="img-before" src="./assets/img_2026-11-06_at_05.19.04.webp" alt="Modelo técnico inicial" class="w-full h-full object-cover block">
+                <img id="img-before" src="./assets/img_2026-11-06_at_05.19.04.webp" alt="Modelo técnico inicial" class="w-full h-full object-cover block" width="720" height="1280" decoding="async" loading="lazy">
                 <span id="label-before" class="absolute bottom-4 left-4 z-10 rounded-lg bg-obsidian/85 backdrop-blur-md border border-white/15 px-3 py-1.5 font-mono text-xs text-accent">
                   01 Modelo CAD geométrico
                 </span>
@@ -339,7 +376,7 @@
 
               <div class="compare-line" id="compare-line">
                 <div class="compare-knob" aria-hidden="true">
-                  <i class="ph ph-arrows-left-right text-lg"></i>
+                  <svg aria-hidden="true" class="inline-block shrink-0 w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18M7 8l-4 4 4 4M17 8l4 4-4 4"/></svg>
                 </div>
               </div>
             </div>
@@ -348,8 +385,8 @@
           <!-- Side-by-Side Mode -->
           <div id="caseSideBySide" hidden class="grid grid-cols-1 md:grid-cols-2 gap-4">
             <figure class="rounded-2xl overflow-hidden bg-obsidian border border-white/10">
-              <button type="button" id="openSideBefore" class="block w-full aspect-[16/10] overflow-hidden cursor-pointer">
-                <img id="side-before" src="./assets/img_2026-11-06_at_05.19.04.webp" alt="Referencia inicial" class="w-full h-full object-cover hover:scale-105 transition-transform duration-700 ease-fluid">
+              <button type="button" id="openSideBefore" aria-label="Ampliar vista inicial" class="block w-full aspect-[16/10] overflow-hidden cursor-pointer">
+                <img id="side-before" src="./assets/img_2026-11-06_at_05.19.04.webp" alt="Referencia inicial" class="w-full h-full object-cover hover:scale-105 transition-transform duration-700 ease-fluid" width="720" height="1280" decoding="async" loading="lazy">
               </button>
               <figcaption class="px-4 py-3 flex items-center justify-between border-t border-white/10 font-mono text-xs text-neutral-300">
                 <span id="side-before-label">Referencia técnica</span>
@@ -358,8 +395,8 @@
             </figure>
 
             <figure class="rounded-2xl overflow-hidden bg-obsidian border border-white/10">
-              <button type="button" id="openSideAfter" class="block w-full aspect-[16/10] overflow-hidden cursor-pointer">
-                <img id="side-after" src="./assets/74574574575.webp" alt="Resultado final" class="w-full h-full object-cover hover:scale-105 transition-transform duration-700 ease-fluid">
+              <button type="button" id="openSideAfter" aria-label="Ampliar vista final" class="block w-full aspect-[16/10] overflow-hidden cursor-pointer">
+                <img id="side-after" src="./assets/74574574575.webp" alt="Resultado final" class="w-full h-full object-cover hover:scale-105 transition-transform duration-700 ease-fluid" width="1280" height="720" decoding="async" loading="lazy">
               </button>
               <figcaption class="px-4 py-3 flex items-center justify-between border-t border-white/10 font-mono text-xs text-neutral-300">
                 <span id="side-after-label">Resultado visual</span>
@@ -380,9 +417,9 @@
     <section id="manifiesto" class="py-24 sm:py-32 bg-obsidian">
       <div class="max-w-5xl mx-auto px-6 lg:px-8">
         <div class="flex items-center gap-4 mb-8">
-          <img src="./assets/logo-dark.png" alt="Buen Sitio" class="h-7 sm:h-8 w-auto block opacity-90">
+          <img src="./assets/logo-dark.webp" alt="Buen Sitio" class="h-7 sm:h-8 w-auto block opacity-90" width="640" height="121" decoding="async" loading="lazy">
           <span class="h-4 w-px bg-white/15"></span>
-          <p class="font-mono text-xs text-neutral-500">Filosofía de estudio</p>
+          <p class="font-mono text-xs text-neutral-400">Filosofía de estudio</p>
         </div>
         <div id="tagline-reveal" class="text-3xl sm:text-5xl lg:text-6xl font-medium tracking-tight leading-tight max-w-[820px]">
           Convertimos un trazo libre sobre el papel en modelos BIM exactos y obras arquitectónicas únicas que multiplican el valor del territorio.
@@ -410,29 +447,29 @@
         <article class="reveal grid grid-cols-1 lg:grid-cols-12 gap-8 items-start pb-20 border-b border-white/10">
           <div class="lg:col-span-7 space-y-3">
             <div class="card-3d-wrap">
-              <div class="card-3d rounded-2xl overflow-hidden bg-charcoal border border-white/10 aspect-[16/10] relative cursor-pointer" onclick="openLightbox(document.getElementById('main-ruitoque').src, 'Ruitoque Ocean House')">
-                <img id="main-ruitoque" src="./assets/3.webp" alt="Ruitoque Ocean House acceso y arquitectura moderna" class="w-full h-full object-cover transition-all duration-700 ease-fluid">
-                <div class="absolute top-4 right-4 w-9 h-9 rounded-full bg-obsidian/75 backdrop-blur-md border border-white/15 flex items-center justify-center text-white">
-                  <i class="ph ph-arrows-out text-base"></i>
-                </div>
-              </div>
+              <button type="button" class="card-3d block w-full text-left rounded-2xl overflow-hidden bg-charcoal border border-white/10 aspect-[16/10] relative cursor-pointer" onclick="openLightbox(document.getElementById('main-ruitoque').src, 'Ruitoque Ocean House')" aria-label="Ampliar fotografía de Ruitoque Ocean House">
+                <img id="main-ruitoque" src="./assets/3.webp" alt="Ruitoque Ocean House acceso y arquitectura moderna" class="w-full h-full object-cover transition-[background-color,border-color,color,opacity,transform] duration-500 ease-fluid" width="1280" height="720" decoding="async" loading="lazy">
+                <span aria-hidden="true" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-obsidian/75 backdrop-blur-md border border-white/15 flex items-center justify-center text-white">
+                  <svg aria-hidden="true" class="inline-block shrink-0 w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+                </span>
+              </button>
             </div>
 
             <div class="grid grid-cols-5 gap-2">
-              <button type="button" onclick="swapProjectImage('main-ruitoque', './assets/3.webp', this)" class="thumb-btn ring-2 ring-accent rounded-lg overflow-hidden aspect-[16/10] bg-charcoal transition-all duration-500 ease-fluid">
-                <img src="./assets/3.webp" alt="Fachada Ruitoque" class="w-full h-full object-cover">
+              <button type="button" onclick="swapProjectImage('main-ruitoque', './assets/3.webp', this)" class="thumb-btn ring-2 ring-accent rounded-lg overflow-hidden aspect-[16/10] bg-charcoal transition-[background-color,border-color,color,opacity,transform] duration-300 ease-fluid" aria-label="Ver: Fachada Ruitoque">
+                <img src="./assets/3.webp" alt="Fachada Ruitoque" class="w-full h-full object-cover" width="1280" height="720" decoding="async" loading="lazy">
               </button>
-              <button type="button" onclick="swapProjectImage('main-ruitoque', './assets/111114.webp', this)" class="thumb-btn opacity-60 hover:opacity-100 rounded-lg overflow-hidden aspect-[16/10] bg-charcoal transition-all duration-500 ease-fluid">
-                <img src="./assets/111114.webp" alt="Voladizo y pérgola Ruitoque" class="w-full h-full object-cover">
+              <button type="button" onclick="swapProjectImage('main-ruitoque', './assets/111114.webp', this)" class="thumb-btn opacity-60 hover:opacity-100 rounded-lg overflow-hidden aspect-[16/10] bg-charcoal transition-[background-color,border-color,color,opacity,transform] duration-300 ease-fluid" aria-label="Ver: Voladizo y pérgola Ruitoque">
+                <img src="./assets/111114.webp" alt="Voladizo y pérgola Ruitoque" class="w-full h-full object-cover" width="1280" height="720" decoding="async" loading="lazy">
               </button>
-              <button type="button" onclick="swapProjectImage('main-ruitoque', './assets/1232132.webp', this)" class="thumb-btn opacity-60 hover:opacity-100 rounded-lg overflow-hidden aspect-[16/10] bg-charcoal transition-all duration-500 ease-fluid">
-                <img src="./assets/1232132.webp" alt="Zona piscina y deck" class="w-full h-full object-cover">
+              <button type="button" onclick="swapProjectImage('main-ruitoque', './assets/1232132.webp', this)" class="thumb-btn opacity-60 hover:opacity-100 rounded-lg overflow-hidden aspect-[16/10] bg-charcoal transition-[background-color,border-color,color,opacity,transform] duration-300 ease-fluid" aria-label="Ver: Zona piscina y deck">
+                <img src="./assets/1232132.webp" alt="Zona piscina y deck" class="w-full h-full object-cover" width="1280" height="720" decoding="async" loading="lazy">
               </button>
-              <button type="button" onclick="swapProjectImage('main-ruitoque', './assets/2312312312.webp', this)" class="thumb-btn opacity-60 hover:opacity-100 rounded-lg overflow-hidden aspect-[16/10] bg-charcoal transition-all duration-500 ease-fluid">
-                <img src="./assets/2312312312.webp" alt="Interior cocina y piscina" class="w-full h-full object-cover">
+              <button type="button" onclick="swapProjectImage('main-ruitoque', './assets/2312312312.webp', this)" class="thumb-btn opacity-60 hover:opacity-100 rounded-lg overflow-hidden aspect-[16/10] bg-charcoal transition-[background-color,border-color,color,opacity,transform] duration-300 ease-fluid" aria-label="Ver: Interior cocina y piscina">
+                <img src="./assets/2312312312.webp" alt="Interior cocina y piscina" class="w-full h-full object-cover" width="1280" height="720" decoding="async" loading="lazy">
               </button>
-              <button type="button" onclick="swapProjectImage('main-ruitoque', './assets/33333333333333333.webp', this)" class="thumb-btn opacity-60 hover:opacity-100 rounded-lg overflow-hidden aspect-[16/10] bg-charcoal transition-all duration-500 ease-fluid">
-                <img src="./assets/33333333333333333.webp" alt="Obra construida vista aérea" class="w-full h-full object-cover">
+              <button type="button" onclick="swapProjectImage('main-ruitoque', './assets/33333333333333333.webp', this)" class="thumb-btn opacity-60 hover:opacity-100 rounded-lg overflow-hidden aspect-[16/10] bg-charcoal transition-[background-color,border-color,color,opacity,transform] duration-300 ease-fluid" aria-label="Ver: Obra construida vista aérea">
+                <img src="./assets/33333333333333333.webp" alt="Obra construida vista aérea" class="w-full h-full object-cover" width="1280" height="1280" decoding="async" loading="lazy">
               </button>
             </div>
           </div>
@@ -440,7 +477,7 @@
           <div class="lg:col-span-5 lg:pl-4 space-y-6">
             <div class="flex items-center justify-between">
               <span class="font-mono text-xs text-accent">Obra 01 · Urbanismo y residencial</span>
-              <span class="font-mono text-xs text-neutral-500">En curso</span>
+              <span class="font-mono text-xs text-neutral-400">En curso</span>
             </div>
             <h3 class="text-3xl sm:text-4xl font-semibold tracking-tight text-white">Ruitoque Ocean House</h3>
             <p class="text-base text-neutral-400 leading-relaxed">
@@ -448,29 +485,29 @@
             </p>
             <div class="grid grid-cols-2 gap-4 pt-6 border-t border-white/10">
               <div class="rounded-xl bg-charcoal border border-white/10 p-4">
-                <span class="block font-mono text-xs text-neutral-500 mb-1">Escala del proyecto</span>
+                <span class="block font-mono text-xs text-neutral-400 mb-1">Escala del proyecto</span>
                 <span class="text-lg font-semibold text-white">150+ parcelas</span>
               </div>
               <div class="rounded-xl bg-charcoal border border-white/10 p-4">
-                <span class="block font-mono text-xs text-neutral-500 mb-1">Amenidades</span>
+                <span class="block font-mono text-xs text-neutral-400 mb-1">Amenidades</span>
                 <span class="text-lg font-semibold text-white">Club de playa</span>
               </div>
               <div class="rounded-xl bg-charcoal border border-white/10 p-4">
-                <span class="block font-mono text-xs text-neutral-500 mb-1">Enfoque técnico</span>
+                <span class="block font-mono text-xs text-neutral-400 mb-1">Enfoque técnico</span>
                 <span class="text-base font-medium text-white">Diseño autosostenible</span>
               </div>
               <div class="rounded-xl bg-charcoal border border-white/10 p-4">
-                <span class="block font-mono text-xs text-neutral-500 mb-1">Estado</span>
+                <span class="block font-mono text-xs text-neutral-400 mb-1">Estado</span>
                 <span class="text-base font-medium text-accent">Viviendas en ejecución</span>
               </div>
             </div>
             <div class="flex flex-wrap gap-3">
-              <a href="https://wa.me/573103553572?text=Hola%20BuenSitio,%20deseo%20informaci%C3%B3n%20sobre%20Ruitoque%20Ocean%20House" target="_blank" rel="noopener" class="inline-flex items-center gap-2 rounded-xl bg-white text-obsidian px-5 py-3 text-sm font-semibold transition-all duration-500 ease-fluid hover:bg-neutral-200 active:scale-[0.98]">
+              <a href="https://wa.me/573103553572?text=Hola%20BuenSitio,%20deseo%20informaci%C3%B3n%20sobre%20Ruitoque%20Ocean%20House" target="_blank" rel="noopener" class="inline-flex items-center gap-2 rounded-xl bg-white text-obsidian px-5 py-3 text-sm font-semibold transition-[background-color,border-color,color,opacity,transform] duration-300 ease-fluid hover:bg-neutral-200 active:scale-[0.98]">
                 <span>Contactar</span>
-                <i class="ph ph-arrow-up-right text-base"></i>
+                <svg aria-hidden="true" class="inline-block shrink-0 w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
               </a>
-              <a href="./showroom/index.html?project=ruitoque" class="inline-flex items-center gap-2 rounded-xl bg-charcoal border border-white/15 text-white px-5 py-3 text-sm font-medium transition-all duration-500 ease-fluid hover:bg-graphite active:scale-[0.98]">
-                <i class="ph ph-cube text-base text-accent"></i>
+              <a href="./showroom/index.html?project=ruitoque" class="inline-flex items-center gap-2 rounded-xl bg-charcoal border border-white/15 text-white px-5 py-3 text-sm font-medium transition-[background-color,border-color,color,opacity,transform] duration-300 ease-fluid hover:bg-graphite active:scale-[0.98]">
+                <svg aria-hidden="true" class="inline-block shrink-0 w-4 h-4 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3 7v10l9 5 9-5V7l-9-5z"/><path d="m3 7 9 5 9-5M12 12v10"/></svg>
                 <span>Recorrido 360° / 3D</span>
               </a>
             </div>
@@ -482,7 +519,7 @@
           <div class="lg:col-span-5 lg:pr-4 space-y-6 order-2 lg:order-1">
             <div class="flex items-center justify-between">
               <span class="font-mono text-xs text-accent">Obra 02 · Parque temático y mirador</span>
-              <span class="font-mono text-xs text-neutral-500">Manaure, Cesar</span>
+              <span class="font-mono text-xs text-neutral-400">Manaure, Cesar</span>
             </div>
             <h3 class="text-3xl sm:text-4xl font-semibold tracking-tight text-white">Cerro de la Cruz</h3>
             <p class="text-base text-neutral-400 leading-relaxed">
@@ -490,29 +527,29 @@
             </p>
             <div class="grid grid-cols-2 gap-4 pt-6 border-t border-white/10">
               <div class="rounded-xl bg-charcoal border border-white/10 p-4">
-                <span class="block font-mono text-xs text-neutral-500 mb-1">Área intervenida</span>
+                <span class="block font-mono text-xs text-neutral-400 mb-1">Área intervenida</span>
                 <span class="text-lg font-semibold text-white">1.600+ m²</span>
               </div>
               <div class="rounded-xl bg-charcoal border border-white/10 p-4">
-                <span class="block font-mono text-xs text-neutral-500 mb-1">Vocación</span>
+                <span class="block font-mono text-xs text-neutral-400 mb-1">Vocación</span>
                 <span class="text-lg font-semibold text-white">Turismo religioso</span>
               </div>
               <div class="rounded-xl bg-charcoal border border-white/10 p-4">
-                <span class="block font-mono text-xs text-neutral-500 mb-1">Estructura</span>
+                <span class="block font-mono text-xs text-neutral-400 mb-1">Estructura</span>
                 <span class="text-base font-medium text-white">Ingeniería BIM en cruz</span>
               </div>
               <div class="rounded-xl bg-charcoal border border-white/10 p-4">
-                <span class="block font-mono text-xs text-neutral-500 mb-1">Paisajismo</span>
+                <span class="block font-mono text-xs text-neutral-400 mb-1">Paisajismo</span>
                 <span class="text-base font-medium text-accent">Miradores volados</span>
               </div>
             </div>
             <div class="flex flex-wrap gap-3">
-              <a href="https://wa.me/573103553572?text=Hola%20BuenSitio,%20deseo%20informaci%C3%B3n%20sobre%20el%20proyecto%20Cerro%20de%20la%20Cruz" target="_blank" rel="noopener" class="inline-flex items-center gap-2 rounded-xl bg-white text-obsidian px-5 py-3 text-sm font-semibold transition-all duration-500 ease-fluid hover:bg-neutral-200 active:scale-[0.98]">
+              <a href="https://wa.me/573103553572?text=Hola%20BuenSitio,%20deseo%20informaci%C3%B3n%20sobre%20el%20proyecto%20Cerro%20de%20la%20Cruz" target="_blank" rel="noopener" class="inline-flex items-center gap-2 rounded-xl bg-white text-obsidian px-5 py-3 text-sm font-semibold transition-[background-color,border-color,color,opacity,transform] duration-300 ease-fluid hover:bg-neutral-200 active:scale-[0.98]">
                 <span>Contactar</span>
-                <i class="ph ph-arrow-up-right text-base"></i>
+                <svg aria-hidden="true" class="inline-block shrink-0 w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
               </a>
-              <a href="./showroom/index.html?project=cerro" class="inline-flex items-center gap-2 rounded-xl bg-charcoal border border-white/15 text-white px-5 py-3 text-sm font-medium transition-all duration-500 ease-fluid hover:bg-graphite active:scale-[0.98]">
-                <i class="ph ph-cube text-base text-accent"></i>
+              <a href="./showroom/index.html?project=cerro" class="inline-flex items-center gap-2 rounded-xl bg-charcoal border border-white/15 text-white px-5 py-3 text-sm font-medium transition-[background-color,border-color,color,opacity,transform] duration-300 ease-fluid hover:bg-graphite active:scale-[0.98]">
+                <svg aria-hidden="true" class="inline-block shrink-0 w-4 h-4 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3 7v10l9 5 9-5V7l-9-5z"/><path d="m3 7 9 5 9-5M12 12v10"/></svg>
                 <span>Recorrido 360° / 3D</span>
               </a>
             </div>
@@ -520,29 +557,29 @@
 
           <div class="lg:col-span-7 space-y-3 order-1 lg:order-2">
             <div class="card-3d-wrap">
-              <div class="card-3d rounded-2xl overflow-hidden bg-charcoal border border-white/10 aspect-[16/10] relative cursor-pointer" onclick="openLightbox(document.getElementById('main-cerro').src, 'Cerro de la Cruz Manaure')">
-                <img id="main-cerro" src="./assets/123123123.webp" alt="Parque temático Cerro de la Cruz en Manaure" class="w-full h-full object-cover transition-all duration-700 ease-fluid">
-                <div class="absolute top-4 right-4 w-9 h-9 rounded-full bg-obsidian/75 backdrop-blur-md border border-white/15 flex items-center justify-center text-white">
-                  <i class="ph ph-arrows-out text-base"></i>
-                </div>
-              </div>
+              <button type="button" class="card-3d block w-full text-left rounded-2xl overflow-hidden bg-charcoal border border-white/10 aspect-[16/10] relative cursor-pointer" onclick="openLightbox(document.getElementById('main-cerro').src, 'Cerro de la Cruz Manaure')" aria-label="Ampliar fotografía de Cerro de la Cruz Manaure">
+                <img id="main-cerro" src="./assets/123123123.webp" alt="Parque temático Cerro de la Cruz en Manaure" class="w-full h-full object-cover transition-[background-color,border-color,color,opacity,transform] duration-500 ease-fluid" width="1280" height="720" decoding="async" loading="lazy">
+                <span aria-hidden="true" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-obsidian/75 backdrop-blur-md border border-white/15 flex items-center justify-center text-white">
+                  <svg aria-hidden="true" class="inline-block shrink-0 w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+                </span>
+              </button>
             </div>
 
             <div class="grid grid-cols-5 gap-2">
-              <button type="button" onclick="swapProjectImage('main-cerro', './assets/123123123.webp', this)" class="thumb-btn ring-2 ring-accent rounded-lg overflow-hidden aspect-[16/10] bg-charcoal transition-all duration-500 ease-fluid">
-                <img src="./assets/123123123.webp" alt="Vista frontal Cerro de la Cruz" class="w-full h-full object-cover">
+              <button type="button" onclick="swapProjectImage('main-cerro', './assets/123123123.webp', this)" class="thumb-btn ring-2 ring-accent rounded-lg overflow-hidden aspect-[16/10] bg-charcoal transition-[background-color,border-color,color,opacity,transform] duration-300 ease-fluid" aria-label="Ver: Vista frontal Cerro de la Cruz">
+                <img src="./assets/123123123.webp" alt="Vista frontal Cerro de la Cruz" class="w-full h-full object-cover" width="1280" height="720" decoding="async" loading="lazy">
               </button>
-              <button type="button" onclick="swapProjectImage('main-cerro', './assets/132131231.webp', this)" class="thumb-btn opacity-60 hover:opacity-100 rounded-lg overflow-hidden aspect-[16/10] bg-charcoal transition-all duration-500 ease-fluid">
-                <img src="./assets/132131231.webp" alt="Planta aérea en cruz" class="w-full h-full object-cover">
+              <button type="button" onclick="swapProjectImage('main-cerro', './assets/132131231.webp', this)" class="thumb-btn opacity-60 hover:opacity-100 rounded-lg overflow-hidden aspect-[16/10] bg-charcoal transition-[background-color,border-color,color,opacity,transform] duration-300 ease-fluid" aria-label="Ver: Planta aérea en cruz">
+                <img src="./assets/132131231.webp" alt="Planta aérea en cruz" class="w-full h-full object-cover" width="1280" height="720" decoding="async" loading="lazy">
               </button>
-              <button type="button" onclick="swapProjectImage('main-cerro', './assets/131232132.webp', this)" class="thumb-btn opacity-60 hover:opacity-100 rounded-lg overflow-hidden aspect-[16/10] bg-charcoal transition-all duration-500 ease-fluid">
-                <img src="./assets/131232132.webp" alt="Mirador atardecer" class="w-full h-full object-cover">
+              <button type="button" onclick="swapProjectImage('main-cerro', './assets/131232132.webp', this)" class="thumb-btn opacity-60 hover:opacity-100 rounded-lg overflow-hidden aspect-[16/10] bg-charcoal transition-[background-color,border-color,color,opacity,transform] duration-300 ease-fluid" aria-label="Ver: Mirador atardecer">
+                <img src="./assets/131232132.webp" alt="Mirador atardecer" class="w-full h-full object-cover" width="1280" height="720" decoding="async" loading="lazy">
               </button>
-              <button type="button" onclick="swapProjectImage('main-cerro', './assets/63262523523.webp', this)" class="thumb-btn opacity-60 hover:opacity-100 rounded-lg overflow-hidden aspect-[16/10] bg-charcoal transition-all duration-500 ease-fluid">
-                <img src="./assets/63262523523.webp" alt="Monumento central" class="w-full h-full object-cover">
+              <button type="button" onclick="swapProjectImage('main-cerro', './assets/63262523523.webp', this)" class="thumb-btn opacity-60 hover:opacity-100 rounded-lg overflow-hidden aspect-[16/10] bg-charcoal transition-[background-color,border-color,color,opacity,transform] duration-300 ease-fluid" aria-label="Ver: Monumento central">
+                <img src="./assets/63262523523.webp" alt="Monumento central" class="w-full h-full object-cover" width="1280" height="720" decoding="async" loading="lazy">
               </button>
-              <button type="button" onclick="swapProjectImage('main-cerro', './assets/6262662662.webp', this)" class="thumb-btn opacity-60 hover:opacity-100 rounded-lg overflow-hidden aspect-[16/10] bg-charcoal transition-all duration-500 ease-fluid">
-                <img src="./assets/6262662662.webp" alt="Estructura BIM en cruz" class="w-full h-full object-cover">
+              <button type="button" onclick="swapProjectImage('main-cerro', './assets/6262662662.webp', this)" class="thumb-btn opacity-60 hover:opacity-100 rounded-lg overflow-hidden aspect-[16/10] bg-charcoal transition-[background-color,border-color,color,opacity,transform] duration-300 ease-fluid" aria-label="Ver: Estructura BIM en cruz">
+                <img src="./assets/6262662662.webp" alt="Estructura BIM en cruz" class="w-full h-full object-cover" width="915" height="641" decoding="async" loading="lazy">
               </button>
             </div>
           </div>
@@ -552,29 +589,29 @@
         <article class="reveal grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           <div class="lg:col-span-7 space-y-3">
             <div class="card-3d-wrap">
-              <div class="card-3d rounded-2xl overflow-hidden bg-charcoal border border-white/10 aspect-[16/10] relative cursor-pointer" onclick="openLightbox(document.getElementById('main-charta').src, 'Chalet Charta Santander')">
-                <img id="main-charta" src="./assets/charta-enhanced.webp" alt="Chalet piramidal Charta Santander" class="w-full h-full object-cover transition-all duration-700 ease-fluid">
-                <div class="absolute top-4 right-4 w-9 h-9 rounded-full bg-obsidian/75 backdrop-blur-md border border-white/15 flex items-center justify-center text-white">
-                  <i class="ph ph-arrows-out text-base"></i>
-                </div>
-              </div>
+              <button type="button" class="card-3d block w-full text-left rounded-2xl overflow-hidden bg-charcoal border border-white/10 aspect-[16/10] relative cursor-pointer" onclick="openLightbox(document.getElementById('main-charta').src, 'Chalet Charta Santander')" aria-label="Ampliar fotografía de Chalet Charta Santander">
+                <img id="main-charta" src="./assets/charta-enhanced.webp" alt="Chalet piramidal Charta Santander" class="w-full h-full object-cover transition-[background-color,border-color,color,opacity,transform] duration-500 ease-fluid" width="1400" height="788" decoding="async" loading="lazy">
+                <span aria-hidden="true" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-obsidian/75 backdrop-blur-md border border-white/15 flex items-center justify-center text-white">
+                  <svg aria-hidden="true" class="inline-block shrink-0 w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+                </span>
+              </button>
             </div>
 
             <div class="grid grid-cols-5 gap-2">
-              <button type="button" onclick="swapProjectImage('main-charta', './assets/charta-enhanced.webp', this)" class="thumb-btn ring-2 ring-accent rounded-lg overflow-hidden aspect-[16/10] bg-charcoal transition-all duration-500 ease-fluid">
-                <img src="./assets/charta-enhanced.webp" alt="Chalet render mejorado" class="w-full h-full object-cover">
+              <button type="button" onclick="swapProjectImage('main-charta', './assets/charta-enhanced.webp', this)" class="thumb-btn ring-2 ring-accent rounded-lg overflow-hidden aspect-[16/10] bg-charcoal transition-[background-color,border-color,color,opacity,transform] duration-300 ease-fluid" aria-label="Ver: Chalet render mejorado">
+                <img src="./assets/charta-enhanced.webp" alt="Chalet render mejorado" class="w-full h-full object-cover" width="1400" height="788" decoding="async" loading="lazy">
               </button>
-              <button type="button" onclick="swapProjectImage('main-charta', './assets/74574574575.webp', this)" class="thumb-btn opacity-60 hover:opacity-100 rounded-lg overflow-hidden aspect-[16/10] bg-charcoal transition-all duration-500 ease-fluid">
-                <img src="./assets/74574574575.webp" alt="Chalet render original" class="w-full h-full object-cover">
+              <button type="button" onclick="swapProjectImage('main-charta', './assets/74574574575.webp', this)" class="thumb-btn opacity-60 hover:opacity-100 rounded-lg overflow-hidden aspect-[16/10] bg-charcoal transition-[background-color,border-color,color,opacity,transform] duration-300 ease-fluid" aria-label="Ver: Chalet render original">
+                <img src="./assets/74574574575.webp" alt="Chalet render original" class="w-full h-full object-cover" width="1280" height="720" decoding="async" loading="lazy">
               </button>
-              <button type="button" onclick="swapProjectImage('main-charta', './assets/77776876.webp', this)" class="thumb-btn opacity-60 hover:opacity-100 rounded-lg overflow-hidden aspect-[16/10] bg-charcoal transition-all duration-500 ease-fluid">
-                <img src="./assets/77776876.webp" alt="Jacuzzi y deck de madera" class="w-full h-full object-cover">
+              <button type="button" onclick="swapProjectImage('main-charta', './assets/77776876.webp', this)" class="thumb-btn opacity-60 hover:opacity-100 rounded-lg overflow-hidden aspect-[16/10] bg-charcoal transition-[background-color,border-color,color,opacity,transform] duration-300 ease-fluid" aria-label="Ver: Jacuzzi y deck de madera">
+                <img src="./assets/77776876.webp" alt="Jacuzzi y deck de madera" class="w-full h-full object-cover" width="1280" height="720" decoding="async" loading="lazy">
               </button>
-              <button type="button" onclick="swapProjectImage('main-charta', './assets/876876867876.webp', this)" class="thumb-btn opacity-60 hover:opacity-100 rounded-lg overflow-hidden aspect-[16/10] bg-charcoal transition-all duration-500 ease-fluid">
-                <img src="./assets/876876867876.webp" alt="Interior abuhardillado en madera" class="w-full h-full object-cover">
+              <button type="button" onclick="swapProjectImage('main-charta', './assets/876876867876.webp', this)" class="thumb-btn opacity-60 hover:opacity-100 rounded-lg overflow-hidden aspect-[16/10] bg-charcoal transition-[background-color,border-color,color,opacity,transform] duration-300 ease-fluid" aria-label="Ver: Interior abuhardillado en madera">
+                <img src="./assets/876876867876.webp" alt="Interior abuhardillado en madera" class="w-full h-full object-cover" width="1280" height="720" decoding="async" loading="lazy">
               </button>
-              <button type="button" onclick="swapProjectImage('main-charta', './assets/img_2026-11-06_at_05.19.02.webp', this)" class="thumb-btn opacity-60 hover:opacity-100 rounded-lg overflow-hidden aspect-[16/10] bg-charcoal transition-all duration-500 ease-fluid">
-                <img src="./assets/img_2026-11-06_at_05.19.02.webp" alt="Acceso a parcelación Charta" class="w-full h-full object-cover">
+              <button type="button" onclick="swapProjectImage('main-charta', './assets/img_2026-11-06_at_05.19.02.webp', this)" class="thumb-btn opacity-60 hover:opacity-100 rounded-lg overflow-hidden aspect-[16/10] bg-charcoal transition-[background-color,border-color,color,opacity,transform] duration-300 ease-fluid" aria-label="Ver: Acceso a parcelación Charta">
+                <img src="./assets/img_2026-11-06_at_05.19.02.webp" alt="Acceso a parcelación Charta" class="w-full h-full object-cover" width="1280" height="720" decoding="async" loading="lazy">
               </button>
             </div>
           </div>
@@ -582,7 +619,7 @@
           <div class="lg:col-span-5 lg:pl-4 space-y-6">
             <div class="flex items-center justify-between">
               <span class="font-mono text-xs text-accent">Obra 03 · Vivienda de autor</span>
-              <span class="font-mono text-xs text-neutral-500">Charta, Santander</span>
+              <span class="font-mono text-xs text-neutral-400">Charta, Santander</span>
             </div>
             <h3 class="text-3xl sm:text-4xl font-semibold tracking-tight text-white">Chalet Familia Villamizar</h3>
             <p class="text-base text-neutral-400 leading-relaxed">
@@ -590,29 +627,29 @@
             </p>
             <div class="grid grid-cols-2 gap-4 pt-6 border-t border-white/10">
               <div class="rounded-xl bg-charcoal border border-white/10 p-4">
-                <span class="block font-mono text-xs text-neutral-500 mb-1">Geometría</span>
+                <span class="block font-mono text-xs text-neutral-400 mb-1">Geometría</span>
                 <span class="text-lg font-semibold text-white">Muros piramidales</span>
               </div>
               <div class="rounded-xl bg-charcoal border border-white/10 p-4">
-                <span class="block font-mono text-xs text-neutral-500 mb-1">Evolución</span>
+                <span class="block font-mono text-xs text-neutral-400 mb-1">Evolución</span>
                 <span class="text-lg font-semibold text-white">Nueva parcelación</span>
               </div>
               <div class="rounded-xl bg-charcoal border border-white/10 p-4">
-                <span class="block font-mono text-xs text-neutral-500 mb-1">Espacios</span>
+                <span class="block font-mono text-xs text-neutral-400 mb-1">Espacios</span>
                 <span class="text-base font-medium text-white">Jacuzzi y deck aéreo</span>
               </div>
               <div class="rounded-xl bg-charcoal border border-white/10 p-4">
-                <span class="block font-mono text-xs text-neutral-500 mb-1">Integración</span>
+                <span class="block font-mono text-xs text-neutral-400 mb-1">Integración</span>
                 <span class="text-base font-medium text-accent">Topografía natural</span>
               </div>
             </div>
             <div class="flex flex-wrap gap-3">
-              <a href="https://wa.me/573103553572?text=Hola%20BuenSitio,%20quiero%20conocer%20m%C3%A1s%20sobre%20el%20Chalet%20Charta%20y%20su%20parcelaci%C3%B3n" target="_blank" rel="noopener" class="inline-flex items-center gap-2 rounded-xl bg-white text-obsidian px-5 py-3 text-sm font-semibold transition-all duration-500 ease-fluid hover:bg-neutral-200 active:scale-[0.98]">
+              <a href="https://wa.me/573103553572?text=Hola%20BuenSitio,%20quiero%20conocer%20m%C3%A1s%20sobre%20el%20Chalet%20Charta%20y%20su%20parcelaci%C3%B3n" target="_blank" rel="noopener" class="inline-flex items-center gap-2 rounded-xl bg-white text-obsidian px-5 py-3 text-sm font-semibold transition-[background-color,border-color,color,opacity,transform] duration-300 ease-fluid hover:bg-neutral-200 active:scale-[0.98]">
                 <span>Contactar</span>
-                <i class="ph ph-arrow-up-right text-base"></i>
+                <svg aria-hidden="true" class="inline-block shrink-0 w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
               </a>
-              <a href="./showroom/index.html?project=charta" class="inline-flex items-center gap-2 rounded-xl bg-charcoal border border-white/15 text-white px-5 py-3 text-sm font-medium transition-all duration-500 ease-fluid hover:bg-graphite active:scale-[0.98]">
-                <i class="ph ph-cube text-base text-accent"></i>
+              <a href="./showroom/index.html?project=charta" class="inline-flex items-center gap-2 rounded-xl bg-charcoal border border-white/15 text-white px-5 py-3 text-sm font-medium transition-[background-color,border-color,color,opacity,transform] duration-300 ease-fluid hover:bg-graphite active:scale-[0.98]">
+                <svg aria-hidden="true" class="inline-block shrink-0 w-4 h-4 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3 7v10l9 5 9-5V7l-9-5z"/><path d="m3 7 9 5 9-5M12 12v10"/></svg>
                 <span>Recorrido 360° / 3D</span>
               </a>
             </div>
@@ -639,20 +676,20 @@
             </p>
           </div>
 
-          <div class="flex flex-wrap gap-2" role="tablist" aria-label="Filtrar obras por tipología">
-            <button type="button" data-filter="all" class="filter-btn px-4 py-2 rounded-xl bg-white text-obsidian hover:text-obsidian text-sm font-semibold transition-all duration-500 ease-fluid">
+          <div class="flex flex-wrap gap-2" role="group" aria-label="Filtrar obras por tipología">
+            <button type="button" data-filter="all" aria-pressed="true" class="filter-btn px-4 py-2 rounded-xl bg-white text-obsidian hover:text-obsidian text-sm font-semibold transition-[background-color,border-color,color,opacity,transform] duration-300 ease-fluid">
               Todas
             </button>
-            <button type="button" data-filter="residencial" class="filter-btn px-4 py-2 rounded-xl bg-charcoal border border-white/10 text-neutral-300 hover:text-white text-sm font-medium transition-all duration-500 ease-fluid">
+            <button type="button" data-filter="residencial" aria-pressed="false" class="filter-btn px-4 py-2 rounded-xl bg-charcoal border border-white/10 text-neutral-300 hover:text-white text-sm font-medium transition-[background-color,border-color,color,opacity,transform] duration-300 ease-fluid">
               Vivienda y torres
             </button>
-            <button type="button" data-filter="religiosa" class="filter-btn px-4 py-2 rounded-xl bg-charcoal border border-white/10 text-neutral-300 hover:text-white text-sm font-medium transition-all duration-500 ease-fluid">
+            <button type="button" data-filter="religiosa" aria-pressed="false" class="filter-btn px-4 py-2 rounded-xl bg-charcoal border border-white/10 text-neutral-300 hover:text-white text-sm font-medium transition-[background-color,border-color,color,opacity,transform] duration-300 ease-fluid">
               Arquitectura sacra
             </button>
-            <button type="button" data-filter="industria" class="filter-btn px-4 py-2 rounded-xl bg-charcoal border border-white/10 text-neutral-300 hover:text-white text-sm font-medium transition-all duration-500 ease-fluid">
+            <button type="button" data-filter="industria" aria-pressed="false" class="filter-btn px-4 py-2 rounded-xl bg-charcoal border border-white/10 text-neutral-300 hover:text-white text-sm font-medium transition-[background-color,border-color,color,opacity,transform] duration-300 ease-fluid">
               Logística y espacio público
             </button>
-            <button type="button" data-filter="real" class="filter-btn px-4 py-2 rounded-xl bg-charcoal border border-white/10 text-neutral-300 hover:text-white text-sm font-medium transition-all duration-500 ease-fluid">
+            <button type="button" data-filter="real" aria-pressed="false" class="filter-btn px-4 py-2 rounded-xl bg-charcoal border border-white/10 text-neutral-300 hover:text-white text-sm font-medium transition-[background-color,border-color,color,opacity,transform] duration-300 ease-fluid">
               Obras construidas
             </button>
           </div>
@@ -660,120 +697,129 @@
 
         <div id="portfolio-grid" class="reveal grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           <div class="portfolio-item card-3d-wrap" data-category="religiosa">
-            <div class="card-3d rounded-2xl bg-charcoal border border-white/10 p-2 h-full flex flex-col cursor-pointer" onclick="openLightbox('./assets/4444444444444444444.webp', 'Capilla de arcos orgánicos paramétricos')">
+            <article class="card-3d relative rounded-2xl bg-charcoal border border-white/10 p-2 h-full flex flex-col">
+              <button type="button" class="bs-card-trigger" onclick="openLightbox('./assets/4444444444444444444.webp', 'Capilla de arcos orgánicos paramétricos')" aria-label="Ampliar: Capilla de arcos orgánicos"></button>
               <div class="rounded-lg overflow-hidden aspect-[16/10] bg-obsidian">
-                <img src="./assets/4444444444444444444.webp" alt="Capilla contemporánea de arcos orgánicos" class="w-full h-full object-cover transition-transform duration-700 ease-fluid hover:scale-105">
+                <img src="./assets/4444444444444444444.webp" alt="Capilla contemporánea de arcos orgánicos" class="w-full h-full object-cover transition-transform duration-700 ease-fluid hover:scale-105" width="1280" height="720" decoding="async" loading="lazy">
               </div>
               <div class="p-4">
                 <span class="font-mono text-xs text-accent">Arquitectura sacra · 3D</span>
                 <h3 class="text-lg font-semibold text-white mt-1">Capilla de arcos orgánicos</h3>
                 <p class="text-sm text-neutral-400 mt-1">Estructura escultórica paramétrica en concreto y vidrio con altar iluminado.</p>
               </div>
-            </div>
+            </article>
           </div>
 
           <div class="portfolio-item card-3d-wrap" data-category="religiosa">
-            <div class="card-3d rounded-2xl bg-charcoal border border-white/10 p-2 h-full flex flex-col cursor-pointer" onclick="openLightbox('./assets/55555555555555555.webp', 'Interior de capilla orgánica y luz cenital')">
+            <article class="card-3d relative rounded-2xl bg-charcoal border border-white/10 p-2 h-full flex flex-col">
+              <button type="button" class="bs-card-trigger" onclick="openLightbox('./assets/55555555555555555.webp', 'Interior de capilla orgánica y luz cenital')" aria-label="Ampliar: Retablo e iluminación natural"></button>
               <div class="rounded-lg overflow-hidden aspect-[16/10] bg-obsidian">
-                <img src="./assets/55555555555555555.webp" alt="Interior de capilla con retablo de madera y cruz de luz" class="w-full h-full object-cover transition-transform duration-700 ease-fluid hover:scale-105">
+                <img src="./assets/55555555555555555.webp" alt="Interior de capilla con retablo de madera y cruz de luz" class="w-full h-full object-cover transition-transform duration-700 ease-fluid hover:scale-105" width="1280" height="720" decoding="async" loading="lazy">
               </div>
               <div class="p-4">
                 <span class="font-mono text-xs text-accent">Interiorismo sacro · 3D</span>
                 <h3 class="text-lg font-semibold text-white mt-1">Retablo e iluminación natural</h3>
                 <p class="text-sm text-neutral-400 mt-1">Composición de madera acústica con apertura lateral hacia el paisaje verde.</p>
               </div>
-            </div>
+            </article>
           </div>
 
           <div class="portfolio-item card-3d-wrap" data-category="residencial">
-            <div class="card-3d rounded-2xl bg-charcoal border border-white/10 p-2 h-full flex flex-col cursor-pointer" onclick="openLightbox('./assets/21421421412.webp', 'Torre orgánica cilíndrica con terrazas verdes')">
+            <article class="card-3d relative rounded-2xl bg-charcoal border border-white/10 p-2 h-full flex flex-col">
+              <button type="button" class="bs-card-trigger" onclick="openLightbox('./assets/21421421412.webp', 'Torre orgánica cilíndrica con terrazas verdes')" aria-label="Ampliar: Torre orgánica cilíndrica"></button>
               <div class="rounded-lg overflow-hidden aspect-[16/10] bg-obsidian">
-                <img src="./assets/21421421412.webp" alt="Torre cilíndrica moderna con balcones vegetales" class="w-full h-full object-cover transition-transform duration-700 ease-fluid hover:scale-105">
+                <img src="./assets/21421421412.webp" alt="Torre cilíndrica moderna con balcones vegetales" class="w-full h-full object-cover transition-transform duration-700 ease-fluid hover:scale-105" width="1280" height="720" decoding="async" loading="lazy">
               </div>
               <div class="p-4">
                 <span class="font-mono text-xs text-accent">Altura y paisaje · 3D</span>
                 <h3 class="text-lg font-semibold text-white mt-1">Torre orgánica cilíndrica</h3>
                 <p class="text-sm text-neutral-400 mt-1">Volumen acristalado de 360 grados con anillos en voladizo y jardines verticales.</p>
               </div>
-            </div>
+            </article>
           </div>
 
           <div class="portfolio-item card-3d-wrap" data-category="residencial">
-            <div class="card-3d rounded-2xl bg-charcoal border border-white/10 p-2 h-full flex flex-col cursor-pointer" onclick="openLightbox('./assets/31212.webp', 'Edificio residencial multifamiliar en esquina')">
+            <article class="card-3d relative rounded-2xl bg-charcoal border border-white/10 p-2 h-full flex flex-col">
+              <button type="button" class="bs-card-trigger" onclick="openLightbox('./assets/31212.webp', 'Edificio residencial multifamiliar en esquina')" aria-label="Ampliar: Edificio multifamiliar contemporáneo"></button>
               <div class="rounded-lg overflow-hidden aspect-[16/10] bg-obsidian">
-                <img src="./assets/31212.webp" alt="Edificio multifamiliar contemporáneo" class="w-full h-full object-cover transition-transform duration-700 ease-fluid hover:scale-105">
+                <img src="./assets/31212.webp" alt="Edificio multifamiliar contemporáneo" class="w-full h-full object-cover transition-transform duration-700 ease-fluid hover:scale-105" width="1280" height="720" decoding="async" loading="lazy">
               </div>
               <div class="p-4">
                 <span class="font-mono text-xs text-accent">Desarrollo urbano · 3D</span>
                 <h3 class="text-lg font-semibold text-white mt-1">Edificio multifamiliar contemporáneo</h3>
                 <p class="text-sm text-neutral-400 mt-1">Balcones corridos en concreto blanco y celosías de madera para control solar.</p>
               </div>
-            </div>
+            </article>
           </div>
 
           <div class="portfolio-item card-3d-wrap" data-category="residencial">
-            <div class="card-3d rounded-2xl bg-charcoal border border-white/10 p-2 h-full flex flex-col cursor-pointer" onclick="openLightbox('./assets/412421421421.webp', 'Residencia campestre con torre de vidrio y terraza')">
+            <article class="card-3d relative rounded-2xl bg-charcoal border border-white/10 p-2 h-full flex flex-col">
+              <button type="button" class="bs-card-trigger" onclick="openLightbox('./assets/412421421421.webp', 'Residencia campestre con torre de vidrio y terraza')" aria-label="Ampliar: Casa con núcleo mirador"></button>
               <div class="rounded-lg overflow-hidden aspect-[16/10] bg-obsidian">
-                <img src="./assets/412421421421.webp" alt="Casa campestre con cilindro vidriado y terraza superior" class="w-full h-full object-cover transition-transform duration-700 ease-fluid hover:scale-105">
+                <img src="./assets/412421421421.webp" alt="Casa campestre con cilindro vidriado y terraza superior" class="w-full h-full object-cover transition-transform duration-700 ease-fluid hover:scale-105" width="1280" height="720" decoding="async" loading="lazy">
               </div>
               <div class="p-4">
                 <span class="font-mono text-xs text-accent">Residencia campestre · 3D</span>
                 <h3 class="text-lg font-semibold text-white mt-1">Casa con núcleo mirador</h3>
                 <p class="text-sm text-neutral-400 mt-1">Escalera en cilindro vidriado, piedra natural y cubierta social habitable.</p>
               </div>
-            </div>
+            </article>
           </div>
 
           <div class="portfolio-item card-3d-wrap" data-category="industria">
-            <div class="card-3d rounded-2xl bg-charcoal border border-white/10 p-2 h-full flex flex-col cursor-pointer" onclick="openLightbox('./assets/3213412321.webp', 'Parque logístico y complejo de bodegas industriales')">
+            <article class="card-3d relative rounded-2xl bg-charcoal border border-white/10 p-2 h-full flex flex-col">
+              <button type="button" class="bs-card-trigger" onclick="openLightbox('./assets/3213412321.webp', 'Parque logístico y complejo de bodegas industriales')" aria-label="Ampliar: Complejo logístico de bodegas"></button>
               <div class="rounded-lg overflow-hidden aspect-[16/10] bg-obsidian">
-                <img src="./assets/3213412321.webp" alt="Complejo de bodegas logísticas vista aérea" class="w-full h-full object-cover transition-transform duration-700 ease-fluid hover:scale-105">
+                <img src="./assets/3213412321.webp" alt="Complejo de bodegas logísticas vista aérea" class="w-full h-full object-cover transition-transform duration-700 ease-fluid hover:scale-105" width="1280" height="720" decoding="async" loading="lazy">
               </div>
               <div class="p-4">
                 <span class="font-mono text-xs text-accent">Industria y logística · BIM</span>
                 <h3 class="text-lg font-semibold text-white mt-1">Complejo logístico de bodegas</h3>
                 <p class="text-sm text-neutral-400 mt-1">Diseño funcional para tractocamiones, patios de maniobra y naves modulares.</p>
               </div>
-            </div>
+            </article>
           </div>
 
           <div class="portfolio-item card-3d-wrap" data-category="industria real">
-            <div class="card-3d rounded-2xl bg-charcoal border border-white/10 p-2 h-full flex flex-col cursor-pointer" onclick="openLightbox('./assets/5235235235235235325325325.webp', 'Sendero ecológico elevado en obra real')">
+            <article class="card-3d relative rounded-2xl bg-charcoal border border-white/10 p-2 h-full flex flex-col">
+              <button type="button" class="bs-card-trigger" onclick="openLightbox('./assets/5235235235235235325325325.webp', 'Sendero ecológico elevado en obra real')" aria-label="Ampliar: Sendero ecológico elevado"></button>
               <div class="rounded-lg overflow-hidden aspect-[16/10] bg-obsidian">
-                <img src="./assets/5235235235235235325325325.webp" alt="Pasarela peatonal elevada en bosque construida" class="w-full h-full object-cover transition-transform duration-700 ease-fluid hover:scale-105">
+                <img src="./assets/5235235235235235325325325.webp" alt="Pasarela peatonal elevada en bosque construida" class="w-full h-full object-cover transition-transform duration-700 ease-fluid hover:scale-105" width="1200" height="900" decoding="async" loading="lazy">
               </div>
               <div class="p-4">
                 <span class="font-mono text-xs text-accent">Espacio público · Obra real</span>
                 <h3 class="text-lg font-semibold text-white mt-1">Sendero ecológico elevado</h3>
                 <p class="text-sm text-neutral-400 mt-1">Pasarela peatonal ejecutada en estructura metálica y madera sobre bosque nativo.</p>
               </div>
-            </div>
+            </article>
           </div>
 
           <div class="portfolio-item card-3d-wrap" data-category="real">
-            <div class="card-3d rounded-2xl bg-charcoal border border-white/10 p-2 h-full flex flex-col cursor-pointer" onclick="openLightbox('./assets/23523523523235.webp', 'Ejecución real en obra: estructura metálica y piedra')">
+            <article class="card-3d relative rounded-2xl bg-charcoal border border-white/10 p-2 h-full flex flex-col">
+              <button type="button" class="bs-card-trigger" onclick="openLightbox('./assets/23523523523235.webp', 'Ejecución real en obra: estructura metálica y piedra')" aria-label="Ampliar: Residencia en ejecución de obra"></button>
               <div class="rounded-lg overflow-hidden aspect-[16/10] bg-obsidian">
-                <img src="./assets/23523523523235.webp" alt="Construcción real de vivienda con estructura metálica y muro en piedra" class="w-full h-full object-cover transition-transform duration-700 ease-fluid hover:scale-105">
+                <img src="./assets/23523523523235.webp" alt="Construcción real de vivienda con estructura metálica y muro en piedra" class="w-full h-full object-cover transition-transform duration-700 ease-fluid hover:scale-105" width="1280" height="720" decoding="async" loading="lazy">
               </div>
               <div class="p-4">
                 <span class="font-mono text-xs text-accent">Ejecución · Obra real</span>
                 <h3 class="text-lg font-semibold text-white mt-1">Residencia en ejecución de obra</h3>
                 <p class="text-sm text-neutral-400 mt-1">Montaje real de cubierta metálica, escaleras en voladizo y mampostería en piedra.</p>
               </div>
-            </div>
+            </article>
           </div>
 
           <div class="portfolio-item card-3d-wrap" data-category="religiosa">
-            <div class="card-3d rounded-2xl bg-charcoal border border-white/10 p-2 h-full flex flex-col cursor-pointer" onclick="openLightbox('./assets/22222222222222222222412.webp', 'Capilla campestre tradicional en piedra y teja')">
+            <article class="card-3d relative rounded-2xl bg-charcoal border border-white/10 p-2 h-full flex flex-col">
+              <button type="button" class="bs-card-trigger" onclick="openLightbox('./assets/22222222222222222222412.webp', 'Capilla campestre tradicional en piedra y teja')" aria-label="Ampliar: Capilla campestre tradicional"></button>
               <div class="rounded-lg overflow-hidden aspect-[16/10] bg-obsidian">
-                <img src="./assets/22222222222222222222412.webp" alt="Capilla campestre en piedra y muros blancos" class="w-full h-full object-cover transition-transform duration-700 ease-fluid hover:scale-105">
+                <img src="./assets/22222222222222222222412.webp" alt="Capilla campestre en piedra y muros blancos" class="w-full h-full object-cover transition-transform duration-700 ease-fluid hover:scale-105" width="1280" height="720" decoding="async" loading="lazy">
               </div>
               <div class="p-4">
                 <span class="font-mono text-xs text-accent">Arquitectura sacra · 3D</span>
                 <h3 class="text-lg font-semibold text-white mt-1">Capilla campestre tradicional</h3>
                 <p class="text-sm text-neutral-400 mt-1">Atrio escalonado en piedra, campanario central y cubierta a dos aguas en madera.</p>
               </div>
-            </div>
+            </article>
           </div>
         </div>
 
@@ -790,7 +836,7 @@
           </div>
           <div class="lg:col-span-7">
             <div class="rounded-2xl overflow-hidden bg-obsidian border border-white/10 aspect-video relative">
-              <video controls preload="none" poster="./assets/5474575.webp" class="w-full h-full object-contain bg-obsidian">
+              <video controls preload="none" playsinline width="1280" height="720" poster="./assets/5474575.webp" class="w-full h-full object-contain bg-obsidian">
                 <source src="./assets/1242142142152525215125.mp4" type="video/mp4">
                 Tu navegador no soporta la reproducción de video.
               </video>
@@ -818,35 +864,35 @@
 
             <ul class="space-y-4 pt-2">
               <li class="flex items-start gap-3">
-                <i class="ph ph-check-circle text-xl text-accent shrink-0 mt-0.5"></i>
+                <svg aria-hidden="true" class="inline-block shrink-0 w-5 h-5 text-accent shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg>
                 <p class="text-sm text-neutral-300"><strong class="text-white font-semibold">Detección temprana de cruces</strong> — coordinamos estructura, redes hidráulicas y eléctricas en un solo modelo digital.</p>
               </li>
               <li class="flex items-start gap-3">
-                <i class="ph ph-check-circle text-xl text-accent shrink-0 mt-0.5"></i>
+                <svg aria-hidden="true" class="inline-block shrink-0 w-5 h-5 text-accent shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg>
                 <p class="text-sm text-neutral-300"><strong class="text-white font-semibold">Cantidades exactas de obra</strong> — presupuestos paramétricos que protegen el capital de entidades públicas y privadas.</p>
               </li>
               <li class="flex items-start gap-3">
-                <i class="ph ph-check-circle text-xl text-accent shrink-0 mt-0.5"></i>
+                <svg aria-hidden="true" class="inline-block shrink-0 w-5 h-5 text-accent shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg>
                 <p class="text-sm text-neutral-300"><strong class="text-white font-semibold">Interacción directa con el cliente</strong> — herramientas tecnológicas actuales integradas desde el primer boceto.</p>
               </li>
             </ul>
           </div>
 
           <div class="lg:col-span-6 grid grid-cols-2 gap-4">
-            <div class="rounded-2xl bg-graphite border border-white/10 p-2 cursor-pointer" onclick="openLightbox('./assets/6262662662.webp', 'Modelo estructural BIM Cerro de la Cruz')">
-              <img src="./assets/6262662662.webp" alt="Estructura BIM en cruz" class="w-full h-44 sm:h-56 object-cover rounded-lg">
-              <p class="font-mono text-xs text-neutral-400 p-3">01 / Esqueleto BIM</p>
-            </div>
-            <div class="rounded-2xl bg-graphite border border-white/10 p-2 cursor-pointer" onclick="openLightbox('./assets/11111111111111.webp', 'Estructura metálica CAD')">
-              <img src="./assets/11111111111111.webp" alt="Estructura metálica en CAD" class="w-full h-44 sm:h-56 object-cover rounded-lg">
-              <p class="font-mono text-xs text-neutral-400 p-3">02 / Ingeniería metálica</p>
-            </div>
+            <button type="button" class="rounded-2xl bg-graphite border border-white/10 p-2 cursor-pointer text-left w-full block hover:border-white/25 transition-colors" onclick="openLightbox('./assets/6262662662.webp', 'Modelo estructural BIM Cerro de la Cruz')" aria-label="Ampliar: Modelo estructural BIM Cerro de la Cruz">
+              <img src="./assets/6262662662.webp" alt="Estructura BIM en cruz" class="w-full h-44 sm:h-56 object-cover rounded-lg" width="915" height="641" decoding="async" loading="lazy">
+              <span class="block font-mono text-xs text-neutral-400 p-3">01 / Esqueleto BIM</span>
+            </button>
+            <button type="button" class="rounded-2xl bg-graphite border border-white/10 p-2 cursor-pointer text-left w-full block hover:border-white/25 transition-colors" onclick="openLightbox('./assets/11111111111111.webp', 'Estructura metálica CAD')" aria-label="Ampliar: Estructura metálica CAD">
+              <img src="./assets/11111111111111.webp" alt="Estructura metálica en CAD" class="w-full h-44 sm:h-56 object-cover rounded-lg" width="1232" height="492" decoding="async" loading="lazy">
+              <span class="block font-mono text-xs text-neutral-400 p-3">02 / Ingeniería metálica</span>
+            </button>
             <div class="col-span-2 rounded-2xl bg-graphite border border-white/10 p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
               <div>
                 <p class="text-base font-semibold text-white">Cobertura en toda Colombia y el exterior</p>
                 <p class="text-sm text-neutral-400 mt-1">Consultoría remota, visitas técnicas y desarrollo integral de proyectos.</p>
               </div>
-              <a href="#contacto" class="shrink-0 rounded-xl bg-white text-obsidian px-4 py-2.5 text-sm font-semibold transition-all duration-500 ease-fluid hover:bg-neutral-200">
+              <a href="#contacto" class="shrink-0 rounded-xl bg-white text-obsidian px-4 py-2.5 text-sm font-semibold transition-[background-color,border-color,color,opacity,transform] duration-300 ease-fluid hover:bg-neutral-200">
                 Contactar
               </a>
             </div>
@@ -871,8 +917,8 @@
               Explora propiedades de demostración, filtra por presupuesto o publica un anuncio de prueba para probar el flujo del ecosistema Buen Sitio.
             </p>
           </div>
-          <button type="button" data-publish class="shrink-0 inline-flex items-center gap-2 rounded-xl bg-accent text-obsidian px-5 py-3 text-sm font-semibold transition-all duration-500 ease-fluid hover:brightness-110 active:scale-[0.98]">
-            <i class="ph ph-plus text-base"></i>
+          <button type="button" data-publish class="shrink-0 inline-flex items-center gap-2 rounded-xl bg-accent text-obsidian px-5 py-3 text-sm font-semibold transition-[background-color,border-color,color,opacity,transform] duration-300 ease-fluid hover:brightness-110 active:scale-[0.98]">
+            <svg aria-hidden="true" class="inline-block shrink-0 w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
             <span>Publicar propiedad</span>
           </button>
         </div>
@@ -891,7 +937,7 @@
           </label>
           <label class="md:col-span-4 block">
             <span class="block font-mono text-xs text-neutral-400 mb-1.5">Ubicación</span>
-            <input id="quickLocation" type="text" placeholder="Ciudad o sector (ej. Santander, Manaure)" class="w-full rounded-xl bg-obsidian border border-white/10 px-3.5 py-2.5 text-sm text-white placeholder-neutral-500 focus:border-accent">
+            <input id="quickLocation" type="text" placeholder="Ciudad o sector (ej. Santander, Manaure)" class="w-full rounded-xl bg-obsidian border border-white/10 px-3.5 py-2.5 text-sm text-white placeholder-neutral-400 focus:border-accent">
           </label>
           <label class="md:col-span-3 block">
             <span class="block font-mono text-xs text-neutral-400 mb-1.5">Presupuesto máximo</span>
@@ -910,11 +956,11 @@
         <!-- Category Filters + Count -->
         <div class="reveal flex flex-wrap items-center justify-between gap-4 mb-6">
           <div class="flex flex-wrap gap-2" id="marketFilters" aria-label="Filtrar tipo de inmueble">
-            <button type="button" data-market-filter="Todos" class="market-filter-btn px-4 py-2 rounded-xl bg-white text-obsidian hover:text-obsidian text-sm font-semibold transition-all duration-500 ease-fluid">Todos</button>
-            <button type="button" data-market-filter="Casa" class="market-filter-btn px-4 py-2 rounded-xl bg-charcoal border border-white/10 text-neutral-300 hover:text-white text-sm font-medium transition-all duration-500 ease-fluid">Casas</button>
-            <button type="button" data-market-filter="Apartamento" class="market-filter-btn px-4 py-2 rounded-xl bg-charcoal border border-white/10 text-neutral-300 hover:text-white text-sm font-medium transition-all duration-500 ease-fluid">Apartamentos</button>
-            <button type="button" data-market-filter="Cabaña" class="market-filter-btn px-4 py-2 rounded-xl bg-charcoal border border-white/10 text-neutral-300 hover:text-white text-sm font-medium transition-all duration-500 ease-fluid">Cabañas</button>
-            <button type="button" data-market-filter="Lote" class="market-filter-btn px-4 py-2 rounded-xl bg-charcoal border border-white/10 text-neutral-300 hover:text-white text-sm font-medium transition-all duration-500 ease-fluid">Lotes</button>
+            <button type="button" data-market-filter="Todos" aria-pressed="true" class="market-filter-btn px-4 py-2 rounded-xl bg-white text-obsidian hover:text-obsidian text-sm font-semibold transition-[background-color,border-color,color,opacity,transform] duration-300 ease-fluid">Todos</button>
+            <button type="button" data-market-filter="Casa" aria-pressed="false" class="market-filter-btn px-4 py-2 rounded-xl bg-charcoal border border-white/10 text-neutral-300 hover:text-white text-sm font-medium transition-[background-color,border-color,color,opacity,transform] duration-300 ease-fluid">Casas</button>
+            <button type="button" data-market-filter="Apartamento" aria-pressed="false" class="market-filter-btn px-4 py-2 rounded-xl bg-charcoal border border-white/10 text-neutral-300 hover:text-white text-sm font-medium transition-[background-color,border-color,color,opacity,transform] duration-300 ease-fluid">Apartamentos</button>
+            <button type="button" data-market-filter="Cabaña" aria-pressed="false" class="market-filter-btn px-4 py-2 rounded-xl bg-charcoal border border-white/10 text-neutral-300 hover:text-white text-sm font-medium transition-[background-color,border-color,color,opacity,transform] duration-300 ease-fluid">Cabañas</button>
+            <button type="button" data-market-filter="Lote" aria-pressed="false" class="market-filter-btn px-4 py-2 rounded-xl bg-charcoal border border-white/10 text-neutral-300 hover:text-white text-sm font-medium transition-[background-color,border-color,color,opacity,transform] duration-300 ease-fluid">Lotes</button>
           </div>
           <div class="flex items-center gap-4 text-xs font-mono text-neutral-400">
             <span id="listingCount">4 propiedades</span>
@@ -945,7 +991,7 @@
           <details class="group rounded-2xl bg-charcoal border border-white/10 p-5 open:bg-graphite transition-colors duration-500 ease-fluid">
             <summary class="flex items-center justify-between cursor-pointer list-none text-base font-medium text-white">
               <span>¿Trabajan únicamente en Santander y el Cesar o en todo el país?</span>
-              <i class="ph ph-plus text-lg text-neutral-400 transition-transform duration-500 ease-fluid group-open:rotate-45"></i>
+              <svg aria-hidden="true" class="inline-block shrink-0 w-[18px] h-[18px] text-neutral-400 transition-transform duration-500 ease-fluid group-open:rotate-45" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
             </summary>
             <p class="text-sm text-neutral-400 mt-3 leading-relaxed">
               Desarrollamos proyectos arquitectónicos, parcelaciones y consultoría BIM en toda Colombia y también para clientes en el exterior que desean construir o invertir en el país.
@@ -955,7 +1001,7 @@
           <details class="group rounded-2xl bg-charcoal border border-white/10 p-5 open:bg-graphite transition-colors duration-500 ease-fluid">
             <summary class="flex items-center justify-between cursor-pointer list-none text-base font-medium text-white">
               <span>¿Qué necesito tener listo antes de contactar y agendar una cita?</span>
-              <i class="ph ph-plus text-lg text-neutral-400 transition-transform duration-500 ease-fluid group-open:rotate-45"></i>
+              <svg aria-hidden="true" class="inline-block shrink-0 w-[18px] h-[18px] text-neutral-400 transition-transform duration-500 ease-fluid group-open:rotate-45" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
             </summary>
             <p class="text-sm text-neutral-400 mt-3 leading-relaxed">
               No necesitas planos previos. Puedes llegar con una idea inicial, un boceto o simplemente la ubicación de tu lote. Nosotros guiamos la estructuración completa desde cero.
@@ -965,7 +1011,7 @@
           <details class="group rounded-2xl bg-charcoal border border-white/10 p-5 open:bg-graphite transition-colors duration-500 ease-fluid">
             <summary class="flex items-center justify-between cursor-pointer list-none text-base font-medium text-white">
               <span>¿Qué ventajas ofrece el desarrollo en metodología BIM?</span>
-              <i class="ph ph-plus text-lg text-neutral-400 transition-transform duration-500 ease-fluid group-open:rotate-45"></i>
+              <svg aria-hidden="true" class="inline-block shrink-0 w-[18px] h-[18px] text-neutral-400 transition-transform duration-500 ease-fluid group-open:rotate-45" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
             </summary>
             <p class="text-sm text-neutral-400 mt-3 leading-relaxed">
               El modelo BIM integra arquitectura, estructura y redes en un entorno digital único. Esto evita errores de construcción, permite visualizar la obra en 3D real y genera presupuestos exactos.
@@ -975,7 +1021,7 @@
           <details class="group rounded-2xl bg-charcoal border border-white/10 p-5 open:bg-graphite transition-colors duration-500 ease-fluid">
             <summary class="flex items-center justify-between cursor-pointer list-none text-base font-medium text-white">
               <span>¿Puedo adquirir parcelas o invertir en proyectos como Ruitoque Ocean House?</span>
-              <i class="ph ph-plus text-lg text-neutral-400 transition-transform duration-500 ease-fluid group-open:rotate-45"></i>
+              <svg aria-hidden="true" class="inline-block shrink-0 w-[18px] h-[18px] text-neutral-400 transition-transform duration-500 ease-fluid group-open:rotate-45" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
             </summary>
             <p class="text-sm text-neutral-400 mt-3 leading-relaxed">
               Sí. Contamos con comercialización directa de lotes, viviendas en desarrollo y oportunidades privadas para inversionistas. Solicita la información comercial desde el formulario de contacto.
@@ -985,7 +1031,7 @@
           <details class="group rounded-2xl bg-charcoal border border-white/10 p-5 open:bg-graphite transition-colors duration-500 ease-fluid">
             <summary class="flex items-center justify-between cursor-pointer list-none text-base font-medium text-white">
               <span>¿Atienden proyectos institucionales o de infraestructura para municipios?</span>
-              <i class="ph ph-plus text-lg text-neutral-400 transition-transform duration-500 ease-fluid group-open:rotate-45"></i>
+              <svg aria-hidden="true" class="inline-block shrink-0 w-[18px] h-[18px] text-neutral-400 transition-transform duration-500 ease-fluid group-open:rotate-45" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
             </summary>
             <p class="text-sm text-neutral-400 mt-3 leading-relaxed">
               Sí. Diseñamos parques temáticos, miradores turísticos, equipamiento urbano y proyectos de impacto regional con estándares técnicos BIM listos para estructuración pública o privada.
@@ -995,7 +1041,7 @@
           <details class="group rounded-2xl bg-charcoal border border-white/10 p-5 open:bg-graphite transition-colors duration-500 ease-fluid">
             <summary class="flex items-center justify-between cursor-pointer list-none text-base font-medium text-white">
               <span>¿Cómo funciona el proceso de atención después de enviar el formulario?</span>
-              <i class="ph ph-plus text-lg text-neutral-400 transition-transform duration-500 ease-fluid group-open:rotate-45"></i>
+              <svg aria-hidden="true" class="inline-block shrink-0 w-[18px] h-[18px] text-neutral-400 transition-transform duration-500 ease-fluid group-open:rotate-45" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
             </summary>
             <p class="text-sm text-neutral-400 mt-3 leading-relaxed">
               Nuestro equipo recibe tu solicitud filtrada por WhatsApp para validar el alcance de tu proyecto y coordinar de inmediato una cita personalizada.
@@ -1025,13 +1071,13 @@
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
             <div>
               <label for="c-name" class="block text-sm font-medium text-neutral-300 mb-2">Nombre completo</label>
-              <input id="c-name" type="text" required placeholder="Carlos Villamizar" class="w-full rounded-xl bg-obsidian border border-white/10 px-4 py-3 text-sm text-white placeholder-neutral-600 focus:border-accent transition-colors duration-300">
-              <p id="err-name" class="hidden text-xs text-red-400 mt-1.5">Ingresa tu nombre para dirigir la consulta.</p>
+              <input id="c-name" type="text" required autocomplete="name" aria-describedby="err-name" placeholder="Carlos Villamizar" class="w-full rounded-xl bg-obsidian border border-white/10 px-4 py-3 text-sm text-white placeholder-neutral-400 focus:border-accent transition-colors duration-300">
+              <p id="err-name" role="alert" class="hidden text-xs text-red-400 mt-1.5">Ingresa tu nombre para dirigir la consulta.</p>
             </div>
             <div>
               <label for="c-email" class="block text-sm font-medium text-neutral-300 mb-2">Correo electrónico</label>
-              <input id="c-email" type="email" required placeholder="carlos@empresa.com" class="w-full rounded-xl bg-obsidian border border-white/10 px-4 py-3 text-sm text-white placeholder-neutral-600 focus:border-accent transition-colors duration-300">
-              <p id="err-email" class="hidden text-xs text-red-400 mt-1.5">Escribe un correo electrónico válido.</p>
+              <input id="c-email" type="email" required autocomplete="email" spellcheck="false" aria-describedby="err-email" placeholder="carlos@empresa.com" class="w-full rounded-xl bg-obsidian border border-white/10 px-4 py-3 text-sm text-white placeholder-neutral-400 focus:border-accent transition-colors duration-300">
+              <p id="err-email" role="alert" class="hidden text-xs text-red-400 mt-1.5">Escribe un correo electrónico válido.</p>
             </div>
           </div>
 
@@ -1057,16 +1103,16 @@
 
           <div>
             <label for="c-message" class="block text-sm font-medium text-neutral-300 mb-2">Ubicación e idea del proyecto</label>
-            <textarea id="c-message" rows="3" required placeholder="Cuéntanos dónde se ubica el proyecto, área estimada o qué obra deseas desarrollar." class="w-full rounded-xl bg-obsidian border border-white/10 px-4 py-3 text-sm text-white placeholder-neutral-600 focus:border-accent transition-colors duration-300"></textarea>
-            <p id="err-message" class="hidden text-xs text-red-400 mt-1.5">Describe brevemente tu proyecto para preparar la sesión.</p>
+            <textarea id="c-message" rows="3" required aria-describedby="err-message" placeholder="Cuéntanos dónde se ubica el proyecto, área estimada o qué obra deseas desarrollar." class="w-full rounded-xl bg-obsidian border border-white/10 px-4 py-3 text-sm text-white placeholder-neutral-400 focus:border-accent transition-colors duration-300"></textarea>
+            <p id="err-message" role="alert" class="hidden text-xs text-red-400 mt-1.5">Describe brevemente tu proyecto para preparar la sesión.</p>
           </div>
 
           <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2">
-            <button type="submit" class="w-full sm:w-auto inline-flex items-center justify-center gap-3 rounded-xl bg-accent text-obsidian px-6 py-3 text-base font-semibold transition-all duration-700 ease-fluid hover:brightness-110 active:scale-[0.98]">
+            <button type="submit" class="w-full sm:w-auto inline-flex items-center justify-center gap-3 rounded-xl bg-accent text-obsidian px-6 py-3 text-base font-semibold transition-[background-color,border-color,color,opacity,transform] duration-500 ease-fluid hover:brightness-110 active:scale-[0.98]">
               <span>Contactar por WhatsApp</span>
-              <i class="ph ph-whatsapp-logo text-lg"></i>
+              <svg aria-hidden="true" class="inline-block shrink-0 w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.8a8.5 8.5 0 0 1-12.5 7.5L3.5 20.5l1.2-4.3a8.5 8.5 0 1 1 15.8-4.4z"/><path d="M9.2 8.7c-.2-.4-.5-.4-.8-.4h-.5c-.3 0-.6.1-.8.4-.3.3-.9.9-.9 2.1s.9 2.4 1.1 2.6c.1.2 1.8 2.8 4.4 3.8 2.2.9 2.6.7 3.1.6.5 0 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2-.1-.1-.3-.2-.7-.4l-1.6-.8c-.2-.1-.4-.1-.6.1l-.7.8c-.1.2-.3.2-.5.1-.3-.1-1.2-.4-2.2-1.4-.8-.7-1.4-1.6-1.5-1.9-.1-.2 0-.4.1-.5l.4-.5c.1-.2.2-.3.2-.5 0-.2 0-.3-.1-.5l-.7-1.6z"/></svg>
             </button>
-            <p class="text-xs text-neutral-500">
+            <p class="text-xs text-neutral-400">
               Primera valoración técnica sin compromiso.
             </p>
           </div>
@@ -1074,22 +1120,22 @@
 
         <!-- Direct Contact Strip -->
         <div class="reveal mt-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <a href="tel:+573103553572" class="rounded-2xl bg-charcoal border border-white/10 p-5 flex items-center gap-4 hover:border-white/25 transition-all duration-500 ease-fluid">
+          <a href="tel:+573103553572" class="rounded-2xl bg-charcoal border border-white/10 p-5 flex items-center gap-4 hover:border-white/25 transition-[background-color,border-color,color,opacity,transform] duration-300 ease-fluid">
             <div class="w-11 h-11 rounded-xl bg-graphite border border-white/10 flex items-center justify-center text-accent shrink-0">
-              <i class="ph ph-phone text-xl"></i>
+              <svg aria-hidden="true" class="inline-block shrink-0 w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
             </div>
             <div>
-              <span class="block font-mono text-xs text-neutral-500">Línea directa y WhatsApp</span>
+              <span class="block font-mono text-xs text-neutral-400">Línea directa y WhatsApp</span>
               <span class="text-base font-semibold text-white">+57 310 355 3572</span>
             </div>
           </a>
 
-          <a href="mailto:arq.navas79@gmail.com" class="rounded-2xl bg-charcoal border border-white/10 p-5 flex items-center gap-4 hover:border-white/25 transition-all duration-500 ease-fluid">
+          <a href="mailto:arq.navas79@gmail.com" class="rounded-2xl bg-charcoal border border-white/10 p-5 flex items-center gap-4 hover:border-white/25 transition-[background-color,border-color,color,opacity,transform] duration-300 ease-fluid">
             <div class="w-11 h-11 rounded-xl bg-graphite border border-white/10 flex items-center justify-center text-accent shrink-0">
-              <i class="ph ph-envelope-simple text-xl"></i>
+              <svg aria-hidden="true" class="inline-block shrink-0 w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
             </div>
             <div>
-              <span class="block font-mono text-xs text-neutral-500">Correo oficial</span>
+              <span class="block font-mono text-xs text-neutral-400">Correo oficial</span>
               <span class="text-base font-semibold text-white">arq.navas79@gmail.com</span>
             </div>
           </a>
@@ -1104,43 +1150,43 @@
   <footer class="bg-obsidian border-t border-white/10 py-14">
     <div class="max-w-7xl mx-auto px-6 lg:px-8 grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-white/10">
       <div class="md:col-span-6 space-y-4">
-        <img src="./assets/logo-dark.png" alt="Buen Sitio Arquitectura y Comercialización" class="h-10 sm:h-12 w-auto block">
+        <img src="./assets/logo-dark.webp" alt="Buen Sitio Arquitectura y Comercialización" class="h-10 sm:h-12 w-auto block" width="640" height="121" decoding="async" loading="lazy">
         <p class="text-sm text-neutral-400 max-w-md leading-relaxed">
           Arquitectura, visualización BIM e interactiva 3D y comercialización inmobiliaria en una misma plataforma. Cobertura en Colombia y el exterior.
         </p>
       </div>
       <div class="md:col-span-3 space-y-3 text-sm">
-        <h4 class="font-mono text-xs uppercase tracking-wider text-neutral-500">Explora</h4>
+        <h2 class="font-mono text-xs uppercase tracking-wider text-neutral-400">Explora</h2>
         <div class="flex flex-col gap-2 text-neutral-300">
-          <a href="#estudio" class="hover:text-white transition-colors">Estudio 3D</a>
-          <a href="#proceso" class="hover:text-white transition-colors">Del trazo a la realidad</a>
-          <a href="#obras" class="hover:text-white transition-colors">Obras insignia</a>
-          <a href="#inmuebles" class="hover:text-white transition-colors">Marketplace</a>
+          <a href="#estudio" class="inline-flex items-center min-h-[36px] hover:text-white transition-colors">Estudio 3D</a>
+          <a href="#proceso" class="inline-flex items-center min-h-[36px] hover:text-white transition-colors">Del trazo a la realidad</a>
+          <a href="#obras" class="inline-flex items-center min-h-[36px] hover:text-white transition-colors">Obras insignia</a>
+          <a href="#inmuebles" class="inline-flex items-center min-h-[36px] hover:text-white transition-colors">Marketplace</a>
         </div>
       </div>
       <div class="md:col-span-3 space-y-3 text-sm">
-        <h4 class="font-mono text-xs uppercase tracking-wider text-neutral-500">Buen Sitio</h4>
+        <h2 class="font-mono text-xs uppercase tracking-wider text-neutral-400">Buen Sitio</h2>
         <div class="flex flex-col items-start gap-2 text-neutral-300">
-          <button type="button" data-publish class="hover:text-white transition-colors">Publicar propiedad</button>
-          <a href="#contacto" class="hover:text-white transition-colors">Contactar</a>
-          <button type="button" onclick="openLegalModal('privacidad')" class="hover:text-white transition-colors">Política de privacidad</button>
-          <button type="button" onclick="openLegalModal('terminos')" class="hover:text-white transition-colors">Términos de uso</button>
+          <button type="button" data-publish class="inline-flex items-center min-h-[36px] hover:text-white transition-colors">Publicar propiedad</button>
+          <a href="#contacto" class="inline-flex items-center min-h-[36px] hover:text-white transition-colors">Contactar</a>
+          <button type="button" onclick="openLegalModal('privacidad')" class="inline-flex items-center min-h-[36px] hover:text-white transition-colors">Política de privacidad</button>
+          <button type="button" onclick="openLegalModal('terminos')" class="inline-flex items-center min-h-[36px] hover:text-white transition-colors">Términos de uso</button>
         </div>
       </div>
     </div>
-    <div class="max-w-7xl mx-auto px-6 lg:px-8 pt-6 flex flex-col sm:flex-row justify-between gap-2 text-xs font-mono text-neutral-500">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8 pt-6 flex flex-col sm:flex-row justify-between gap-2 text-xs font-mono text-neutral-400">
       <span>© 2026 Buen Sitio Arquitectura y Comercialización</span>
       <span>Prototipo interactivo · Visualización 3D y catálogo demostrativo</span>
     </div>
   </footer>
 
   <!-- LIGHTBOX MODAL -->
-  <div id="lightbox" role="dialog" aria-modal="true" aria-label="Visor ampliado de obra" class="fixed inset-0 z-50 bg-black/95 backdrop-blur-2xl hidden items-center justify-center p-4 sm:p-8" onclick="closeLightbox()">
-    <div class="relative max-w-6xl w-full flex flex-col items-center" onclick="event.stopPropagation()">
+  <div id="lightbox" role="dialog" aria-modal="true" aria-label="Visor ampliado de obra" class="fixed inset-0 z-50 bg-black/95 backdrop-blur-2xl hidden items-center justify-center p-4 sm:p-8">
+    <div class="relative max-w-6xl w-full flex flex-col items-center">
       <div class="w-full flex items-center justify-between mb-4">
         <p id="lightbox-caption" class="text-sm font-medium text-neutral-300"></p>
         <button type="button" onclick="closeLightbox()" aria-label="Cerrar visor" class="w-10 h-10 rounded-full bg-charcoal border border-white/15 text-white flex items-center justify-center hover:bg-slatearch transition-colors">
-          <i class="ph ph-x text-lg"></i>
+          <svg aria-hidden="true" class="inline-block shrink-0 w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
         </button>
       </div>
       <img id="lightbox-img" src="" alt="Vista ampliada de proyecto" class="max-h-[82vh] max-w-full rounded-2xl border border-white/10 object-contain bg-charcoal">
@@ -1148,8 +1194,8 @@
   </div>
 
   <!-- PUBLISH PROPERTY MODAL -->
-  <div id="publish-modal" role="dialog" aria-modal="true" aria-label="Publicar propiedad de demostración" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-2xl hidden items-center justify-center p-4" onclick="closePublishModal()">
-    <div class="max-w-lg w-full rounded-3xl bg-charcoal border border-white/10 p-6 sm:p-8" onclick="event.stopPropagation()">
+  <div id="publish-modal" role="dialog" aria-modal="true" aria-label="Publicar propiedad de demostración" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-2xl hidden items-center justify-center p-4">
+    <div class="max-w-lg w-full rounded-3xl bg-charcoal border border-white/10 p-6 sm:p-8">
       <div class="flex items-start justify-between gap-4 mb-5">
         <div>
           <span class="font-mono text-xs text-accent">Marketplace</span>
@@ -1157,7 +1203,7 @@
           <p class="text-xs text-neutral-400 mt-1">Prueba el flujo de publicación. Los datos se guardan solo en tu navegador.</p>
         </div>
         <button type="button" onclick="closePublishModal()" aria-label="Cerrar" class="w-9 h-9 rounded-full bg-graphite text-neutral-300 hover:text-white flex items-center justify-center">
-          <i class="ph ph-x text-base"></i>
+          <svg aria-hidden="true" class="inline-block shrink-0 w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
         </button>
       </div>
       <form id="publishForm" class="space-y-4">
@@ -1194,7 +1240,7 @@
           <span class="block text-xs font-medium text-neutral-300 mb-1.5">Descripción</span>
           <textarea name="description" rows="2" maxlength="320" placeholder="Describe los principales atributos del inmueble." class="w-full rounded-xl bg-obsidian border border-white/10 px-4 py-2.5 text-sm text-white focus:border-accent"></textarea>
         </label>
-        <button type="submit" class="w-full rounded-xl bg-accent text-obsidian px-5 py-3 text-sm font-semibold hover:brightness-110 transition-all active:scale-[0.98]">
+        <button type="submit" class="w-full rounded-xl bg-accent text-obsidian px-5 py-3 text-sm font-semibold hover:brightness-110 transition-[background-color,border-color,color,opacity,transform] active:scale-[0.98]">
           Añadir al catálogo de prueba
         </button>
       </form>
@@ -1202,27 +1248,29 @@
   </div>
 
   <!-- LISTING DETAIL MODAL -->
-  <div id="listing-modal" role="dialog" aria-modal="true" aria-label="Detalle de propiedad" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-2xl hidden items-center justify-center p-4" onclick="closeListingModal()">
-    <div class="max-w-lg w-full rounded-3xl bg-charcoal border border-white/10 p-6 sm:p-8" onclick="event.stopPropagation()">
+  <div id="listing-modal" role="dialog" aria-modal="true" aria-label="Detalle de propiedad" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-2xl hidden items-center justify-center p-4">
+    <div class="max-w-lg w-full rounded-3xl bg-charcoal border border-white/10 p-6 sm:p-8">
       <div id="listing-modal-body"></div>
     </div>
   </div>
 
   <!-- LEGAL MODAL -->
-  <div id="legal-modal" role="dialog" aria-modal="true" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-2xl hidden items-center justify-center p-4" onclick="closeLegalModal()">
-    <div class="max-w-lg w-full rounded-2xl bg-charcoal border border-white/10 p-6 sm:p-8" onclick="event.stopPropagation()">
+  <div id="legal-modal" role="dialog" aria-modal="true" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-2xl hidden items-center justify-center p-4">
+    <div class="max-w-lg w-full rounded-2xl bg-charcoal border border-white/10 p-6 sm:p-8">
       <div class="flex items-center justify-between mb-4">
         <h3 id="legal-title" class="text-lg font-semibold text-white"></h3>
         <button type="button" onclick="closeLegalModal()" aria-label="Cerrar" class="w-8 h-8 rounded-full bg-graphite text-neutral-300 hover:text-white flex items-center justify-center">
-          <i class="ph ph-x text-base"></i>
+          <svg aria-hidden="true" class="inline-block shrink-0 w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
         </button>
       </div>
       <p id="legal-body" class="text-sm text-neutral-400 leading-relaxed"></p>
     </div>
   </div>
 
+  <div id="offline-banner" role="status" aria-live="polite" hidden class="bs-offline-banner">Sin conexión a internet. Algunas acciones externas pueden no estar disponibles.</div>
+
   <!-- TOAST -->
-  <div id="toast" role="status" aria-live="polite" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] rounded-full bg-white text-obsidian px-5 py-2.5 text-sm font-semibold opacity-0 pointer-events-none transition-all duration-500 ease-fluid"></div>
+  <div id="toast" role="status" aria-live="polite" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] rounded-full bg-white text-obsidian px-5 py-2.5 text-sm font-semibold opacity-0 pointer-events-none transition-[background-color,border-color,color,opacity,transform] duration-300 ease-fluid"></div>
 
   <!-- ================================================================
        APP LOGIC

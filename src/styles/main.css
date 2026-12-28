@@ -3,9 +3,9 @@
 }
 
 body {
-  background-color: #000000;
+  background-color: var(--obsidian);
   color: #F5F5F4;
-  font-family: 'Manrope', sans-serif;
+  font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
@@ -55,7 +55,7 @@ p {
 
 /* Word-by-word tagline reveal */
 .tagline-word {
-  color: rgba(255, 255, 255, 0.25);
+  color: rgba(255, 255, 255, 0.56);
   transition: color 700ms cubic-bezier(0.32, 0.72, 0, 1);
   display: inline-block;
   margin-right: 0.26em;
@@ -247,4 +247,136 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   border-radius: 9999px;
   background: #F4771B;
   flex-shrink: 0;
+}
+
+/* Skeleton Loader reutilizable */
+@keyframes bs-shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+.bs-skeleton {
+  position: relative;
+  overflow: hidden;
+  background-color: #181818;
+}
+.bs-skeleton::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.08) 50%, transparent 100%);
+  animation: bs-shimmer 1.4s ease-in-out infinite;
+}
+
+/* Showroom incrustado con vista previa progresiva y skeleton */
+.bs-embed-shell {
+  position: relative;
+}
+.bs-embed-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: #131209;
+  transition: opacity 280ms ease;
+}
+.bs-embed-overlay[hidden] {
+  display: none !important;
+}
+.bs-embed-overlay.is-loaded {
+  opacity: 0;
+  pointer-events: none;
+}
+.bs-embed-preview {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.34;
+  filter: blur(2px);
+}
+.bs-embed-scrim {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, rgba(19, 18, 9, 0.55) 0%, rgba(0, 0, 0, 0.86) 100%);
+}
+.bs-embed-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 24px;
+  text-align: center;
+}
+.bs-embed-overlay .bs-skeleton {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  background-color: transparent;
+}
+.bs-embed-overlay.is-loading .bs-skeleton {
+  opacity: 1;
+}
+
+/* Trigger accesible para tarjetas completas sin anidar encabezados dentro de <button> */
+.bs-card-trigger {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  border-radius: inherit;
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+}
+.bs-card-trigger:focus-visible {
+  outline: 2px solid #F4771B;
+  outline-offset: 2px;
+}
+
+/* Banner discreto de estado sin conexión */
+.bs-offline-banner {
+  position: fixed;
+  left: 50%;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  z-index: 65;
+  max-width: calc(100vw - 24px);
+  padding: 10px 18px;
+  border-radius: 9999px;
+  background: #1F1F1F;
+  border: 1px solid rgba(244, 119, 27, 0.55);
+  color: #F2F1EE;
+  font-size: 13px;
+  font-weight: 500;
+  text-align: center;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6);
+}
+.bs-offline-banner[hidden] {
+  display: none !important;
+}
+
+/* Respeto estricto a prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    transition: none !important;
+  }
+  .bs-skeleton::after {
+    animation: none !important;
+  }
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
 }

@@ -182,6 +182,8 @@
         disposePano();
         closeOverlays();
         closeCompare();
+        const ld = $('.sr-loading-overlay'); if (ld) ld.hidden = true;
+        const er = $('.sr-error-overlay'); if (er) er.hidden = true;
       }
     }
 
@@ -429,7 +431,7 @@
 
       // Dual mode switch
       S.fScale = 1; S.fX = 0; S.fY = 0;
-      if (sc.mode === 'panorama360' && typeof THREE !== 'undefined') {
+      if (sc.mode === 'panorama360') {
         const wasLive = S.panoIsLive && !!S.panoRenderer;
         if (!wasLive) commitSceneHud();
         flatStage.classList.add('is-pano-hidden');
@@ -482,7 +484,7 @@
         const b = document.createElement('button');
         b.type = 'button';
         b.className = 'sr-strip-item' + (sc.id === S.currentSceneId ? ' is-current' : '');
-        b.innerHTML = `<img src="${esc(sc.thumb || sc.image)}" alt="" /><span>${esc(sc.shortName)}</span>`;
+        b.innerHTML = `<img src="${esc(sc.thumb || sc.image)}" alt="" loading="lazy" decoding="async" /><span>${esc(sc.shortName)}</span>`;
         b.addEventListener('click', () => openScene(sc.id));
         strip.appendChild(b);
       });
@@ -494,7 +496,7 @@
         b.type = 'button';
         b.className = 'sr-sheet-item' + (sc.id === S.currentSceneId ? ' is-current' : '');
         const sub = sc.pendingPreview ? 'Próximo espacio' : (sc.mode === 'panorama360' ? 'Recorrido 360° conceptual' : (sc.conceptual ? 'Propuesta conceptual' : 'Render real'));
-        b.innerHTML = `<img src="${esc(sc.thumb || sc.image)}" alt="" /><div><strong>${esc(sc.name)}</strong><span>${sub}</span></div>`;
+        b.innerHTML = `<img src="${esc(sc.thumb || sc.image)}" alt="" loading="lazy" decoding="async" /><div><strong>${esc(sc.name)}</strong><span>${sub}</span></div>`;
         b.addEventListener('click', () => openScene(sc.id));
         list.appendChild(b);
       });
@@ -511,6 +513,14 @@
     const { applyCmpTransform, closeCompare, disposePano, ensureNightTextureLoaded, openCompare, renderCompare, startPanorama360, syncPanoSize, updatePanoHotspots } = ctx;
 
     // --- Event Wiring ---
+    const retrySceneBtn = $('.sr-retry-scene');
+    if (retrySceneBtn) {
+      retrySceneBtn.addEventListener('click', () => {
+        const errEl = $('.sr-error-overlay');
+        if (errEl) errEl.hidden = true;
+        if (S.currentSceneId) openScene(S.currentSceneId);
+      });
+    }
     $('.sr-enter-plan').addEventListener('click', () => renderPlan());
     $('.sr-enter-direct').addEventListener('click', () => {
       const first = (project().scenes || []).find(s => !s.pendingPreview) || (project().scenes || [])[0];

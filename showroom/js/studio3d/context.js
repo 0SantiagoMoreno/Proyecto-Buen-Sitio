@@ -543,6 +543,7 @@
     return {
       build: buildContext,
       applyMode: applyContextMode,
+      dispose: disposeContext,
       get instances() { return contextInstanceCount; },
       get meshes() { return contextItems.length; }
     };

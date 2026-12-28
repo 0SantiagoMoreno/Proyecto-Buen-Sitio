@@ -16,11 +16,37 @@ document.getElementById('contact-form').addEventListener('submit', e => {
   const errEmail = document.getElementById('err-email');
   const errMsg = document.getElementById('err-message');
 
-  let valid = true;
-  if (!name.value.trim()) { errName.classList.remove('hidden'); valid = false; } else errName.classList.add('hidden');
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) { errEmail.classList.remove('hidden'); valid = false; } else errEmail.classList.add('hidden');
-  if (!message.value.trim()) { errMsg.classList.remove('hidden'); valid = false; } else errMsg.classList.add('hidden');
-  if (!valid) return;
+  const nameBad = !name.value.trim();
+  const emailBad = !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim());
+  const msgBad = !message.value.trim();
+
+  errName.classList.toggle('hidden', !nameBad);
+  name.setAttribute('aria-invalid', String(nameBad));
+  errEmail.classList.toggle('hidden', !emailBad);
+  email.setAttribute('aria-invalid', String(emailBad));
+  errMsg.classList.toggle('hidden', !msgBad);
+  message.setAttribute('aria-invalid', String(msgBad));
+
+  const firstInvalid = nameBad ? name : emailBad ? email : msgBad ? message : null;
+  if (firstInvalid) {
+    firstInvalid.focus();
+    return;
+  }
+
+  if (navigator.onLine === false) {
+    showToast('Sin conexión: conéctate a internet para enviar por WhatsApp.');
+    return;
+  }
+
+  const submitBtn = e.currentTarget.querySelector('button[type="submit"]');
+  if (submitBtn) {
+    submitBtn.disabled = true;
+    submitBtn.classList.add('opacity-70', 'cursor-not-allowed');
+    setTimeout(() => {
+      submitBtn.disabled = false;
+      submitBtn.classList.remove('opacity-70', 'cursor-not-allowed');
+    }, 1200);
+  }
 
   const text = `Hola Buen Sitio, deseo contactar y agendar una cita.%0A%0A` +
     `Nombre: ${encodeURIComponent(name.value.trim())}%0A` +
@@ -29,5 +55,6 @@ document.getElementById('contact-form').addEventListener('submit', e => {
     `Terreno: ${encodeURIComponent(land)}%0A` +
     `Proyecto: ${encodeURIComponent(message.value.trim())}`;
 
+  showToast('Abriendo conversación en WhatsApp…');
   window.open(`https://wa.me/573103553572?text=${text}`, '_blank', 'noopener');
 });

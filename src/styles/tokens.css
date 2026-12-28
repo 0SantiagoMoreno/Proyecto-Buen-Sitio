@@ -1,0 +1,22 @@
+/* Buen Sitio — tokens visuales compartidos (portada y showroom) */
+:root {
+  color-scheme: dark;
+  --obsidian: #000000;
+  --warmblack: #131209;
+  --charcoal: #181818;
+  --graphite: #1F1F1F;
+  --slatearch: #272727;
+  --stonegray: #313131;
+  --navy: #102A39;
+  --petrol: #205774;
+  --accent: #F4771B;
+  --sand: #C6B292;
+  --text: #F2F1EE;
+  --muted: #A9A69E;
+  --border: rgba(255, 255, 255, 0.11);
+  --glass: rgba(18, 18, 16, 0.72);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-fluid: cubic-bezier(0.32, 0.72, 0, 1);
+  --font-sans: 'Manrope', system-ui, -apple-system, sans-serif;
+  --font-mono: 'Geist Mono', monospace;
+}

@@ -4,17 +4,27 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Buen Sitio · Showroom Virtual 360° / 3D</title>
-  <link rel="icon" type="image/png" href="./assets/brand/favicon-pin.png" />
+  <meta name="description" content="Showroom virtual 360°, plantas interactivas y estudio 3D/BIM/CAD de Buen Sitio Arquitectura: Cerro de la Cruz, Chalet Charta y Ruitoque Ocean House." />
+  <link rel="canonical" href="https://0santiagomoreno.github.io/Proyecto-Buen-Sitio/showroom/" />
+  <meta property="og:url" content="https://0santiagomoreno.github.io/Proyecto-Buen-Sitio/showroom/" />
+  <meta property="og:title" content="Buen Sitio · Showroom Virtual 360° / 3D" />
+  <meta property="og:description" content="Recorridos virtuales 360° día y noche, plantas interactivas y maquetas 3D/BIM/CAD de Buen Sitio Arquitectura." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://0santiagomoreno.github.io/Proyecto-Buen-Sitio/showroom/assets/cerro/exterior.webp" />
+  <meta name="theme-color" content="#131209" />
+  <link rel="icon" type="image/png" href="../assets/favicon-pin.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
+  <link rel="stylesheet" href="../src/styles/tokens.css">
   <link rel="stylesheet" href="./styles/showroom.css">
 </head>
 <body>
 
   <header class="app-header">
     <div class="brand">
-      <img src="./assets/brand/logo-dark.png" alt="Buen Sitio" />
+      <img src="../assets/logo-dark.webp" alt="Buen Sitio" width="640" height="121" decoding="async" />
       <span class="brand-tag">Showroom virtual</span>
       <a href="../index.html" class="back-site-btn" id="btnBackToSite" aria-label="Volver al sitio principal">← Volver al sitio</a>
     </div>
@@ -26,6 +36,7 @@
   </header>
 
   <main class="studio-wrap">
+    <h1 class="sr-only">Buen Sitio — Showroom Virtual 360° y Estudio 3D</h1>
     <div class="studio-bar">
       <div class="studio-status">
         <span class="status-dot"></span>
@@ -53,6 +64,16 @@
       <!-- 3D / BIM / CAD Pane (WebGL pauses cleanly when inactive) -->
       <div id="pane3d" class="pane-3d" hidden>
         <canvas id="studioCanvas" aria-label="Maqueta tridimensional interactiva"></canvas>
+        <div class="sr-loading-overlay sr-3d-loading" hidden aria-live="polite">
+          <div class="sr-loading-content">
+            <span>Preparando estudio 3D…</span>
+            <div class="sr-loading-track" aria-hidden="true"><span class="sr-loading-bar"></span></div>
+          </div>
+        </div>
+        <div class="sr-error-overlay sr-3d-error" role="alert" hidden>
+          <p class="sr-3d-error-msg">No se pudo cargar el estudio 3D. Revisa tu conexión e intenta nuevamente.</p>
+          <button type="button" class="sr-btn-primary sr-retry-3d">Reintentar</button>
+        </div>
         <div class="bar-3d">
           <div class="layer-checks">
             <label><input type="checkbox" checked data-layer="structure" /> Estructura</label>
@@ -72,8 +93,8 @@
 
       <!-- Clean Render Pane (zero numbered pins + 1 discreet Abrir recorrido button) -->
       <div id="paneRender" class="pane-render is-cerro" hidden>
-        <img id="renderImg" class="is-day-layer" src="./assets/cerro/exterior.webp" alt="Render del proyecto" />
-        <img id="renderImgNight" class="is-night-layer" alt="" aria-hidden="true" />
+        <img id="renderImg" class="is-day-layer" src="./assets/cerro/exterior.webp" alt="Render del proyecto" width="1280" height="720" loading="lazy" decoding="async" />
+        <img id="renderImgNight" class="is-night-layer" alt="" aria-hidden="true" decoding="async" />
         <div class="render-footer">
           <span id="renderCaption" class="render-caption">Cerro de la Cruz · Render del portafolio</span>
           <button type="button" class="sr-btn-primary" id="btnOpenTourFromRender">Abrir recorrido</button>
@@ -90,18 +111,10 @@
     </div>
   </main>
 
-  <script src="./vendor/three.min.js"></script>
+  <div id="srOfflineBanner" class="sr-offline-banner" role="status" aria-live="polite" hidden>Sin conexión: algunas escenas 360° nuevas podrían no cargarse.</div>
+
   <script src="./data/tour-data.js"></script>
-  <script src="./js/studio3d/geometry-kit.js"></script>
-  <script src="./js/studio3d/materials.js"></script>
-  <script src="./js/studio3d/context.js"></script>
-  <script src="./js/studio3d/night-lights.js"></script>
-  <script src="./js/studio3d/bloom.js"></script>
-  <script src="./js/studio3d/cpu-renderer.js"></script>
-  <script src="./js/models/charta.js"></script>
-  <script src="./js/models/ruitoque.js"></script>
-  <script src="./js/models/cerro.js"></script>
-  <script src="./js/studio3d/studio3d.js"></script>
+  <script src="./js/core/engine-loader.js"></script>
   <script src="./js/components/tour-template.js"></script>
   <script src="./js/core/image-cache.js"></script>
   <script src="./js/panorama/panorama-engine.js"></script>

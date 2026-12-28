@@ -126,10 +126,27 @@
       return true;
     }
 
+    function dispose() {
+      [rtScene, rtBloomA, rtBloomB].forEach(rt => {
+        if (rt) { try { rt.dispose(); } catch (e) {} }
+      });
+      rtScene = null; rtBloomA = null; rtBloomB = null;
+      [brightMat, blurMat, compMat].forEach(mat => {
+        if (mat) { try { mat.dispose(); } catch (e) {} }
+      });
+      brightMat = null; blurMat = null; compMat = null;
+      if (bloomQuad && bloomQuad.geometry) {
+        try { bloomQuad.geometry.dispose(); } catch (e) {}
+      }
+      bloomQuad = null; bloomQuadScene = null; bloomQuadCam = null;
+      bloomReady = false;
+    }
+
     return {
       ensure: ensureBloomPipeline,
       resize: resizeBloomTargets,
       render,
+      dispose,
       allow(flag) { bloomAllowed = flag; },
       get ready() { return bloomReady; }
     };

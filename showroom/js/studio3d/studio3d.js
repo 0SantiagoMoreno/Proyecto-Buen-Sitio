@@ -195,7 +195,8 @@
         keyLight = new THREE.DirectionalLight(0xfff5e4, 1.85);
         keyLight.position.set(-9, 15, 9);
         keyLight.castShadow = true;
-        keyLight.shadow.mapSize.set(2048, 2048);
+        const shadowSize = (typeof window !== 'undefined' && window.innerWidth < 768) ? 1024 : 2048;
+        keyLight.shadow.mapSize.set(shadowSize, shadowSize);
         keyLight.shadow.camera.left = -24;
         keyLight.shadow.camera.right = 24;
         keyLight.shadow.camera.top = 24;
@@ -494,6 +495,24 @@
       }
     }
 
+    function disposeActiveModel() {
+      if (meshGroup) {
+        scene.remove(meshGroup);
+        for (const p of meshes) {
+          if (p.obj && p.obj.geometry) p.obj.geometry.dispose();
+          if (p.edges) {
+            p.edges.geometry.dispose();
+            p.edges.material.dispose();
+          }
+        }
+        meshGroup = null;
+        meshes = [];
+      }
+      if (context && context.dispose) context.dispose();
+      if (bloom && bloom.dispose) bloom.dispose();
+      builtKey = null;
+    }
+
     function setActive(flag) {
       isActive = !!flag;
       if (isActive) {
@@ -501,12 +520,28 @@
         if (builtKey !== active) build(active);
         size();
         needDraw = true;
-        if (!rafId) rafId = requestAnimationFrame(tick);
-      } else if (rafId) {
-        cancelAnimationFrame(rafId);
-        rafId = null;
+        if (!rafId && !document.hidden) rafId = requestAnimationFrame(tick);
+      } else {
+        if (rafId) {
+          cancelAnimationFrame(rafId);
+          rafId = null;
+        }
+        if (ready) disposeActiveModel();
       }
     }
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) {
+        if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+      } else if (isActive && ready && !rafId) {
+        needDraw = true;
+        rafId = requestAnimationFrame(tick);
+      }
+    });
+
+    canvas.addEventListener('webglcontextlost', () => {
+      if (bloom && bloom.dispose) bloom.dispose();
+    });
 
     function zoomBy(mult) {
       if (!ready) return;

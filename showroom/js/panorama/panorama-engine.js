@@ -3,7 +3,7 @@
   'use strict';
   BS.createPanorama = function (ctx) {
     const S = ctx.S;
-    const { root, prefersReduced, isMobileMQ, sceneById, shell, hotspotsLayer, decodedImgCache, loadDecodedImage, cancelIdlePreload } = ctx;
+    const { $, root, prefersReduced, isMobileMQ, sceneById, shell, hotspotsLayer, decodedImgCache, loadDecodedImage, cancelIdlePreload } = ctx;
 
     // WebGL cleanup for panorama360 (replaces canvas element on dispose so subsequent WebGL re-entry never hits permanent loseContext)
     function disposePano() {
@@ -54,6 +54,8 @@
       } else if (S.panoCanvas) {
         S.panoCanvas.hidden = true;
       }
+      const loadingEl = $('.sr-loading-overlay');
+      if (loadingEl) loadingEl.hidden = true;
     }
 
     function syncPanoSize() {
@@ -339,7 +341,6 @@
     }
 
     function startPanorama360(scene, onCommitted) {
-      if (typeof THREE === 'undefined') return false;
       const token = ++S.panoSceneLoadToken;
       const keepVisible = S.panoIsLive && !!S.panoRenderer;
       if (keepVisible) {
@@ -351,12 +352,24 @@
         S.panoCanvas.style.opacity = '0';
       }
 
+      const loadingEl = $('.sr-loading-overlay');
+      const errorEl = $('.sr-error-overlay');
+      if (errorEl) errorEl.hidden = true;
+      if (!keepVisible && loadingEl) {
+        const prevImg = loadingEl.querySelector('.sr-loading-preview');
+        if (prevImg && scene.thumb) prevImg.src = scene.thumb;
+        loadingEl.hidden = false;
+      }
+
+      const threePromise = (typeof window.THREE !== 'undefined')
+        ? Promise.resolve(window.THREE)
+        : (BS.ensureThree ? BS.ensureThree() : Promise.reject(new Error('Three.js loader unavailable')));
       const dayPromise = loadDecodedImage(scene.image);
       const nightPromise = (S.isNightMode && scene.nightSrc)
         ? loadDecodedImage(scene.nightSrc).catch(() => null)
         : Promise.resolve(null);
 
-      Promise.all([dayPromise, nightPromise]).then(([dayImg, nightImg]) => {
+      Promise.all([threePromise, dayPromise, nightPromise]).then(([, dayImg, nightImg]) => {
         if (token !== S.panoSceneLoadToken || !S.isActive || S.viewState !== 'scene') return;
         try {
           ensurePanoEngine();
@@ -449,6 +462,7 @@
             S.panoRenderer.render(S.panoFadeScene, S.panoFadeCam);
             S.panoRenderer.autoClear = prevAuto;
           }
+          if (loadingEl) loadingEl.hidden = true;
           S.panoCanvas.style.opacity = '1';
           updatePanoHotspots(scene);
           startPanoLoop();
@@ -458,12 +472,35 @@
         } catch (err) {
           S.isTransitioning = false;
           disposePano();
+          if (errorEl) {
+            const msgEl = errorEl.querySelector('.sr-error-msg');
+            if (msgEl) msgEl.textContent = 'No se pudo inicializar el visor 360° en este navegador.';
+            errorEl.hidden = false;
+          }
         }
       }).catch(() => {
-        if (token === S.panoSceneLoadToken) S.isTransitioning = false;
+        if (token === S.panoSceneLoadToken) {
+          S.isTransitioning = false;
+          if (loadingEl) loadingEl.hidden = true;
+          if (errorEl) {
+            const msgEl = errorEl.querySelector('.sr-error-msg');
+            if (msgEl) msgEl.textContent = navigator.onLine === false
+              ? 'Sin conexión a internet. Conéctate y pulsa Reintentar.'
+              : 'No se pudo cargar esta escena 360°. Intenta nuevamente.';
+            errorEl.hidden = false;
+          }
+        }
       });
       return true;
     }
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) {
+        if (S.panoRaf) { cancelAnimationFrame(S.panoRaf); S.panoRaf = null; }
+      } else if (S.panoRenderer && S.isActive && S.viewState === 'scene' && S.panoIsLive) {
+        startPanoLoop();
+      }
+    });
 
     function updatePanoHotspots(scene) {
       if (!S.panoCamera || !scene.hotspots) return;
