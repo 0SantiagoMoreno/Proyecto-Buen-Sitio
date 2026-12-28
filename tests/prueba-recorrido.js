@@ -58,8 +58,8 @@
       info.vistas[mode] = (info.vistas[mode] || 0) + 1;
       await drag(mode === 'panorama360' ? '.sr-pano-canvas' : '.sr-scene');
       if (mode === 'panorama360') {
-        const diag = window.__SHOWROOM_API__.getRenderDiagnostics();
-        info.pano = `${diag.bufW}x${diag.bufH}`;
+        const lienzo = $('.sr-pano-canvas');
+        info.pano = `${lienzo.width}x${lienzo.height}`;
       }
     }
     for (const s of ['.sr-toggle-mini', '.sr-toggle-strip', '.sr-toggle-info', '.sr-info-close', '.sr-open-sheet']) {

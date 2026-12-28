@@ -9,8 +9,8 @@ const processCases = {
     tag: 'Vivienda de autor · Santander',
     model: 'charta',
     before: './assets/img_2026-11-06_at_05.19.04.webp',
-    after: './assets/74574574575.webp',
-    enhancedAfter: './assets/charta-enhanced.webp',
+    after: './showroom/assets/charta/exterior-original.webp',
+    enhancedAfter: './showroom/assets/charta/exterior.webp',
     labelBefore: '01 Modelo CAD geométrico',
     labelAfter: '02 Render 3D original',
     labelAfterEnhanced: '02 Render 3D mejorado',
@@ -23,8 +23,8 @@ const processCases = {
   cerro: {
     tag: 'Parque temático · Manaure, Cesar',
     model: 'cerro',
-    before: './assets/6262662662.webp',
-    after: './assets/132131231.webp',
+    before: './showroom/assets/cerro/bim-estructura.webp',
+    after: './showroom/assets/cerro/planta-aerea.webp',
     labelBefore: '01 Esqueleto estructural BIM',
     labelAfter: '02 Parque temático 3D',
     steps: [
@@ -37,7 +37,7 @@ const processCases = {
     tag: 'Proceso constructivo · Ruitoque',
     model: 'ruitoque',
     before: './assets/23523523523235.webp',
-    after: './assets/33333333333333333.webp',
+    after: './showroom/assets/ruitoque/planta-aerea.webp',
     labelBefore: '01 Proceso en obra real',
     labelAfter: '02 Obra terminada aérea',
     steps: [

@@ -120,6 +120,6 @@
       scheduleIdlePreload(scene);
     }
 
-    return { decodedImgCache, preloadUrl, loadDecodedImage, cancelIdlePreload, scheduleIdlePreload, preloadAdjacent };
+    return { preloadUrl, loadDecodedImage, cancelIdlePreload, scheduleIdlePreload, preloadAdjacent };
   };
 })(window.BuenSitioTour = window.BuenSitioTour || {});

@@ -45,6 +45,10 @@ Backend, base de datos, autenticación y pagos: **no existen**. El contacto abre
 | Nombres insertados con `innerHTML` sin escapar | Se escapan con `BuenSitioTour.esc` |
 | `buensitio:selectProject` aceptaba cualquier origen | Solo de la página que incrusta el showroom, mismo origen |
 | Tailwind y Phosphor sin versión fija | Fijados en 3.4.17 y 2.1.2 (lo que ya se estaba cargando) |
+| Un registro dañado en `localStorage` dejaba el catálogo vacío | Se descartan los registros sin nombre o ubicación |
+| 16 imágenes repetidas entre `assets/` y `showroom/assets/` | Una sola copia; la página principal apunta a `showroom/assets/` |
+| Copia antigua `BuenSitio Maqueta.html` y 5 interiores sin uso | Eliminados (siguen en el historial de Git) |
+| Código de diagnóstico, estilos del visor viejo y funciones sin referencias | Eliminados |
 | Funciones sin uso en el visor 3D | Eliminadas (`rails`, `deck`, `hedge`, `palm`, `groundBase`) |
 
 También: móvil horizontal, pestaña CAD a 320 px, botones pequeños, doble scroll del showroom incrustado, visor pequeño en pantallas grandes, cruz cortada en vertical, zoom con dos dedos, pérgola de Ruitoque sin GPU y nombres de proyecto inválidos en la URL.
@@ -62,7 +66,7 @@ También: móvil horizontal, pestaña CAD a 320 px, botones pequeños, doble scr
 **No probado:** teléfono o tableta reales, Safari/iOS, Firefox (no está instalado), pantalla completa (el panel de vista previa la rechaza; el botón sí llama a la función), envío real por WhatsApp.
 
 ## 5. Pendiente
+- Ninguna de las dos páginas define política de seguridad de contenido (CSP).
 - ESLint y GitHub Actions: requieren autorización para instalar.
 - Google Fonts no permite fijar versión; Tailwind y Phosphor van sin SRI.
-- `BuenSitio Maqueta.html` (11,2 MB) parece una copia anterior de `index.html`; ningún archivo la enlaza. Confirmar antes de borrar.
-- 8 recursos del showroom sin referencias (p. ej. `cerro/interior-*.jpg`). Confirmar antes de borrar.
+- Claves de `tour.json` que ningún script lee: `category`, `compareReady`, `description`, `group`, `hasDayNight`, `spaceId`, `subtitle`, `version`. Confirmar antes de borrar.

@@ -121,7 +121,6 @@
   document.addEventListener('webglcontextrestored', e => e.target.classList.remove('is-gl-lost'), true);
 
   // Deep-linking (?project=cerro|ruitoque|charta, ?embed=1, ?mode=night, ?tab=3D|BIM|CAD|Render|Recorrido)
-  window.__STUDIO3D_API__ = studio3d;
   window.__SHOWROOM_API__ = showroom;
   const params = new URLSearchParams(window.location.search);
   let isEmbedded = params.get('embed') === '1';

@@ -132,44 +132,6 @@ section[id] {
   scroll-margin-top: 96px;
 }
 
-/* Studio 3D stage */
-.viewer-stage {
-  position: relative;
-  width: 100%;
-  flex: 1 1 auto;
-  min-height: 420px;
-  background-color: #10171D;
-  overflow: hidden;
-}
-@media (min-width: 640px) {
-  .viewer-stage { min-height: 480px; }
-}
-@media (min-width: 1024px) {
-  .viewer-stage { min-height: 540px; }
-}
-#modelCanvas {
-  width: 100%;
-  height: 100%;
-  display: block;
-  cursor: grab;
-  touch-action: none;
-}
-#modelCanvas:active {
-  cursor: grabbing;
-}
-#renderPreview {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-.view-buttons button:disabled,
-input[data-layer]:disabled {
-  opacity: 0.35;
-  cursor: not-allowed;
-}
-
 /* Focus rings */
 a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
   outline: 2px solid #F4771B;

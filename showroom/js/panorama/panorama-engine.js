@@ -3,7 +3,7 @@
   'use strict';
   BS.createPanorama = function (ctx) {
     const S = ctx.S;
-    const { root, prefersReduced, isMobileMQ, sceneById, shell, hotspotsLayer, decodedImgCache, loadDecodedImage, cancelIdlePreload } = ctx;
+    const { root, prefersReduced, isMobileMQ, sceneById, shell, hotspotsLayer, loadDecodedImage, cancelIdlePreload } = ctx;
 
     // WebGL cleanup for panorama360 (replaces canvas element on dispose so subsequent WebGL re-entry never hits permanent loseContext)
     function disposePano() {
@@ -58,9 +58,7 @@
 
     function syncPanoSize() {
       if (!S.panoRenderer || !S.panoCamera) return;
-      const isFs = !!(document.fullscreenElement || document.webkitFullscreenElement);
-      const rectEl = isFs ? shell : shell;
-      const r = rectEl.getBoundingClientRect();
+      const r = shell.getBoundingClientRect();
       const fallR = r.width >= 2 && r.height >= 2 ? r : root.getBoundingClientRect();
       if (fallR.width < 2 || fallR.height < 2) return;
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -75,10 +73,6 @@
         const sc = S.panoActiveScene || sceneById(S.currentSceneId);
         if (sc) updatePanoHotspots(sc);
       }
-      const maxAniso = S.panoRenderer.capabilities.getMaxAnisotropy ? S.panoRenderer.capabilities.getMaxAnisotropy() : 1;
-      const maxTex = S.panoRenderer.capabilities.maxTextureSize || 0;
-      const hasNight = S.panoUniforms ? S.panoUniforms.uHasNightTex.value > 0.5 : false;
-      shell.dataset.renderDiag = `${S.panoCanvas.width}x${S.panoCanvas.height} css=${rw}x${rh} dpr=${dpr} maxTex=${maxTex} aniso=${maxAniso} fs=${isFs} night=${S.isNightMode} nightTex=${hasNight} cache=${decodedImgCache.size}`;
     }
 
     function makePanoTexture(img, maxAniso) {
@@ -487,6 +481,6 @@
       });
     }
 
-    return { disposePano, syncPanoSize, makePanoTexture, ensureNightTextureLoaded, dirFromYawPitch, buildLightUniformArrays, ensurePanoEngine, ensurePanoPrevRT, startPanoLoop, startPanorama360, updatePanoHotspots };
+    return { disposePano, syncPanoSize, ensureNightTextureLoaded, startPanorama360, updatePanoHotspots };
   };
 })(window.BuenSitioTour = window.BuenSitioTour || {});

@@ -130,8 +130,7 @@
       ensure: ensureBloomPipeline,
       resize: resizeBloomTargets,
       render,
-      allow(flag) { bloomAllowed = flag; },
-      get ready() { return bloomReady; }
+      allow(flag) { bloomAllowed = flag; }
     };
   };
 })(window.BuenSitioStudio3D = window.BuenSitioStudio3D || { models: {} });

@@ -4,31 +4,25 @@
   function initStudio3D(opts) {
     let canvas = document.getElementById(opts.canvasId);
     if (!canvas || typeof THREE === 'undefined') {
-      return { setModel() {}, setMode() {}, setLayer() {}, setActive() {}, reset() {}, zoom() {}, rotate() {}, resize() {}, getDiagnostics: () => ({ initialized: false, engine: 'unavailable' }) };
+      return { setModel() {}, setMode() {}, setLayer() {}, setActive() {}, reset() {}, zoom() {}, rotate() {} };
     }
 
     let cpu = null;
 
     const specs = {
       charta: {
-        name: 'Chalet Charta',
-        desc: 'Vivienda campestre de cubierta piramidal, estructura elevada y terrazas panorámicas sobre una ladera en Santander.',
         distance: 21,
         target: [-0.4, 2.9, 0.4],
         yaw: 0.4,
         pitch: 0.24
       },
       ruitoque: {
-        name: 'Ruitoque Ocean House',
-        desc: 'Vivienda contemporánea en voladizo con piedra laja, pérgola frontal listonada con LED, muros verdes 3D, garaje con columnas en V y terraza trasera con piscina.',
         distance: 20.5,
         target: [-0.1, 2.25, 0.65],
         yaw: 0.44,
         narrow: 1.55
       },
       cerro: {
-        name: 'Cerro de la Cruz',
-        desc: 'Parque temático y mirador escalonado en Manaure con Cristo monumental sobre pedestal, domo de vidrio, columnas tipo árbol, terraza de cafetería con parasoles y personas a escala.',
         distance: 29.0,
         target: [0.7, 6.1, 0.4],
         yaw: 0.36,
@@ -514,25 +508,6 @@
       cameraUpdate();
     }
 
-    function getDiagnostics() {
-      const r = canvas.getBoundingClientRect();
-      return {
-        initialized,
-        engine: initialized ? (renderer ? 'webgl' : 'cpu') : 'lazy-paused',
-        antialias: true,
-        dpr: Math.min(devicePixelRatio || 1, 2),
-        cssW: Math.round(r.width),
-        cssH: Math.round(r.height),
-        bufW: canvas.width,
-        bufH: canvas.height,
-        maxAnisotropy: renderer ? renderer.capabilities.getMaxAnisotropy() : 1,
-        nightMode: isNight,
-        bloomActive: bloomActive && bloom.ready,
-        contextInstances: context.instances,
-        contextMeshes: context.meshes
-      };
-    }
-
     return {
       setModel(key) {
         active = specs[key] ? key : 'cerro';
@@ -553,9 +528,7 @@
       setActive,
       reset,
       zoom: zoomBy,
-      rotate(delta) { if (!ready) return; yaw += delta; cameraUpdate(); },
-      resize: size,
-      getDiagnostics
+      rotate(delta) { if (!ready) return; yaw += delta; cameraUpdate(); }
     };
   }
 

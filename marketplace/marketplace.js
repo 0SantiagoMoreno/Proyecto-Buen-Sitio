@@ -9,7 +9,8 @@ window.demoListings = demoListings;
 let savedListings = [];
 try {
   const parsed = JSON.parse(localStorage.getItem('buensitio-listings') || '[]');
-  if (Array.isArray(parsed)) savedListings = parsed;
+  // Un registro dañado (nulo o sin nombre o ubicación) no debe dejar el catálogo vacío
+  if (Array.isArray(parsed)) savedListings = parsed.filter(x => x && typeof x.name === 'string' && typeof x.location === 'string');
 } catch {}
 
 let marketFilter = 'Todos';

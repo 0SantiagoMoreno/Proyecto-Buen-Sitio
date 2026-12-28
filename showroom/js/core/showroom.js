@@ -96,7 +96,7 @@
       get loadedImages() { return S.loadedImages; },
       get isNightMode() { return S.isNightMode; }
     };
-    const { decodedImgCache, preloadUrl, loadDecodedImage, cancelIdlePreload, scheduleIdlePreload, preloadAdjacent } = BS.createImageCache(host);
+    const { preloadUrl, loadDecodedImage, cancelIdlePreload, scheduleIdlePreload, preloadAdjacent } = BS.createImageCache(host);
 
     BS.renderTemplate(root, data);
 
@@ -502,13 +502,13 @@
 
     // Los módulos se llaman entre sí a través de ctx
     const ctx = {
-      S, opts, root, data, prefersReduced, isMobileMQ, $, $$, project, sceneById, shell, flatA, flatB, flatStage, hotspotsLayer, decodedImgCache, preloadUrl, loadDecodedImage, cancelIdlePreload, scheduleIdlePreload, preloadAdjacent
+      S, opts, root, data, prefersReduced, isMobileMQ, $, $$, project, sceneById, shell, flatA, flatB, flatStage, hotspotsLayer, preloadUrl, loadDecodedImage, cancelIdlePreload, scheduleIdlePreload, preloadAdjacent
     };
     const panorama = BS.createPanorama(ctx);
     const compare = BS.createCompare(ctx);
     const gestures = BS.createGestures(ctx);
     Object.assign(ctx, panorama, compare, { applyFlatTransform, closeOverlays, renderOpening, renderPlan });
-    const { applyCmpTransform, closeCompare, disposePano, ensureNightTextureLoaded, openCompare, renderCompare, startPanorama360, syncPanoSize, updatePanoHotspots } = ctx;
+    const { applyCmpTransform, closeCompare, disposePano, ensureNightTextureLoaded, openCompare, startPanorama360, syncPanoSize } = ctx;
 
     // --- Event Wiring ---
     $('.sr-enter-plan').addEventListener('click', () => renderPlan());
@@ -598,29 +598,6 @@
       }
     }
 
-    function setPanoView(yawDeg, pitchDeg, fov) {
-      if (!S.panoRenderer || !S.panoCamera) return false;
-      S.vYaw = 0; S.vPitch = 0;
-      S.tYaw = S.pYaw = (yawDeg * Math.PI) / 180;
-      S.tPitch = S.pPitch = Math.max(S.pMinPitch, Math.min(S.pMaxPitch, ((pitchDeg || 0) * Math.PI) / 180));
-      if (typeof fov === 'number') S.tFov = S.pFov = Math.max(S.pMinFov, Math.min(S.pMaxFov, fov));
-      S.panoCamera.fov = S.pFov;
-      S.panoCamera.updateProjectionMatrix();
-      S.panoCamera.rotation.set(S.pPitch, S.pYaw, 0, 'YXZ');
-      S.panoRenderer.render(S.panoScene, S.panoCamera);
-      const sc = sceneById(S.currentSceneId);
-      if (sc) updatePanoHotspots(sc);
-      return true;
-    }
-
-    function getPanoView() {
-      return {
-        yawDeg: Number(((S.pYaw * 180) / Math.PI).toFixed(1)),
-        pitchDeg: Number(((S.pPitch * 180) / Math.PI).toFixed(1)),
-        fov: Number(S.pFov.toFixed(1))
-      };
-    }
-
     function setNightMode(flag) {
       S.isNightMode = !!flag;
       S.targetNightMix = S.isNightMode ? 1.0 : 0.0;
@@ -643,33 +620,7 @@
       }
     }
 
-    function getRenderDiagnostics() {
-      const r = shell.getBoundingClientRect();
-      const rr = r.width >= 2 && r.height >= 2 ? r : root.getBoundingClientRect();
-      const tex = S.panoUniforms ? S.panoUniforms.uDayTex.value : (S.panoSphere && S.panoSphere.material ? S.panoSphere.material.map : null);
-      return {
-        dpr: Math.min(window.devicePixelRatio || 1, 2),
-        cssW: Math.round(rr.width),
-        cssH: Math.round(rr.height),
-        bufW: S.panoCanvas ? S.panoCanvas.width : 0,
-        bufH: S.panoCanvas ? S.panoCanvas.height : 0,
-        maxTextureSize: S.panoRenderer && S.panoRenderer.capabilities ? S.panoRenderer.capabilities.maxTextureSize : 0,
-        isFullscreen: !!(document.fullscreenElement || document.webkitFullscreenElement),
-        nightMode: S.isNightMode,
-        hasNightTex: S.panoUniforms ? S.panoUniforms.uHasNightTex.value > 0.5 : false,
-        isTransitioning: S.isTransitioning,
-        decodedCacheSize: decodedImgCache.size,
-        panoOpacity: S.panoCanvas ? S.panoCanvas.style.opacity : '',
-        maxAnisotropy: S.panoRenderer && S.panoRenderer.capabilities.getMaxAnisotropy ? S.panoRenderer.capabilities.getMaxAnisotropy() : 1,
-        texAnisotropy: tex ? tex.anisotropy : 0,
-        generateMipmaps: tex ? tex.generateMipmaps : null,
-        fov: Number(S.pFov.toFixed(1)),
-        minFov: S.pMinFov,
-        maxFov: S.pMaxFov
-      };
-    }
-
-    return { setActive, setProject, setNightMode, openScene, openPlan: renderPlan, setPanoView, getPanoView, getRenderDiagnostics, getState: () => ({ projectId: S.projectId, viewState: S.viewState, currentSceneId: S.currentSceneId, isNightMode: S.isNightMode }) };
+    return { setActive, setProject, setNightMode, getState: () => ({ projectId: S.projectId, viewState: S.viewState, currentSceneId: S.currentSceneId, isNightMode: S.isNightMode }) };
   }
 
   window.initBuenSitioShowroom = initShowroom;

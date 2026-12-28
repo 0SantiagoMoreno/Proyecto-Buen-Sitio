@@ -4,7 +4,6 @@
   BS.createContext = function (host, kit) {
     const { mulberry32, makeArchedPalmFrondGeo, makeFacetedCrownGeo, chartaGround, makeLeafClumpGeo } = kit;
     let contextGroup = null, contextCadGroup = null, contextItems = [], contextCadItems = [];
-    let contextInstanceCount = 0;
 
     function disposeContext() {
       if (contextGroup && host.scene) host.scene.remove(contextGroup);
@@ -21,7 +20,6 @@
       contextCadGroup = null;
       contextItems = [];
       contextCadItems = [];
-      contextInstanceCount = 0;
     }
 
     function applyContextMode() {
@@ -105,7 +103,6 @@
         im.receiveShadow = recv;
         contextGroup.add(im);
         contextItems.push({ mesh: im, dayMat, nightMat, bimMat, bimRole, castShadow: cast, receiveShadow: recv });
-        contextInstanceCount += matsList.length;
         if (cadOp > 0) {
           const eGeo = new THREE.EdgesGeometry(geo, 32);
           const posArr = [];
@@ -213,20 +210,6 @@
         geo.setIndex(indices);
         geo.computeVertexNormals();
         return geo;
-      }
-
-      // Tapered curved palm frond blade (organic silhouette instead of blunt BoxGeometry!)
-      function makePalmFrondGeo() {
-        const g = new THREE.BufferGeometry();
-        const verts = new Float32Array([
-          0, 0, 0,        -0.08, 0.02, 0.35,   0.08, 0.02, 0.35,
-          -0.08, 0.02, 0.35,  -0.14, -0.02, 0.78,  0.14, -0.02, 0.78,
-          -0.08, 0.02, 0.35,   0.14, -0.02, 0.78,  0.08, 0.02, 0.35,
-          -0.14, -0.02, 0.78,  0, -0.22, 1.28,     0.14, -0.02, 0.78
-        ]);
-        g.setAttribute('position', new THREE.BufferAttribute(verts, 3));
-        g.computeVertexNormals();
-        return g;
       }
 
       function addContourRings(radii, heightFn, op = 0.07) {
@@ -542,9 +525,7 @@
 
     return {
       build: buildContext,
-      applyMode: applyContextMode,
-      get instances() { return contextInstanceCount; },
-      get meshes() { return contextItems.length; }
+      applyMode: applyContextMode
     };
   };
 })(window.BuenSitioStudio3D = window.BuenSitioStudio3D || { models: {} });
