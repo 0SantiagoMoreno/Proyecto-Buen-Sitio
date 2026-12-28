@@ -15,7 +15,7 @@ window.__SHOWROOM_DATA__ = {
         "eyebrow": "Showroom virtual",
         "title": "Cerro de la Cruz",
         "caption": "Explora la planta aérea y recorre los 7 espacios en 360° (Día y Noche).",
-        "nightImage": "./assets/cerro/plaza-360-noche.webp"
+        "nightImage": "./assets/cerro/exterior-noche.webp"
       },
       "renderGalleryImage": "./assets/cerro/exterior.webp",
       "plan": {
@@ -78,7 +78,7 @@ window.__SHOWROOM_DATA__ = {
           "mode": "panorama360",
           "conceptual": true,
           "image": "./assets/cerro/plaza-360.webp",
-          "thumb": "./assets/cerro/plaza-360.webp",
+          "thumb": "./assets/cerro/plaza-360-thumb.webp",
           "hotspots": [
             {
               "yaw": 4,
@@ -138,7 +138,7 @@ window.__SHOWROOM_DATA__ = {
           "mode": "panorama360",
           "conceptual": true,
           "image": "./assets/cerro/galeria-360.webp",
-          "thumb": "./assets/cerro/galeria-360.webp",
+          "thumb": "./assets/cerro/galeria-360-thumb.webp",
           "hotspots": [
             {
               "yaw": 130,
@@ -198,7 +198,7 @@ window.__SHOWROOM_DATA__ = {
           "mode": "panorama360",
           "conceptual": true,
           "image": "./assets/cerro/contemplacion-360.webp",
-          "thumb": "./assets/cerro/contemplacion-360.webp",
+          "thumb": "./assets/cerro/contemplacion-360-thumb.webp",
           "hotspots": [
             {
               "yaw": 122,
@@ -258,7 +258,7 @@ window.__SHOWROOM_DATA__ = {
           "mode": "panorama360",
           "conceptual": true,
           "image": "./assets/cerro/cafeteria-360.webp",
-          "thumb": "./assets/cerro/cafeteria-360.webp",
+          "thumb": "./assets/cerro/cafeteria-360-thumb.webp",
           "hotspots": [
             {
               "yaw": 122,
@@ -324,7 +324,7 @@ window.__SHOWROOM_DATA__ = {
           "mode": "panorama360",
           "conceptual": true,
           "image": "./assets/cerro/tienda-360.webp",
-          "thumb": "./assets/cerro/tienda-360.webp",
+          "thumb": "./assets/cerro/tienda-360-thumb.webp",
           "hotspots": [
             {
               "yaw": 61,
@@ -384,7 +384,7 @@ window.__SHOWROOM_DATA__ = {
           "mode": "panorama360",
           "conceptual": true,
           "image": "./assets/cerro/banos-360.webp",
-          "thumb": "./assets/cerro/banos-360.webp",
+          "thumb": "./assets/cerro/banos-360-thumb.webp",
           "hotspots": [
             {
               "yaw": 115,
@@ -425,7 +425,7 @@ window.__SHOWROOM_DATA__ = {
           "mode": "panorama360",
           "conceptual": true,
           "image": "./assets/cerro/mirador-360.webp",
-          "thumb": "./assets/cerro/mirador-360.webp",
+          "thumb": "./assets/cerro/mirador-360-thumb.webp",
           "hotspots": [
             {
               "yaw": 72,
@@ -470,7 +470,7 @@ window.__SHOWROOM_DATA__ = {
           ]
         }
       ],
-      "renderGalleryNightImage": "./assets/cerro/plaza-360-noche.webp"
+      "renderGalleryNightImage": "./assets/cerro/exterior-noche.webp"
     },
     "charta": {
       "id": "charta",
@@ -564,7 +564,7 @@ window.__SHOWROOM_DATA__ = {
           "mode": "flat_linked",
           "conceptual": false,
           "image": "./assets/charta/terraza-jacuzzi.webp",
-          "thumb": "./assets/charta/terraza-jacuzzi.webp",
+          "thumb": "./assets/charta/terraza-jacuzzi-thumb.webp",
           "hotspots": [
             {
               "x": 36,
@@ -607,7 +607,7 @@ window.__SHOWROOM_DATA__ = {
           "mode": "flat_linked",
           "conceptual": false,
           "image": "./assets/charta/sala.webp",
-          "thumb": "./assets/charta/sala.webp",
+          "thumb": "./assets/charta/sala-thumb.webp",
           "hotspots": [
             {
               "x": 44,
@@ -652,7 +652,7 @@ window.__SHOWROOM_DATA__ = {
           "badgeText": "Propuesta conceptual de interior · 360° conceptual",
           "mobileBadgeText": "Propuesta conceptual · 360°",
           "image": "./assets/charta/cocina-comedor-360.webp",
-          "thumb": "./assets/charta/cocina-comedor-360.webp",
+          "thumb": "./assets/charta/cocina-comedor-360-thumb.webp",
           "initialYaw": 12,
           "initialPitch": -2,
           "mobileYaw": 22,
@@ -714,7 +714,7 @@ window.__SHOWROOM_DATA__ = {
           "badgeText": "Propuesta conceptual de interior · 360° conceptual",
           "mobileBadgeText": "Propuesta conceptual · 360°",
           "image": "./assets/charta/habitacion-altillo-360.webp",
-          "thumb": "./assets/charta/habitacion-altillo-360.webp",
+          "thumb": "./assets/charta/habitacion-altillo-360-thumb.webp",
           "initialYaw": 0,
           "initialPitch": 0,
           "mobileYaw": -4,
@@ -757,7 +757,7 @@ window.__SHOWROOM_DATA__ = {
           "badgeText": "Propuesta conceptual de interior · 360° conceptual",
           "mobileBadgeText": "Propuesta conceptual · 360°",
           "image": "./assets/charta/bano-360.webp",
-          "thumb": "./assets/charta/bano-360.webp",
+          "thumb": "./assets/charta/bano-360-thumb.webp",
           "initialYaw": -6,
           "initialPitch": 0,
           "mobileYaw": -6,
@@ -839,8 +839,8 @@ window.__SHOWROOM_DATA__ = {
       },
       "plan": {
         "image": "./assets/ruitoque/planta-aerea.webp",
-        "bimImage": "./assets/ruitoque/exterior.webp",
-        "bimNote": "Vista aérea real de dron — selección de espacios.",
+        "bimImage": "./assets/ruitoque/bim-maqueta.webp",
+        "bimNote": "Maqueta 3D conceptual en modo BIM (no es un archivo IFC).",
         "zones": [
           {
             "id": "habitacion-principal",
@@ -895,7 +895,7 @@ window.__SHOWROOM_DATA__ = {
           "badgeText": "Propuesta conceptual de interior · 360° conceptual",
           "mobileBadgeText": "Propuesta conceptual · 360°",
           "image": "./assets/ruitoque/sala-360-prueba.webp",
-          "thumb": "./assets/ruitoque/sala-360-prueba.webp",
+          "thumb": "./assets/ruitoque/sala-360-prueba-thumb.webp",
           "initialYaw": -10,
           "initialPitch": -2,
           "mobileYaw": -26,
@@ -944,7 +944,7 @@ window.__SHOWROOM_DATA__ = {
           "badgeText": "Propuesta conceptual de interior · 360° conceptual",
           "mobileBadgeText": "Propuesta conceptual · 360°",
           "image": "./assets/ruitoque/comedor-360.webp",
-          "thumb": "./assets/ruitoque/comedor-360.webp",
+          "thumb": "./assets/ruitoque/comedor-360-thumb.webp",
           "initialYaw": 4,
           "initialPitch": -2,
           "mobileYaw": 18,
@@ -999,7 +999,7 @@ window.__SHOWROOM_DATA__ = {
           "badgeText": "Propuesta conceptual de interior · 360° conceptual",
           "mobileBadgeText": "Propuesta conceptual · 360°",
           "image": "./assets/ruitoque/cocina-360.webp",
-          "thumb": "./assets/ruitoque/cocina-360.webp",
+          "thumb": "./assets/ruitoque/cocina-360-thumb.webp",
           "initialYaw": 0,
           "initialPitch": -2,
           "mobileYaw": 6,
@@ -1054,7 +1054,7 @@ window.__SHOWROOM_DATA__ = {
           "badgeText": "Propuesta conceptual de interior · 360° conceptual",
           "mobileBadgeText": "Propuesta conceptual · 360°",
           "image": "./assets/ruitoque/terraza-piscina-360.webp",
-          "thumb": "./assets/ruitoque/terraza-piscina-360.webp",
+          "thumb": "./assets/ruitoque/terraza-piscina-360-thumb.webp",
           "initialYaw": 28,
           "initialPitch": -2,
           "mobileYaw": 20,
@@ -1116,7 +1116,7 @@ window.__SHOWROOM_DATA__ = {
           "badgeText": "Propuesta conceptual de interior · 360° conceptual",
           "mobileBadgeText": "Propuesta conceptual · 360°",
           "image": "./assets/ruitoque/habitacion-principal-360.webp",
-          "thumb": "./assets/ruitoque/habitacion-principal-360.webp",
+          "thumb": "./assets/ruitoque/habitacion-principal-360-thumb.webp",
           "initialYaw": 4,
           "initialPitch": 0,
           "mobileYaw": 12,
@@ -1165,7 +1165,7 @@ window.__SHOWROOM_DATA__ = {
           "badgeText": "Propuesta conceptual de interior · 360° conceptual",
           "mobileBadgeText": "Propuesta conceptual · 360°",
           "image": "./assets/ruitoque/bano-360.webp",
-          "thumb": "./assets/ruitoque/bano-360.webp",
+          "thumb": "./assets/ruitoque/bano-360-thumb.webp",
           "initialYaw": 0,
           "initialPitch": 0,
           "mobileYaw": 10,

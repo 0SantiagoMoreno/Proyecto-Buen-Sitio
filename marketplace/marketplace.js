@@ -1,0 +1,201 @@
+/* Buen Sitio — marketplace local (sin backend ni pagos) */
+'use strict';
+
+// -----------------------------------------------------------------
+// 5. INTERACTIVE MARKETPLACE (SEARCH + FILTERS + LOCAL PUBLISH)
+// -----------------------------------------------------------------
+window.demoListings = demoListings;
+
+let savedListings = [];
+try {
+  const parsed = JSON.parse(localStorage.getItem('buensitio-listings') || '[]');
+  if (Array.isArray(parsed)) savedListings = parsed;
+} catch {}
+
+let marketFilter = 'Todos';
+let marketLocation = '';
+let marketPrice = 'all';
+
+function renderListings() {
+  const rows = [...savedListings, ...demoListings].filter(x => {
+    const typeOk = marketFilter === 'Todos' || x.type === marketFilter;
+    const locOk = !marketLocation || x.location.toLocaleLowerCase().includes(marketLocation.toLocaleLowerCase());
+    const priceOk = marketPrice === 'all' || x.price <= Number(marketPrice) * 1e6;
+    return typeOk && locOk && priceOk;
+  });
+
+  document.getElementById('listingCount').textContent = rows.length + (rows.length === 1 ? ' propiedad' : ' propiedades');
+  document.getElementById('clearMarketFilters').classList.toggle('hidden', marketFilter === 'Todos' && !marketLocation && marketPrice === 'all');
+
+  document.querySelectorAll('.market-filter-btn').forEach(b => {
+    const active = b.dataset.marketFilter === marketFilter;
+    b.classList.toggle('bg-white', active);
+    b.classList.toggle('text-obsidian', active);
+    b.classList.toggle('hover:text-obsidian', active);
+    b.classList.toggle('font-semibold', active);
+    b.classList.toggle('bg-charcoal', !active);
+    b.classList.toggle('text-neutral-300', !active);
+    b.classList.toggle('hover:text-white', !active);
+    b.classList.toggle('border', !active);
+    b.classList.toggle('border-white/10', !active);
+  });
+
+  const grid = document.getElementById('listingGrid');
+  if (!rows.length) {
+    grid.innerHTML = `
+      <div class="col-span-full rounded-2xl bg-charcoal border border-white/10 p-10 text-center space-y-3">
+        <i class="ph ph-buildings text-3xl text-neutral-500"></i>
+        <p class="text-base font-medium text-white">No encontramos propiedades con esos filtros</p>
+        <p class="text-sm text-neutral-400">Prueba otra ciudad, aumenta el rango de presupuesto o limpia los filtros.</p>
+      </div>`;
+    return;
+  }
+
+  grid.innerHTML = rows.map(x => {
+    const imgHtml = x.img
+      ? `<img src="${esc(x.img)}" alt="${esc(x.name)}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-fluid">`
+      : `<div class="w-full h-full flex flex-col items-center justify-center bg-graphite text-neutral-500"><i class="ph ph-image text-2xl mb-1"></i><span class="font-mono text-xs">Sin fotografía</span></div>`;
+    return `
+      <article class="group rounded-2xl bg-charcoal border border-white/10 p-2 flex flex-col transition-all duration-500 ease-fluid hover:border-white/25">
+        <div class="relative rounded-lg overflow-hidden aspect-[16/10] bg-obsidian">
+          ${imgHtml}
+          <span class="absolute top-3 left-3 rounded-full bg-obsidian/80 backdrop-blur-md border border-white/15 px-2.5 py-0.5 font-mono text-xs text-white">${esc(x.type)}</span>
+        </div>
+        <div class="p-4 flex-1 flex flex-col justify-between gap-4">
+          <div>
+            <p class="text-lg font-semibold text-accent">${money(x.price)}</p>
+            <h3 class="text-base font-semibold text-white mt-0.5">${esc(x.name)}</h3>
+            <p class="text-xs text-neutral-400 mt-1">${esc(x.location)} · ${esc(x.area)} m²</p>
+          </div>
+          <div class="pt-3 border-t border-white/10 flex items-center justify-between">
+            <span class="font-mono text-xs text-neutral-500">${x.demo ? 'Ejemplo' : 'Local'}</span>
+            <button type="button" data-listing="${esc(x.id)}" class="text-xs font-semibold text-white hover:text-accent transition-colors">Ver detalle →</button>
+          </div>
+        </div>
+      </article>`;
+  }).join('');
+}
+window.renderListings = renderListings;
+
+document.querySelectorAll('.market-filter-btn').forEach(b => b.addEventListener('click', () => {
+  marketFilter = b.dataset.marketFilter;
+  renderListings();
+}));
+
+document.getElementById('quickSearch').addEventListener('submit', e => {
+  e.preventDefault();
+  marketFilter = document.getElementById('quickType').value;
+  marketLocation = document.getElementById('quickLocation').value.trim();
+  marketPrice = document.getElementById('quickPrice').value;
+  renderListings();
+});
+
+document.getElementById('clearMarketFilters').addEventListener('click', () => {
+  marketFilter = 'Todos';
+  marketLocation = '';
+  marketPrice = 'all';
+  document.getElementById('quickSearch').reset();
+  renderListings();
+});
+
+document.addEventListener('click', e => {
+  if (e.target.closest('[data-publish]')) {
+    const pm = document.getElementById('publish-modal');
+    pm.classList.remove('hidden'); pm.classList.add('flex');
+  }
+  const listBtn = e.target.closest('[data-listing]');
+  if (listBtn) openListingModal(listBtn.dataset.listing);
+});
+
+function closePublishModal() {
+  const pm = document.getElementById('publish-modal');
+  pm.classList.add('hidden'); pm.classList.remove('flex');
+}
+window.closePublishModal = closePublishModal;
+
+function openListingModal(id) {
+  const x = [...savedListings, ...demoListings].find(v => v.id === id);
+  if (!x) return;
+  const body = document.getElementById('listing-modal-body');
+  const imgBlock = x.img
+    ? `<img src="${esc(x.img)}" alt="${esc(x.name)}" class="w-full h-52 object-cover rounded-2xl border border-white/10 mb-5">`
+    : '';
+  body.innerHTML = `
+    <div class="flex items-start justify-between gap-4 mb-4">
+      <div>
+        <span class="font-mono text-xs text-accent">${esc(x.type)} · ${x.demo ? 'Ejemplo conceptual' : 'Publicación local'}</span>
+        <h3 class="text-2xl font-semibold text-white mt-1">${esc(x.name)}</h3>
+      </div>
+      <button type="button" onclick="closeListingModal()" aria-label="Cerrar" class="w-9 h-9 rounded-full bg-graphite text-neutral-300 hover:text-white flex items-center justify-center shrink-0">
+        <i class="ph ph-x text-base"></i>
+      </button>
+    </div>
+    ${imgBlock}
+    <p class="text-2xl font-semibold text-accent mb-1">${money(x.price)}</p>
+    <p class="font-mono text-xs text-neutral-400 mb-4">${esc(x.location)} · ${esc(x.area)} m²</p>
+    <p class="text-sm text-neutral-300 leading-relaxed mb-6">${esc(x.description || 'Sin descripción adicional.')}</p>
+    <div class="flex flex-wrap gap-3">
+      <button type="button" id="askListingBtn" class="flex-1 inline-flex items-center justify-center gap-2 rounded-xl bg-accent text-obsidian px-5 py-3 text-sm font-semibold hover:brightness-110 transition-all">
+        <span>Consultar propiedad</span>
+        <i class="ph ph-arrow-right text-base"></i>
+      </button>
+      ${x.demo ? '' : `<button type="button" id="delListingBtn" class="rounded-xl bg-graphite border border-white/10 text-neutral-300 hover:text-white px-4 py-3 text-sm font-medium">Eliminar</button>`}
+    </div>`;
+
+  document.getElementById('askListingBtn').onclick = () => {
+    closeListingModal();
+    document.getElementById('c-message').value = `Me interesa información sobre la propiedad: ${x.name} (${x.location}, ${x.area} m²).`;
+    document.getElementById('contacto').scrollIntoView({ behavior: 'smooth' });
+    document.getElementById('c-name').focus();
+  };
+  const delBtn = document.getElementById('delListingBtn');
+  if (delBtn) {
+    delBtn.onclick = () => {
+      savedListings = savedListings.filter(v => v.id !== x.id);
+      try { localStorage.setItem('buensitio-listings', JSON.stringify(savedListings)); } catch {}
+      closeListingModal();
+      renderListings();
+      showToast('Publicación local eliminada.');
+    };
+  }
+
+  const lm = document.getElementById('listing-modal');
+  lm.classList.remove('hidden'); lm.classList.add('flex');
+}
+
+function closeListingModal() {
+  const lm = document.getElementById('listing-modal');
+  lm.classList.add('hidden'); lm.classList.remove('flex');
+}
+window.closeListingModal = closeListingModal;
+
+document.getElementById('publishForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const fd = new FormData(e.currentTarget);
+  const item = {
+    id: 'p' + Date.now(),
+    name: String(fd.get('name') || '').trim(),
+    type: String(fd.get('type') || 'Casa'),
+    location: String(fd.get('location') || '').trim(),
+    price: Number(fd.get('price')),
+    area: Number(fd.get('area')),
+    description: String(fd.get('description') || '').trim(),
+    demo: false
+  };
+  if (!item.name || !item.location || !Number.isFinite(item.price) || item.price <= 0 || !Number.isFinite(item.area) || item.area <= 0) {
+    showToast('Completa todos los campos requeridos con valores válidos.');
+    return;
+  }
+  savedListings.unshift(item);
+  try { localStorage.setItem('buensitio-listings', JSON.stringify(savedListings)); } catch {}
+  e.currentTarget.reset();
+  closePublishModal();
+  marketFilter = 'Todos';
+  marketLocation = '';
+  marketPrice = 'all';
+  document.getElementById('quickSearch').reset();
+  renderListings();
+  showToast('Propiedad añadida al catálogo local.');
+});
+
+renderListings();
