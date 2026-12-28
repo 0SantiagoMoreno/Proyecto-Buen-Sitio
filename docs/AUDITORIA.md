@@ -64,7 +64,6 @@ También: móvil horizontal, pestaña CAD a 320 px, botones pequeños, doble scr
 ## 5. Pendiente
 - ESLint y GitHub Actions: requieren autorización para instalar.
 - Google Fonts no permite fijar versión en su hoja CSS externa.
-- `showroom/` móvil: LCP medido en **2,8 s** (objetivo ≤ 2,5 s) por la decodificación/descarga de `cerro/exterior.webp` (106 KB) y fuentes externas bajo throttling 4G simulado.
 
 ## 6. Mejoras de experiencia web profesional — Todas las fases (2026-12-28)
 - **Fase 0 — Reglas permanentes:** los 15 estándares de experiencia web profesional quedaron centralizados en `AGENTS.md` (con principio de proporcionalidad).
@@ -72,6 +71,7 @@ También: móvil horizontal, pestaña CAD a 320 px, botones pequeños, doble scr
 - **Fase 2 — Accesibilidad WCAG 2.2 AA y movimiento:** `role="tablist"` → `role="group"` con `aria-pressed`; contraste corregido (`neutral-400` y `.tagline-word` inicial `rgba(255,255,255,0.56)`); jerarquía de encabezados corregida en footer (`h2`) y showroom (`h1` `sr-only` → `h2` → `h3`); eliminados los 19 `div[onclick]`; `aria-label` en los 17 botones sin nombre; `autocomplete`/`spellcheck`/`aria-describedby`/`aria-invalid`/`role="alert"` y aviso offline en contacto; trampa y restauración de foco en modales (`modals.js`); controles táctiles ≥ 36 px (`small32 = 0`); `@media (prefers-reduced-motion: reduce)` en `src/styles/main.css` y JS; 0 `transition-all`.
 - **Fase 3 — Estados, skeletons y resiliencia 3D:** cargador diferido `showroom/js/core/engine-loader.js` para Three.js y los 10 módulos de Estudio 3D/modelos (compatible con `file://`, `localhost` y GitHub Pages); `AbortController` en `showroom/js/core/image-cache.js` para cancelar precargas obsoletas en HTTP/HTTPS; shimmer `.bs-skeleton` en marketplace y overlays de vista previa progresiva/error/reintento en escenas 360° y modo 3D; monitor `online`/`offline` en portada y showroom; liberación real al salir de 3D (`context.dispose()`, `bloom.dispose()`, geometrías/edges y `builtKey = null` — heap **21,84 MB → 10,99 MB**); pausa de `requestAnimationFrame` en `visibilitychange`; sombras adaptativas (`1024` < 768 px / `2048` escritorio); `tests/huella-3d.js` actualizado para invocar `window.__ENSURE_STUDIO3D__()`.
 - **Fase 4 — SEO y limpieza de recursos:** tokens centralizados en `src/styles/tokens.css`; logo unificado en `assets/logo-dark.webp` (`640×121`, `15 KB` vs `103 KB` duplicado); eliminados `BuenSitio Maqueta.html` (11,16 MB), los 8 recursos sin referencia (3,97 MB) y duplicados de `showroom/assets/brand/` (**peso total del repo: 63,72 MB → 49,09 MB**); `sitemap.xml`, `robots.txt` con sitemap, `canonical`, `og:url`, URLs absolutas en `og:image`/`twitter:image` y JSON-LD real (`https://0santiagomoreno.github.io/Proyecto-Buen-Sitio/`).
+- **Ajuste LCP móvil del showroom:** portada inicial de Cerro de la Cruz pre-renderizada en `showroom/index.html` con `srcset`/`sizes` (`exterior-720.webp` 720×405, ~35 KiB + `exterior.webp` 1280×720), hidratación in-place en `showroom/js/components/tour-template.js` sin recrear `.sr-opening-img`, limpieza de `srcset`/`sizes` al cambiar de proyecto en `showroom/js/core/showroom.js`, y `<script defer>` en los 9 scripts del showroom. `lcp-discovery-insight` pasó a `priorityHinted: true`, `requestDiscoverable: true`, `eagerlyLoaded: true`.
 
 ### Comparativa Lighthouse real — Estado inicial (`0ec3430`) vs Final
 | Página / Perfil | Perf | A11y | BP | SEO | FCP | LCP | TBT | CLS | Peso total |
@@ -81,9 +81,9 @@ También: móvil horizontal, pestaña CAD a 320 px, botones pequeños, doble scr
 | `index.html` Escritorio (antes) | 83 | 91 | 100 | 100 | 1,1 s | 1,7 s | 230 ms | 0,002 | 6 227 KiB |
 | `index.html` Escritorio (final) | **100** | **100** | **100** | **100** | **0,4 s** | **0,7 s** | **0 ms** | **0,026** | **1 339 KiB** |
 | `showroom/` Móvil (antes) | 83 | 100 | 100 | 91 | 1,4 s | 4,6 s | 80 ms | 0,003 | 1 150 KiB |
-| `showroom/` Móvil (final) | **95** | **100** | **100** | **100** | **1,7 s** | **2,8 s** | **30 ms** | **0,01** | **359 KiB** |
+| `showroom/` Móvil (final) | **98** | **100** | **100** | **100** | **1,1 s** | **2,4 s** | **0 ms** | **0,01** | **362 KiB** |
 | `showroom/` Escritorio (antes) | 99 | 100 | 100 | 91 | 0,4 s | 0,9 s | 0 ms | 0 | 1 150 KiB |
-| `showroom/` Escritorio (final) | **100** | **100** | **100** | **100** | **0,3 s** | **0,6 s** | **0 ms** | **0,001** | **359 KiB** |
+| `showroom/` Escritorio (final) | **100** | **100** | **100** | **100** | **0,3 s** | **0,5 s** | **0 ms** | **0,001** | **362 KiB** |
 
-**Verificado hoy:** `node tests/validar.mjs` (`OK: 224 rutas, 3 proyectos`), `http://` y `file://` (0 errores de consola/JS), 6 viewports sin desbordamientos (`320, 375, 768, 812×375, 1280, 1920`), `small32 = 0`, flujos de marketplace, contacto, modales, `prefers-reduced-motion`, banner offline y ciclo diferido 3D (`Recorrido` → `3D` → `Recorrido` → `BIM`).
+**Verificado hoy:** `node tests/validar.mjs` (`OK: 226 rutas, 3 proyectos`), `http://` y `file://` (0 errores de consola/JS), 6 viewports sin desbordamientos (`320, 375, 768, 812×375, 1280, 1920`), `small32 = 0`, flujos de marketplace, contacto, modales, `prefers-reduced-motion`, banner offline, ciclo diferido 3D (`Recorrido` → `3D` → `Recorrido` → `BIM`), cambio responsive de `srcset`/`sizes` en `cerro` → `charta` → `ruitoque` → `cerro` y `?project=charta&embed=1`.
 **No re-ejecutado hoy:** `tests/prueba-recorrido.js` (excede 25 s bajo SwiftShader software), `tests/huella-3d.js` (18 vistas 3D bajo SwiftShader), dispositivos físicos, Safari/iOS y Firefox.

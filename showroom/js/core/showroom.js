@@ -248,6 +248,14 @@
         return;
       }
       const img = $('.sr-opening-img');
+      const wantSrcset = p.opening.mobileImage ? `${p.opening.mobileImage} 720w, ${p.opening.image} 1280w` : '';
+      if (wantSrcset) {
+        if (img.getAttribute('srcset') !== wantSrcset) img.setAttribute('srcset', wantSrcset);
+        if (img.getAttribute('sizes') !== '(max-width: 768px) 100vw, 1280px') img.setAttribute('sizes', '(max-width: 768px) 100vw, 1280px');
+      } else if (img.hasAttribute('srcset')) {
+        img.removeAttribute('srcset');
+        img.removeAttribute('sizes');
+      }
       if (img.getAttribute('src') !== p.opening.image) img.src = p.opening.image;
       $('.sr-eyebrow').textContent = p.opening.eyebrow;
       $('.sr-opening-title').textContent = p.opening.title;

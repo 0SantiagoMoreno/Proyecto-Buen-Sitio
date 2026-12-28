@@ -102,7 +102,24 @@
       </div>
 
       <!-- Showroom Virtual Pane (Recorrido) -->
-      <div id="showroomRoot"></div>
+      <div id="showroomRoot">
+        <div class="sr-shell" data-view="opening">
+          <section class="sr-layer sr-opening" aria-label="Apertura del showroom">
+            <img class="sr-opening-img" src="./assets/cerro/exterior.webp" srcset="./assets/cerro/exterior-720.webp 720w, ./assets/cerro/exterior.webp 1280w" sizes="(max-width: 768px) 100vw, 1280px" alt="" width="1280" height="720" fetchpriority="high" decoding="async" />
+            <img class="sr-night-overlay sr-opening-night" alt="" aria-hidden="true" decoding="async" />
+            <div class="sr-opening-scrim"></div>
+            <div class="sr-opening-content">
+              <span class="sr-eyebrow">Showroom virtual</span>
+              <h2 class="sr-opening-title">Cerro de la Cruz</h2>
+              <p class="sr-opening-caption">Explora la planta aérea y recorre los 7 espacios en 360° (Día y Noche).</p>
+              <div class="sr-opening-actions">
+                <button type="button" class="sr-btn-primary sr-enter-plan">Explorar espacios</button>
+                <button type="button" class="sr-btn-ghost sr-enter-direct">Entrar directo</button>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
     </div>
 
     <div class="studio-footer">
@@ -113,14 +130,14 @@
 
   <div id="srOfflineBanner" class="sr-offline-banner" role="status" aria-live="polite" hidden>Sin conexión: algunas escenas 360° nuevas podrían no cargarse.</div>
 
-  <script src="./data/tour-data.js"></script>
-  <script src="./js/core/engine-loader.js"></script>
-  <script src="./js/components/tour-template.js"></script>
-  <script src="./js/core/image-cache.js"></script>
-  <script src="./js/panorama/panorama-engine.js"></script>
-  <script src="./js/controls/compare.js"></script>
-  <script src="./js/controls/gestures.js"></script>
-  <script src="./js/core/showroom.js"></script>
-  <script src="./js/components/page.js"></script>
+  <script defer src="./data/tour-data.js"></script>
+  <script defer src="./js/core/engine-loader.js"></script>
+  <script defer src="./js/components/tour-template.js"></script>
+  <script defer src="./js/core/image-cache.js"></script>
+  <script defer src="./js/panorama/panorama-engine.js"></script>
+  <script defer src="./js/controls/compare.js"></script>
+  <script defer src="./js/controls/gestures.js"></script>
+  <script defer src="./js/core/showroom.js"></script>
+  <script defer src="./js/components/page.js"></script>
 </body>
 </html>

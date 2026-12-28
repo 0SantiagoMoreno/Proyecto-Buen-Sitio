@@ -4,9 +4,7 @@
   // Para todo dato que se inserte con innerHTML
   const ENTITIES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
   BS.esc = value => String(value).replace(/[&<>"']/g, c => ENTITIES[c]);
-  BS.renderTemplate = function (root, data) {
-    root.innerHTML = `
-      <div class="sr-shell" data-view="opening">
+  const OPENING_HTML = `
         <!-- 1. OPENING EXTERIOR -->
         <section class="sr-layer sr-opening" aria-label="Apertura del showroom">
           <img class="sr-opening-img" alt="" width="1280" height="720" fetchpriority="high" decoding="async" />
@@ -21,8 +19,8 @@
               <button type="button" class="sr-btn-ghost sr-enter-direct">Entrar directo</button>
             </div>
           </div>
-        </section>
-
+        </section>`;
+  const REST_HTML = `
         <!-- 2. INTERACTIVE ARCHITECTURAL PLAN -->
         <section class="sr-layer sr-plan" aria-label="Planta interactiva" hidden>
           <div class="sr-plan-stage">
@@ -226,8 +224,15 @@
               <button type="button" class="sr-btn-ghost sr-open-render">Ver Render</button>
             </div>
           </div>
-        </section>
-      </div>
-    `;
+        </section>`;
+  BS.renderTemplate = function (root) {
+    const existingShell = root.querySelector('.sr-shell');
+    if (existingShell && existingShell.querySelector('.sr-opening')) {
+      if (!existingShell.querySelector('.sr-plan')) {
+        existingShell.insertAdjacentHTML('beforeend', REST_HTML);
+      }
+      return;
+    }
+    root.innerHTML = `<div class="sr-shell" data-view="opening">${OPENING_HTML}${REST_HTML}</div>`;
   };
 })(window.BuenSitioTour = window.BuenSitioTour || {});
