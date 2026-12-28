@@ -1,20 +1,44 @@
-/* Buen Sitio — visor de imágenes y ventanas legales */
+/* Buen Sitio — visor de imágenes y ventanas legales con trampa de foco */
 'use strict';
 
 // -----------------------------------------------------------------
-// 6. LIGHTBOX & LEGAL MODALS
+// 6. LIGHTBOX, LEGAL & ACCESSIBLE MODAL FOCUS MANAGEMENT
 // -----------------------------------------------------------------
+const FOCUSABLE_SEL = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+const modalLastFocus = new Map();
+let activeModal = null;
+
+function openModalDialog(modal) {
+  if (!modal) return;
+  modalLastFocus.set(modal, document.activeElement);
+  modal.classList.remove('hidden');
+  modal.classList.add('flex');
+  activeModal = modal;
+  const first = modal.querySelector(FOCUSABLE_SEL);
+  if (first) first.focus();
+}
+window.openModalDialog = openModalDialog;
+
+function closeModalDialog(modal) {
+  if (!modal || modal.classList.contains('hidden')) return;
+  modal.classList.add('hidden');
+  modal.classList.remove('flex');
+  if (activeModal === modal) activeModal = null;
+  const prev = modalLastFocus.get(modal);
+  modalLastFocus.delete(modal);
+  if (prev && typeof prev.focus === 'function' && document.contains(prev)) prev.focus();
+}
+window.closeModalDialog = closeModalDialog;
+
 function openLightbox(src, caption) {
   document.getElementById('lightbox-img').src = src;
   document.getElementById('lightbox-caption').textContent = caption || 'Buen Sitio Arquitectura';
-  const lb = document.getElementById('lightbox');
-  lb.classList.remove('hidden'); lb.classList.add('flex');
+  openModalDialog(document.getElementById('lightbox'));
 }
 window.openLightbox = openLightbox;
 
 function closeLightbox() {
-  const lb = document.getElementById('lightbox');
-  lb.classList.add('hidden'); lb.classList.remove('flex');
+  closeModalDialog(document.getElementById('lightbox'));
 }
 window.closeLightbox = closeLightbox;
 
@@ -31,23 +55,45 @@ const legalCopy = {
 function openLegalModal(type) {
   document.getElementById('legal-title').textContent = legalCopy[type].title;
   document.getElementById('legal-body').textContent = legalCopy[type].body;
-  const m = document.getElementById('legal-modal');
-  m.classList.remove('hidden'); m.classList.add('flex');
+  openModalDialog(document.getElementById('legal-modal'));
 }
 window.openLegalModal = openLegalModal;
 
 function closeLegalModal() {
-  const m = document.getElementById('legal-modal');
-  m.classList.add('hidden'); m.classList.remove('flex');
+  closeModalDialog(document.getElementById('legal-modal'));
 }
 window.closeLegalModal = closeLegalModal;
 
+[
+  ['lightbox', closeLightbox],
+  ['legal-modal', closeLegalModal],
+  ['publish-modal', () => { if (window.closePublishModal) window.closePublishModal(); }],
+  ['listing-modal', () => { if (window.closeListingModal) window.closeListingModal(); }]
+].forEach(([id, closeFn]) => {
+  const el = document.getElementById(id);
+  if (el) el.addEventListener('click', e => { if (e.target === el) closeFn(); });
+});
+
 window.addEventListener('keydown', e => {
+  if (e.key === 'Tab' && activeModal && !activeModal.classList.contains('hidden')) {
+    const items = [...activeModal.querySelectorAll(FOCUSABLE_SEL)].filter(el => el.offsetParent !== null);
+    if (!items.length) return;
+    const first = items[0];
+    const last = items[items.length - 1];
+    if (e.shiftKey && document.activeElement === first) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault();
+      first.focus();
+    }
+    return;
+  }
   if (e.key === 'Escape') {
     closeLightbox();
     closeLegalModal();
-    closePublishModal();
-    closeListingModal();
-    if (menuOpen) setMenuState(false);
+    if (window.closePublishModal) window.closePublishModal();
+    if (window.closeListingModal) window.closeListingModal();
+    if (typeof menuOpen !== 'undefined' && menuOpen) setMenuState(false);
   }
 });

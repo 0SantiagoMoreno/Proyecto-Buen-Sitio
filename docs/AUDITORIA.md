@@ -44,7 +44,7 @@ Backend, base de datos, autenticación y pagos: **no existen**. El contacto abre
 | Pantalla en blanco si el navegador perdía el 3D | Aviso con botón «Recargar»; se quita solo si el 3D vuelve |
 | Nombres insertados con `innerHTML` sin escapar | Se escapan con `BuenSitioTour.esc` |
 | `buensitio:selectProject` aceptaba cualquier origen | Solo de la página que incrusta el showroom, mismo origen |
-| Tailwind y Phosphor sin versión fija | Fijados en 3.4.17 y 2.1.2 (lo que ya se estaba cargando) |
+| Tailwind y Phosphor sin versión fija | Ya no se cargan de CDN: CSS precompilado e iconos SVG (ver §6) |
 | Un registro dañado en `localStorage` dejaba el catálogo vacío | Se descartan los registros sin nombre o ubicación |
 | 16 imágenes repetidas entre `assets/` y `showroom/assets/` | Una sola copia; la página principal apunta a `showroom/assets/` |
 | Copia antigua `BuenSitio Maqueta.html` y 5 interiores sin uso | Eliminados (siguen en el historial de Git) |
@@ -68,5 +68,28 @@ También: móvil horizontal, pestaña CAD a 320 px, botones pequeños, doble scr
 ## 5. Pendiente
 - Ninguna de las dos páginas define política de seguridad de contenido (CSP).
 - ESLint y GitHub Actions: requieren autorización para instalar.
-- Google Fonts no permite fijar versión; Tailwind y Phosphor van sin SRI.
+- Google Fonts no permite fijar versión en su hoja CSS externa.
 - Claves de `tour.json` que ningún script lee: `category`, `compareReady`, `description`, `group`, `hasDayNight`, `spaceId`, `subtitle`, `version`. Confirmar antes de borrar.
+
+## 6. Mejoras de experiencia web profesional — Todas las fases (2026-12-28)
+- **Fase 0 — Reglas permanentes:** los 15 estándares de experiencia web profesional quedaron centralizados en `AGENTS.md` (con principio de proporcionalidad).
+- **Fase 1 — Rendimiento y carga diferida:** reemplazado **Tailwind Play CDN** por `src/styles/tokens.css` + `src/styles/tailwind.min.css` (`24 KB` minificado); eliminado **Phosphor CDN** (33 iconos SVG inline en `index.html` y 4 en `marketplace/marketplace.js`); Google Fonts no bloqueante; `width`/`height`/`decoding="async"` y `loading="lazy"` en imágenes bajo el pliegue; `fetchpriority="high"` + `srcset`/`sizes` (`720w` / `1400w`) en el héroe LCP; `#showroomEmbedFrame` diferido con `IntersectionObserver`/activación manual, vista previa progresiva, skeleton, error y reintento.
+- **Fase 2 — Accesibilidad WCAG 2.2 AA y movimiento:** `role="tablist"` → `role="group"` con `aria-pressed`; contraste corregido (`neutral-400` y `.tagline-word` inicial `rgba(255,255,255,0.56)`); jerarquía de encabezados corregida en footer (`h2`) y showroom (`h1` `sr-only` → `h2` → `h3`); eliminados los 19 `div[onclick]`; `aria-label` en los 17 botones sin nombre; `autocomplete`/`spellcheck`/`aria-describedby`/`aria-invalid`/`role="alert"` y aviso offline en contacto; trampa y restauración de foco en modales (`modals.js`); controles táctiles ≥ 36 px (`small32 = 0`); `@media (prefers-reduced-motion: reduce)` en `src/styles/main.css` y JS; 0 `transition-all`.
+- **Fase 3 — Estados, skeletons y resiliencia 3D:** cargador diferido `showroom/js/core/engine-loader.js` para Three.js y los 10 módulos de Estudio 3D/modelos (compatible con `file://`, `localhost` y GitHub Pages); `AbortController` en `showroom/js/core/image-cache.js` para cancelar precargas obsoletas en HTTP/HTTPS; shimmer `.bs-skeleton` en marketplace y overlays de vista previa progresiva/error/reintento en escenas 360° y modo 3D; monitor `online`/`offline` en portada y showroom; liberación real al salir de 3D (`context.dispose()`, `bloom.dispose()`, geometrías/edges y `builtKey = null` — heap **21,84 MB → 10,99 MB**); pausa de `requestAnimationFrame` en `visibilitychange`; sombras adaptativas (`1024` < 768 px / `2048` escritorio); `tests/huella-3d.js` actualizado para invocar `window.__ENSURE_STUDIO3D__()`.
+- **Fase 4 — SEO y limpieza de recursos:** tokens centralizados en `src/styles/tokens.css`; logo unificado en `assets/logo-dark.webp` (`640×121`, `15 KB` vs `103 KB` duplicado); eliminados `BuenSitio Maqueta.html` (11,16 MB), los 8 recursos sin referencia (3,97 MB) y duplicados de `showroom/assets/brand/` (**peso total del repo: 63,72 MB → 49,09 MB**); `sitemap.xml`, `robots.txt` con sitemap, `canonical`, `og:url`, URLs absolutas en `og:image`/`twitter:image` y JSON-LD real (`https://0santiagomoreno.github.io/Proyecto-Buen-Sitio/`).
+- **Ajuste LCP móvil del showroom:** portada inicial de Cerro de la Cruz pre-renderizada en `showroom/index.html` con `srcset`/`sizes` (`exterior-720.webp` 720×405, ~35 KiB + `exterior.webp` 1280×720), hidratación in-place en `showroom/js/components/tour-template.js` sin recrear `.sr-opening-img`, limpieza de `srcset`/`sizes` al cambiar de proyecto en `showroom/js/core/showroom.js`, y `<script defer>` en los 9 scripts del showroom. `lcp-discovery-insight` pasó a `priorityHinted: true`, `requestDiscoverable: true`, `eagerlyLoaded: true`.
+
+### Comparativa Lighthouse real — Estado inicial (`0ec3430`) vs Final
+| Página / Perfil | Perf | A11y | BP | SEO | FCP | LCP | TBT | CLS | Peso total |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| `index.html` Móvil (antes) | 41 | 91 | 100 | 100 | 4,8 s | 4,8 s | 2 560 ms | 0 | 6 187 KiB |
+| `index.html` Móvil (final) | **99** | **100** | **100** | **100** | **1,7 s** | **1,7 s** | **20 ms** | **0,055** | **1 252 KiB** |
+| `index.html` Escritorio (antes) | 83 | 91 | 100 | 100 | 1,1 s | 1,7 s | 230 ms | 0,002 | 6 227 KiB |
+| `index.html` Escritorio (final) | **100** | **100** | **100** | **100** | **0,4 s** | **0,7 s** | **0 ms** | **0,026** | **1 339 KiB** |
+| `showroom/` Móvil (antes) | 83 | 100 | 100 | 91 | 1,4 s | 4,6 s | 80 ms | 0,003 | 1 150 KiB |
+| `showroom/` Móvil (final) | **98** | **100** | **100** | **100** | **1,1 s** | **2,4 s** | **0 ms** | **0,01** | **362 KiB** |
+| `showroom/` Escritorio (antes) | 99 | 100 | 100 | 91 | 0,4 s | 0,9 s | 0 ms | 0 | 1 150 KiB |
+| `showroom/` Escritorio (final) | **100** | **100** | **100** | **100** | **0,3 s** | **0,5 s** | **0 ms** | **0,001** | **362 KiB** |
+
+**Verificado hoy:** `node tests/validar.mjs` (`OK: 226 rutas, 3 proyectos`), `http://` y `file://` (0 errores de consola/JS), 6 viewports sin desbordamientos (`320, 375, 768, 812×375, 1280, 1920`), `small32 = 0`, flujos de marketplace, contacto, modales, `prefers-reduced-motion`, banner offline, ciclo diferido 3D (`Recorrido` → `3D` → `Recorrido` → `BIM`), cambio responsive de `srcset`/`sizes` en `cerro` → `charta` → `ruitoque` → `cerro` y `?project=charta&embed=1`.
+**No re-ejecutado hoy:** `tests/prueba-recorrido.js` (excede 25 s bajo SwiftShader software), `tests/huella-3d.js` (18 vistas 3D bajo SwiftShader), dispositivos físicos, Safari/iOS y Firefox.

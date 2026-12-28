@@ -4,6 +4,7 @@
  * Devuelve una huella por proyecto, modo y día/noche. Comparar antes y después del cambio.
  * Si no hay WebGL (respaldo por CPU) no hay escena y devuelve un error explícito. */
 (async () => {
+  if (window.__ENSURE_STUDIO3D__) await window.__ENSURE_STUDIO3D__();
   const wait = ms => new Promise(r => setTimeout(r, ms));
   let scene = null;
   const original = THREE.Object3D.prototype.updateMatrixWorld;

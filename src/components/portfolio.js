@@ -7,8 +7,13 @@
 function swapProjectImage(targetImgId, src, btn) {
   const target = document.getElementById(targetImgId);
   const resolved = src;
-  target.style.opacity = '0.35';
-  setTimeout(() => { target.src = resolved; target.style.opacity = '1'; }, 140);
+  if (typeof window.prefersReducedMotion === 'function' && window.prefersReducedMotion()) {
+    target.src = resolved;
+    target.style.opacity = '1';
+  } else {
+    target.style.opacity = '0.35';
+    setTimeout(() => { target.src = resolved; target.style.opacity = '1'; }, 140);
+  }
   btn.parentElement.querySelectorAll('.thumb-btn').forEach(s => {
     s.classList.remove('ring-2', 'ring-accent');
     s.classList.add('opacity-60');
@@ -32,6 +37,7 @@ document.querySelectorAll('.filter-btn').forEach(btn => {
       b.classList.toggle('hover:text-white', !active);
       b.classList.toggle('border', !active);
       b.classList.toggle('border-white/10', !active);
+      b.setAttribute('aria-pressed', String(active));
     });
     document.querySelectorAll('.portfolio-item').forEach(item => {
       const show = filter === 'all' || item.dataset.category.split(' ').includes(filter);
@@ -42,6 +48,7 @@ document.querySelectorAll('.filter-btn').forEach(btn => {
 
 document.querySelectorAll('.card-3d').forEach(card => {
   card.addEventListener('mousemove', e => {
+    if (typeof window.prefersReducedMotion === 'function' && window.prefersReducedMotion()) return;
     const rect = card.getBoundingClientRect();
     const x = (e.clientX - rect.left) / rect.width - 0.5;
     const y = (e.clientY - rect.top) / rect.height - 0.5;

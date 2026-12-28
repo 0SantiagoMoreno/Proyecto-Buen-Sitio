@@ -1,4 +1,6 @@
-tailwind.config = {
+// Regenerar CSS estático: npx tailwindcss@3.4.17 -c src/config/tailwind.config.js -i src/styles/tailwind.input.css -o src/styles/tailwind.min.css --minify
+module.exports = {
+  content: ['./index.html', './src/**/*.js', './marketplace/**/*.js'],
   theme: {
     extend: {
       colors: {
@@ -19,7 +21,8 @@ tailwind.config = {
       },
       transitionTimingFunction: {
         fluid: 'cubic-bezier(0.32, 0.72, 0, 1)',
-      }
-    }
-  }
-}
+      },
+    },
+  },
+  plugins: [],
+};

@@ -4,6 +4,8 @@
 // -----------------------------------------------------------------
 // 2. SCROLL REVEALS & WORD-BY-WORD TAGLINE
 // -----------------------------------------------------------------
+const reducedScroll = typeof window.prefersReducedMotion === 'function' && window.prefersReducedMotion();
+
 const revealObs = new IntersectionObserver(entries => {
   entries.forEach(entry => {
     if (entry.isIntersecting) {
@@ -12,7 +14,10 @@ const revealObs = new IntersectionObserver(entries => {
     }
   });
 }, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
-document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+document.querySelectorAll('.reveal').forEach(el => {
+  if (reducedScroll) el.classList.add('is-visible');
+  else revealObs.observe(el);
+});
 
 const taglineEl = document.getElementById('tagline-reveal');
 const wordSpans = taglineEl.textContent.trim().split(/\s+/).map(w => {
@@ -27,18 +32,24 @@ wordSpans.forEach(s => taglineEl.appendChild(s));
 let taglineTicking = false;
 function updateTaglineReveal() {
   taglineTicking = false;
+  if (typeof window.prefersReducedMotion === 'function' && window.prefersReducedMotion()) {
+    wordSpans.forEach(span => span.classList.add('is-lit'));
+    return;
+  }
   const rect = taglineEl.getBoundingClientRect();
   const vh = window.innerHeight;
   const progress = Math.min(1, Math.max(0, (vh * 0.85 - rect.top) / (vh * 0.55)));
   const litCount = Math.floor(progress * (wordSpans.length + 1));
   wordSpans.forEach((span, idx) => span.classList.toggle('is-lit', idx < litCount));
 }
-window.addEventListener('scroll', () => {
-  if (!taglineTicking) {
-    taglineTicking = true;
-    requestAnimationFrame(updateTaglineReveal);
-  }
-}, { passive: true });
+if (!reducedScroll) {
+  window.addEventListener('scroll', () => {
+    if (!taglineTicking) {
+      taglineTicking = true;
+      requestAnimationFrame(updateTaglineReveal);
+    }
+  }, { passive: true });
+}
 updateTaglineReveal();
 
 // Jump helper from Hero / Obras / Comparator to Estudio 3D
@@ -46,6 +57,7 @@ function jumpToStudio(modelKey) {
   if (typeof window.selectSiteModel === 'function') {
     window.selectSiteModel(modelKey);
   }
-  document.getElementById('estudio').scrollIntoView({ behavior: 'smooth' });
+  const behavior = (typeof window.prefersReducedMotion === 'function' && window.prefersReducedMotion()) ? 'auto' : 'smooth';
+  document.getElementById('estudio').scrollIntoView({ behavior });
 }
 window.jumpToStudio = jumpToStudio;

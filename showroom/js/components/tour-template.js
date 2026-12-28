@@ -4,29 +4,27 @@
   // Para todo dato que se inserte con innerHTML
   const ENTITIES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
   BS.esc = value => String(value).replace(/[&<>"']/g, c => ENTITIES[c]);
-  BS.renderTemplate = function (root, data) {
-    root.innerHTML = `
-      <div class="sr-shell" data-view="opening">
+  const OPENING_HTML = `
         <!-- 1. OPENING EXTERIOR -->
         <section class="sr-layer sr-opening" aria-label="Apertura del showroom">
-          <img class="sr-opening-img" alt="" decoding="async" />
+          <img class="sr-opening-img" alt="" width="1280" height="720" fetchpriority="high" decoding="async" />
           <img class="sr-night-overlay sr-opening-night" alt="" aria-hidden="true" decoding="async" />
           <div class="sr-opening-scrim"></div>
           <div class="sr-opening-content">
             <span class="sr-eyebrow"></span>
-            <h3 class="sr-opening-title"></h3>
+            <h2 class="sr-opening-title"></h2>
             <p class="sr-opening-caption"></p>
             <div class="sr-opening-actions">
               <button type="button" class="sr-btn-primary sr-enter-plan">Explorar espacios</button>
               <button type="button" class="sr-btn-ghost sr-enter-direct">Entrar directo</button>
             </div>
           </div>
-        </section>
-
+        </section>`;
+  const REST_HTML = `
         <!-- 2. INTERACTIVE ARCHITECTURAL PLAN -->
         <section class="sr-layer sr-plan" aria-label="Planta interactiva" hidden>
           <div class="sr-plan-stage">
-            <img class="sr-plan-img" alt="Planta aérea del proyecto" decoding="async" />
+            <img class="sr-plan-img" alt="Planta aérea del proyecto" width="1280" height="720" decoding="async" />
             <img class="sr-night-overlay sr-plan-night" alt="" aria-hidden="true" decoding="async" />
             <div class="sr-plan-zones"></div>
           </div>
@@ -50,10 +48,10 @@
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
             </button>
             <div class="sr-zone-body">
-              <img class="sr-zone-thumb" alt="" />
+              <img class="sr-zone-thumb" alt="" loading="lazy" decoding="async" />
               <div class="sr-zone-meta">
                 <div class="sr-zone-badges"></div>
-                <h4 class="sr-zone-title"></h4>
+                <h3 class="sr-zone-title"></h3>
                 <p class="sr-zone-desc"></p>
               </div>
             </div>
@@ -73,6 +71,21 @@
 
           <!-- Dedicated WebGL canvas container for real 2:1 panorama360 scenes -->
           <canvas class="sr-pano-canvas" hidden></canvas>
+
+          <!-- Progressive preview while decoding 360° panorama -->
+          <div class="sr-loading-overlay" hidden aria-live="polite">
+            <img class="sr-loading-preview" alt="" aria-hidden="true" decoding="async" />
+            <div class="sr-loading-content">
+              <span>Cargando escena 360°…</span>
+              <div class="sr-loading-track" aria-hidden="true"><span class="sr-loading-bar"></span></div>
+            </div>
+          </div>
+
+          <!-- Error + retry overlay when a scene fails to load -->
+          <div class="sr-error-overlay" role="alert" hidden>
+            <p class="sr-error-msg">No se pudo cargar esta escena. Revisa tu conexión e intenta nuevamente.</p>
+            <button type="button" class="sr-btn-primary sr-retry-scene">Reintentar</button>
+          </div>
 
           <!-- Unified hotspots layer above both flat_linked and WebGL panorama360 -->
           <div class="sr-hotspots"></div>
@@ -203,7 +216,7 @@
           <div class="sr-opening-scrim"></div>
           <div class="sr-opening-content">
             <span class="sr-eyebrow">Arquitectura lista · Fase 2</span>
-            <h3 class="sr-p2-title"></h3>
+            <h2 class="sr-p2-title"></h2>
             <p class="sr-p2-desc"></p>
             <div class="sr-p2-chips"></div>
             <div class="sr-opening-actions">
@@ -211,8 +224,15 @@
               <button type="button" class="sr-btn-ghost sr-open-render">Ver Render</button>
             </div>
           </div>
-        </section>
-      </div>
-    `;
+        </section>`;
+  BS.renderTemplate = function (root) {
+    const existingShell = root.querySelector('.sr-shell');
+    if (existingShell && existingShell.querySelector('.sr-opening')) {
+      if (!existingShell.querySelector('.sr-plan')) {
+        existingShell.insertAdjacentHTML('beforeend', REST_HTML);
+      }
+      return;
+    }
+    root.innerHTML = `<div class="sr-shell" data-view="opening">${OPENING_HTML}${REST_HTML}</div>`;
   };
 })(window.BuenSitioTour = window.BuenSitioTour || {});

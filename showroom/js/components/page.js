@@ -6,7 +6,74 @@
   let currentProject = 'cerro';
   let isNight = false;
 
-  const studio3d = window.initBuenSitioStudio3D({ canvasId: 'studioCanvas' });
+  let studio3d = null;
+  let studio3dLoading = false;
+  let desiredMode = '3D';
+  let desiredLayers = { structure: true, glass: true, roof: true, site: true };
+  let studioLoadToken = 0;
+
+  const loading3dEl = document.querySelector('.sr-3d-loading');
+  const error3dEl = document.querySelector('.sr-3d-error');
+  const retry3dBtn = document.querySelector('.sr-retry-3d');
+
+  const lazyProxy3d = {
+    setModel(id) { currentProject = id; if (studio3d) studio3d.setModel(id); },
+    setMode(m) { desiredMode = m; if (studio3d) studio3d.setMode(m); },
+    setNightMode(f) { if (studio3d && studio3d.setNightMode) studio3d.setNightMode(f); },
+    setLayer(k, v) { desiredLayers[k] = v; if (studio3d) studio3d.setLayer(k, v); },
+    setActive(f) { if (studio3d) studio3d.setActive(f); },
+    reset() { if (studio3d) studio3d.reset(); },
+    zoom(m) { if (studio3d) studio3d.zoom(m); },
+    rotate(d) { if (studio3d) studio3d.rotate(d); }
+  };
+
+  function ensureAndActivate3D() {
+    const token = ++studioLoadToken;
+    if (error3dEl) error3dEl.hidden = true;
+    if (studio3d) {
+      if (loading3dEl) loading3dEl.hidden = true;
+      studio3d.setModel(currentProject);
+      studio3d.setMode(desiredMode);
+      if (studio3d.setNightMode) studio3d.setNightMode(isNight);
+      Object.entries(desiredLayers).forEach(([k, v]) => studio3d.setLayer(k, v));
+      studio3d.setActive(true);
+      return Promise.resolve(studio3d);
+    }
+    studio3dLoading = true;
+    if (loading3dEl) loading3dEl.hidden = false;
+    return window.BuenSitioTour.ensureStudio3D().then(() => {
+      studio3dLoading = false;
+      if (!studio3d) {
+        studio3d = window.initBuenSitioStudio3D({ canvasId: 'studioCanvas' });
+      }
+      if (loading3dEl) loading3dEl.hidden = true;
+      const is3dNow = currentTab === '3D' || currentTab === 'BIM' || currentTab === 'CAD';
+      if (token === studioLoadToken && is3dNow) {
+        studio3d.setModel(currentProject);
+        studio3d.setMode(desiredMode);
+        if (studio3d.setNightMode) studio3d.setNightMode(isNight);
+        Object.entries(desiredLayers).forEach(([k, v]) => studio3d.setLayer(k, v));
+        studio3d.setActive(true);
+      }
+      return studio3d;
+    }).catch(() => {
+      studio3dLoading = false;
+      if (loading3dEl) loading3dEl.hidden = true;
+      if (error3dEl && token === studioLoadToken) {
+        const msgEl = error3dEl.querySelector('.sr-3d-error-msg');
+        if (msgEl) msgEl.textContent = navigator.onLine === false
+          ? 'Sin conexión a internet. Conéctate y pulsa Reintentar.'
+          : 'No se pudo cargar el estudio 3D. Revisa tu conexión e intenta nuevamente.';
+        error3dEl.hidden = false;
+      }
+      return null;
+    });
+  }
+
+  if (retry3dBtn) {
+    retry3dBtn.addEventListener('click', () => { ensureAndActivate3D(); });
+  }
+
   const showroom = window.initBuenSitioShowroom({
     rootId: 'showroomRoot',
     onRequestProject(id) { selectProject(id); },
@@ -37,7 +104,7 @@
     btn.querySelector('.dn-label').textContent = isNight ? 'Noche' : 'Día';
     syncRenderNight();
     if (showroom.setNightMode) showroom.setNightMode(isNight);
-    if (studio3d.setNightMode) studio3d.setNightMode(isNight);
+    if (studio3d && studio3d.setNightMode) studio3d.setNightMode(isNight);
   }
 
   function selectProject(id) {
@@ -53,7 +120,7 @@
     document.getElementById('paneRender').classList.toggle('is-cerro', currentProject === 'cerro');
     document.getElementById('renderCaption').textContent = p.name + ' · Render del portafolio';
     syncRenderNight();
-    studio3d.setModel(id);
+    lazyProxy3d.setModel(id);
     showroom.setProject(id);
     // Always open straight into Recorrido when switching projects
     selectTab('Recorrido');
@@ -78,13 +145,19 @@
     // Strict WebGL lifecycle separation (no competing contexts!)
     if (is3d) {
       showroom.setActive(false);
-      studio3d.setMode(tab);
-      studio3d.setActive(true);
+      desiredMode = tab;
+      ensureAndActivate3D();
     } else if (tab === 'Recorrido') {
-      studio3d.setActive(false);
+      studioLoadToken++;
+      if (loading3dEl) loading3dEl.hidden = true;
+      if (error3dEl) error3dEl.hidden = true;
+      lazyProxy3d.setActive(false);
       showroom.setActive(true);
     } else {
-      studio3d.setActive(false);
+      studioLoadToken++;
+      if (loading3dEl) loading3dEl.hidden = true;
+      if (error3dEl) error3dEl.hidden = true;
+      lazyProxy3d.setActive(false);
       showroom.setActive(false);
     }
   }
@@ -98,15 +171,14 @@
     selectTab(is3d ? 'Recorrido' : '3D');
   });
 
-  document.querySelectorAll('[data-layer]').forEach(ch => ch.addEventListener('change', () => studio3d.setLayer(ch.dataset.layer, ch.checked)));
-  document.getElementById('btnRotL').addEventListener('click', () => studio3d.rotate(-0.25));
-  document.getElementById('btnRotR').addEventListener('click', () => studio3d.rotate(0.25));
-  document.getElementById('btnZoomIn').addEventListener('click', () => studio3d.zoom(0.86));
-  document.getElementById('btnZoomOut').addEventListener('click', () => studio3d.zoom(1.16));
-  document.getElementById('btnReset3d').addEventListener('click', () => studio3d.reset());
+  document.querySelectorAll('[data-layer]').forEach(ch => ch.addEventListener('change', () => lazyProxy3d.setLayer(ch.dataset.layer, ch.checked)));
+  document.getElementById('btnRotL').addEventListener('click', () => lazyProxy3d.rotate(-0.25));
+  document.getElementById('btnRotR').addEventListener('click', () => lazyProxy3d.rotate(0.25));
+  document.getElementById('btnZoomIn').addEventListener('click', () => lazyProxy3d.zoom(0.86));
+  document.getElementById('btnZoomOut').addEventListener('click', () => lazyProxy3d.zoom(1.16));
+  document.getElementById('btnReset3d').addEventListener('click', () => lazyProxy3d.reset());
 
   // Aviso si el navegador pierde el 3D (recorrido 360° o maqueta). En captura porque el evento no burbujea.
-  // El CSS lo muestra solo mientras el lienzo que va justo antes siga perdido y visible.
   document.addEventListener('webglcontextlost', e => {
     const canvas = e.target;
     canvas.classList.add('is-gl-lost');
@@ -122,12 +194,12 @@
 
   // Deep-linking (?project=cerro|ruitoque|charta, ?embed=1, ?mode=night, ?tab=3D|BIM|CAD|Render|Recorrido)
   window.__SHOWROOM_API__ = showroom;
+  window.__ENSURE_STUDIO3D__ = ensureAndActivate3D;
   const params = new URLSearchParams(window.location.search);
   let isEmbedded = params.get('embed') === '1';
   try { if (window.self !== window.top) isEmbedded = true; } catch (e) { isEmbedded = true; }
   document.body.classList.toggle('is-embedded', isEmbedded);
 
-  // hasOwnProperty: "__proto__" o "constructor" en la URL o en un mensaje no son proyectos
   const isProject = key => Object.prototype.hasOwnProperty.call(data.projects, key);
   const pParam = (params.get('project') || '').toLowerCase();
   const initialProject = isProject(pParam) ? pParam : 'cerro';
@@ -146,10 +218,17 @@
   }
 
   window.addEventListener('message', function (e) {
-    // Solo la página que incrusta el showroom, y desde el mismo origen
     if (e.source !== window.parent || e.origin !== window.location.origin) return;
     if (!e.data || e.data.type !== 'buensitio:selectProject') return;
     const target = String(e.data.project || '').toLowerCase();
     if (isProject(target)) selectProject(target);
   });
+
+  const offlineBanner = document.getElementById('srOfflineBanner');
+  if (offlineBanner) {
+    const syncOffline = () => { offlineBanner.hidden = navigator.onLine !== false; };
+    window.addEventListener('online', syncOffline);
+    window.addEventListener('offline', syncOffline);
+    syncOffline();
+  }
 })();

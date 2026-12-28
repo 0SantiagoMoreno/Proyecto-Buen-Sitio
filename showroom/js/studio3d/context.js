@@ -525,7 +525,8 @@
 
     return {
       build: buildContext,
-      applyMode: applyContextMode
+      applyMode: applyContextMode,
+      dispose: disposeContext
     };
   };
 })(window.BuenSitioStudio3D = window.BuenSitioStudio3D || { models: {} });

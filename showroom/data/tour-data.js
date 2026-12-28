@@ -12,6 +12,7 @@ window.__SHOWROOM_DATA__ = {
       "hasDayNight": true,
       "opening": {
         "image": "./assets/cerro/exterior.webp",
+        "mobileImage": "./assets/cerro/exterior-720.webp",
         "eyebrow": "Showroom virtual",
         "title": "Cerro de la Cruz",
         "caption": "Explora la planta aérea y recorre los 7 espacios en 360° (Día y Noche).",

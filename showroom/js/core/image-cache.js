@@ -6,6 +6,8 @@
     const DECODED_CACHE_MAX = 12;
     const decodedImgCache = new Map();
     const inflightImgLoads = new Map();
+    const inflightControllers = new Map();
+    const isHttp = window.location.protocol === 'http:' || window.location.protocol === 'https:';
     let idleQueue = [];
     let idleHandle = null;
     let idleUsesRIC = false;
@@ -18,42 +20,82 @@
       im.src = url;
     }
 
-    function loadDecodedImage(url) {
+    function storeDecoded(url, im) {
+      inflightImgLoads.delete(url);
+      inflightControllers.delete(url);
+      host.loadedImages.add(url);
+      if (decodedImgCache.has(url)) decodedImgCache.delete(url);
+      decodedImgCache.set(url, im);
+      while (decodedImgCache.size > DECODED_CACHE_MAX) {
+        const oldestKey = decodedImgCache.keys().next().value;
+        decodedImgCache.delete(oldestKey);
+      }
+    }
+
+    function loadDecodedImage(url, opts) {
       if (!url) return Promise.reject(new Error('Empty URL'));
       const cached = decodedImgCache.get(url);
       if (cached && cached.complete && cached.naturalWidth > 0) {
-        // Refresh LRU position
         decodedImgCache.delete(url);
         decodedImgCache.set(url, cached);
         return Promise.resolve(cached);
       }
       if (inflightImgLoads.has(url)) return inflightImgLoads.get(url);
+
+      const useAbort = isHttp && typeof AbortController !== 'undefined' && typeof fetch === 'function';
+      const ctrl = useAbort ? new AbortController() : null;
+      if (ctrl) inflightControllers.set(url, { ctrl, idle: !!(opts && opts.idle) });
+
       const p = new Promise((resolve, reject) => {
-        const im = new Image();
-        im.decoding = 'async';
-        im.onload = () => {
-          const fin = () => {
-            inflightImgLoads.delete(url);
-            host.loadedImages.add(url);
-            if (decodedImgCache.has(url)) decodedImgCache.delete(url);
-            decodedImgCache.set(url, im);
-            while (decodedImgCache.size > DECODED_CACHE_MAX) {
-              const oldestKey = decodedImgCache.keys().next().value;
-              decodedImgCache.delete(oldestKey);
-            }
-            resolve(im);
+        const decodeIntoCache = (srcUrl, revoke) => {
+          const im = new Image();
+          im.decoding = 'async';
+          im.onload = () => {
+            const fin = () => {
+              if (revoke) { try { URL.revokeObjectURL(srcUrl); } catch (e) {} }
+              storeDecoded(url, im);
+              resolve(im);
+            };
+            if (im.decode) im.decode().then(fin, fin);
+            else fin();
           };
-          if (im.decode) im.decode().then(fin, fin);
-          else fin();
+          im.onerror = err => {
+            if (revoke) { try { URL.revokeObjectURL(srcUrl); } catch (e) {} }
+            inflightImgLoads.delete(url);
+            inflightControllers.delete(url);
+            reject(err || new Error('Failed to load ' + url));
+          };
+          im.src = srcUrl;
         };
-        im.onerror = err => {
-          inflightImgLoads.delete(url);
-          reject(err || new Error('Failed to load ' + url));
-        };
-        im.src = url;
+
+        if (ctrl) {
+          fetch(url, { signal: ctrl.signal })
+            .then(resp => {
+              if (!resp.ok) throw new Error('HTTP ' + resp.status);
+              return resp.blob();
+            })
+            .then(blob => decodeIntoCache(URL.createObjectURL(blob), true))
+            .catch(err => {
+              inflightImgLoads.delete(url);
+              inflightControllers.delete(url);
+              reject(err);
+            });
+        } else {
+          decodeIntoCache(url, false);
+        }
       });
+
       inflightImgLoads.set(url, p);
       return p;
+    }
+
+    function cancelPendingLoads(onlyIdle) {
+      for (const [url, meta] of inflightControllers.entries()) {
+        if (onlyIdle && !meta.idle) continue;
+        try { meta.ctrl.abort(); } catch (e) {}
+        inflightControllers.delete(url);
+        inflightImgLoads.delete(url);
+      }
     }
 
     function cancelIdlePreload() {
@@ -63,6 +105,7 @@
         else clearTimeout(idleHandle);
         idleHandle = null;
       }
+      cancelPendingLoads(true);
     }
 
     function pumpIdleQueue() {
@@ -76,7 +119,7 @@
           pumpIdleQueue();
           return;
         }
-        loadDecodedImage(url).catch(() => {}).then(() => {
+        loadDecodedImage(url, { idle: true }).catch(() => {}).then(() => {
           if (host.isActive && idleQueue.length) pumpIdleQueue();
         });
       };
@@ -97,7 +140,6 @@
         seen.add(u);
         idleQueue.push(u);
       };
-      // Prioritize panorama360 adjacent targets first (nightSrc first when in night mode)
       const targets = scene.hotspots
         .map(h => (h.target && h.target !== '__plan__') ? host.sceneById(h.target) : null)
         .filter(t => t && !t.pendingPreview);
@@ -120,6 +162,6 @@
       scheduleIdlePreload(scene);
     }
 
-    return { preloadUrl, loadDecodedImage, cancelIdlePreload, scheduleIdlePreload, preloadAdjacent };
+    return { preloadUrl, loadDecodedImage, cancelIdlePreload, cancelPendingLoads, scheduleIdlePreload, preloadAdjacent };
   };
 })(window.BuenSitioTour = window.BuenSitioTour || {});
