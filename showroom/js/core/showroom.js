@@ -83,6 +83,7 @@
       cmpPointers: new Map()
     };
 
+    const { esc } = BS;
     const $ = sel => root.querySelector(sel);
     const $$ = sel => [...root.querySelectorAll(sel)];
     const project = () => data.projects[S.projectId];
@@ -240,7 +241,7 @@
         if (img.getAttribute('src') !== p.renderGalleryImage) img.src = p.renderGalleryImage;
         $('.sr-p2-title').textContent = p.name;
         $('.sr-p2-desc').textContent = 'Arquitectura de datos preparada para incorporar este proyecto residencial (incluyendo vista Comparar sincronizada).';
-        $('.sr-p2-chips').innerHTML = (p.plannedSpaces || []).map(s => `<span class="sr-p2-chip">${s}</span>`).join('');
+        $('.sr-p2-chips').innerHTML = (p.plannedSpaces || []).map(s => `<span class="sr-p2-chip">${esc(s)}</span>`).join('');
         setLayerVisibility('phase2');
         return;
       }
@@ -281,7 +282,7 @@
         btn.className = 'sr-zone-pin' + (z.id === S.selectedZoneId ? ' is-selected' : '');
         btn.style.left = z.x + '%';
         btn.style.top = z.y + '%';
-        btn.innerHTML = `<span class="sr-zone-dot"></span><span class="sr-zone-label">${z.label}</span>`;
+        btn.innerHTML = `<span class="sr-zone-dot"></span><span class="sr-zone-label">${esc(z.label)}</span>`;
         btn.addEventListener('click', () => selectPlanZone(z.id));
         zonesWrap.appendChild(btn);
       });
@@ -370,9 +371,9 @@
 
         const bHtml = [];
         if (isMobileMQ() && sc.mobileBadgeText) {
-          bHtml.push(`<span class="sr-badge-pill">${sc.mobileBadgeText}</span>`);
+          bHtml.push(`<span class="sr-badge-pill">${esc(sc.mobileBadgeText)}</span>`);
         } else if (sc.badgeText) {
-          bHtml.push(`<span class="sr-badge-pill">${isMobileMQ() ? sc.badgeText.replace('Propuesta conceptual de interior · 360° conceptual', 'Propuesta conceptual · 360°') : sc.badgeText}</span>`);
+          bHtml.push(`<span class="sr-badge-pill">${esc(isMobileMQ() ? sc.badgeText.replace('Propuesta conceptual de interior · 360° conceptual', 'Propuesta conceptual · 360°') : sc.badgeText)}</span>`);
         } else {
           if (sc.conceptual) bHtml.push(`<span class="sr-badge-pill">${isMobileMQ() ? 'Propuesta conceptual' : 'Propuesta conceptual de interior'}</span>`);
           if (sc.mode === 'panorama360' && sc.conceptual) bHtml.push('<span class="sr-badge-pill sr-badge-muted">360° conceptual</span>');
@@ -396,7 +397,7 @@
           btn.type = 'button';
           btn.className = 'sr-hotspot';
           btn.setAttribute('aria-label', 'Ir a ' + h.label);
-          btn.innerHTML = `<span class="sr-hs-dot"></span><span class="sr-hs-label">${h.label}</span>`;
+          btn.innerHTML = `<span class="sr-hs-dot"></span><span class="sr-hs-label">${esc(h.label)}</span>`;
           if (sc.mode === 'flat_linked') {
             btn.style.left = h.x + '%';
             btn.style.top = h.y + '%';
@@ -481,7 +482,7 @@
         const b = document.createElement('button');
         b.type = 'button';
         b.className = 'sr-strip-item' + (sc.id === S.currentSceneId ? ' is-current' : '');
-        b.innerHTML = `<img src="${sc.thumb || sc.image}" alt="" /><span>${sc.shortName}</span>`;
+        b.innerHTML = `<img src="${esc(sc.thumb || sc.image)}" alt="" /><span>${esc(sc.shortName)}</span>`;
         b.addEventListener('click', () => openScene(sc.id));
         strip.appendChild(b);
       });
@@ -493,7 +494,7 @@
         b.type = 'button';
         b.className = 'sr-sheet-item' + (sc.id === S.currentSceneId ? ' is-current' : '');
         const sub = sc.pendingPreview ? 'Próximo espacio' : (sc.mode === 'panorama360' ? 'Recorrido 360° conceptual' : (sc.conceptual ? 'Propuesta conceptual' : 'Render real'));
-        b.innerHTML = `<img src="${sc.thumb || sc.image}" alt="" /><div><strong>${sc.name}</strong><span>${sub}</span></div>`;
+        b.innerHTML = `<img src="${esc(sc.thumb || sc.image)}" alt="" /><div><strong>${esc(sc.name)}</strong><span>${sub}</span></div>`;
         b.addEventListener('click', () => openScene(sc.id));
         list.appendChild(b);
       });

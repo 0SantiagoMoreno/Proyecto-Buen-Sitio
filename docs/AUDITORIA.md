@@ -1,13 +1,13 @@
 # Auditoría — Proyecto Buen Sitio (2026-12-28)
 
-Base: rama `feat/chalet-charta-3d` (ae5b948) con cambios locales.
+Base: rama `feat/chalet-charta-3d` (9ca919a) con cambios locales.
 
 ## 1. Ramas
 | Rama | Commit | Contenido |
 |---|---|---|
 | `main` / `origin/main` | f1649a7 | Solo `index.html` y `BuenSitio Maqueta.html`; no tiene showroom |
 | `origin/Showroom-Renders360` | ae5b948 | 4 commits por delante de `main`: versión de trabajo |
-| `feat/chalet-charta-3d` | ae5b948 + cambios | Maquetas, pantallas y reorganización |
+| `feat/chalet-charta-3d` | 9ca919a + cambios | Maquetas, pantallas y reorganización |
 
 Si la web publicada sale de `main`, el showroom no está publicado (la configuración de despliegue no se revisó).
 
@@ -41,6 +41,10 @@ Backend, base de datos, autenticación y pagos: **no existen**. El contacto abre
 | Noche del Cerro = panorámica 360° plana | Versión nocturna del render de día (imagen editada, no un render nuevo) |
 | `tour-data.js` editado a mano | Lo genera `node tests/validar.mjs --write` |
 | Archivos de 1.700 y 3.300 líneas | Divididos en módulos con scripts clásicos (siguen abriendo con `file://`) |
+| Pantalla en blanco si el navegador perdía el 3D | Aviso con botón «Recargar»; se quita solo si el 3D vuelve |
+| Nombres insertados con `innerHTML` sin escapar | Se escapan con `BuenSitioTour.esc` |
+| `buensitio:selectProject` aceptaba cualquier origen | Solo de la página que incrusta el showroom, mismo origen |
+| Tailwind y Phosphor sin versión fija | Fijados en 3.4.17 y 2.1.2 (lo que ya se estaba cargando) |
 | Funciones sin uso en el visor 3D | Eliminadas (`rails`, `deck`, `hedge`, `palm`, `groundBase`) |
 
 También: móvil horizontal, pestaña CAD a 320 px, botones pequeños, doble scroll del showroom incrustado, visor pequeño en pantallas grandes, cruz cortada en vertical, zoom con dos dedos, pérgola de Ruitoque sin GPU y nombres de proyecto inválidos en la URL.
@@ -53,14 +57,12 @@ También: móvil horizontal, pestaña CAD a 320 px, botones pequeños, doble scr
 - Tamaños simulados 375×812, 812×375 y 1920×1080 sin desbordes (320, 768 y 1280 probados antes de la reorganización).
 - `file://` en Edge sin ventana: cargan las dos páginas sin errores.
 - Modo sin WebGL (respaldo por CPU).
+- Pérdida y recuperación forzadas del contexto WebGL en maqueta 3D y recorrido 360°; etiqueta con HTML hostil mostrada como texto; mensaje de una ventana que no es la contenedora, ignorado.
 
 **No probado:** teléfono o tableta reales, Safari/iOS, Firefox (no está instalado), pantalla completa (el panel de vista previa la rechaza; el botón sí llama a la función), envío real por WhatsApp.
 
 ## 5. Pendiente
 - ESLint y GitHub Actions: requieren autorización para instalar.
-- Sin aviso ni recuperación si el navegador pierde el contexto WebGL.
-- Tailwind (CDN), Phosphor (unpkg) y Google Fonts sin versión fija ni SRI.
+- Google Fonts no permite fijar versión; Tailwind y Phosphor van sin SRI.
 - `BuenSitio Maqueta.html` (11,2 MB) parece una copia anterior de `index.html`; ningún archivo la enlaza. Confirmar antes de borrar.
 - 8 recursos del showroom sin referencias (p. ej. `cerro/interior-*.jpg`). Confirmar antes de borrar.
-- El recorrido inserta nombres de `tour-data.js` con `innerHTML` sin escapar (datos propios).
-- El mensaje `buensitio:selectProject` no comprueba el origen (solo cambia de proyecto).

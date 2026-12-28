@@ -110,6 +110,8 @@
         e.preventDefault();
         zoomBy(Math.exp(e.deltaY * 0.0008));
       }, { passive: false });
+      // El visor solo dibuja cuando algo cambia: al recuperar el contexto WebGL hay que pedirlo
+      canvas.addEventListener('webglcontextrestored', () => { needDraw = true; });
     }
 
     // Lazy WebGL initialization: ZERO WebGL context created while user starts on Recorrido

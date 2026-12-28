@@ -1,6 +1,9 @@
 /* Buen Sitio — estructura DOM del recorrido */
 (function (BS) {
   'use strict';
+  // Para todo dato que se inserte con innerHTML
+  const ENTITIES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+  BS.esc = value => String(value).replace(/[&<>"']/g, c => ENTITIES[c]);
   BS.renderTemplate = function (root, data) {
     root.innerHTML = `
       <div class="sr-shell" data-view="opening">

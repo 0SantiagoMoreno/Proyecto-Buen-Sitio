@@ -105,6 +105,21 @@
   document.getElementById('btnZoomOut').addEventListener('click', () => studio3d.zoom(1.16));
   document.getElementById('btnReset3d').addEventListener('click', () => studio3d.reset());
 
+  // Aviso si el navegador pierde el 3D (recorrido 360° o maqueta). En captura porque el evento no burbujea.
+  // El CSS lo muestra solo mientras el lienzo que va justo antes siga perdido y visible.
+  document.addEventListener('webglcontextlost', e => {
+    const canvas = e.target;
+    canvas.classList.add('is-gl-lost');
+    if (canvas.nextElementSibling && canvas.nextElementSibling.classList.contains('gl-lost')) return;
+    const notice = document.createElement('div');
+    notice.className = 'gl-lost';
+    notice.setAttribute('role', 'alert');
+    notice.innerHTML = '<p>Se interrumpió la vista 3D. Si no vuelve sola, recarga la página.</p><button type="button" class="sr-btn-primary">Recargar</button>';
+    notice.querySelector('button').addEventListener('click', () => window.location.reload());
+    canvas.after(notice);
+  }, true);
+  document.addEventListener('webglcontextrestored', e => e.target.classList.remove('is-gl-lost'), true);
+
   // Deep-linking (?project=cerro|ruitoque|charta, ?embed=1, ?mode=night, ?tab=3D|BIM|CAD|Render|Recorrido)
   window.__STUDIO3D_API__ = studio3d;
   window.__SHOWROOM_API__ = showroom;
@@ -132,6 +147,8 @@
   }
 
   window.addEventListener('message', function (e) {
+    // Solo la página que incrusta el showroom, y desde el mismo origen
+    if (e.source !== window.parent || e.origin !== window.location.origin) return;
     if (!e.data || e.data.type !== 'buensitio:selectProject') return;
     const target = String(e.data.project || '').toLowerCase();
     if (isProject(target)) selectProject(target);

@@ -26,7 +26,7 @@
     if (skipFrameReload) return;
     if (!isFileProto && frame.contentWindow) {
       try {
-        frame.contentWindow.postMessage({ type: 'buensitio:selectProject', project: key }, '*');
+        frame.contentWindow.postMessage({ type: 'buensitio:selectProject', project: key }, window.location.origin);
         return;
       } catch (e) {}
     }

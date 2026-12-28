@@ -129,8 +129,8 @@
           if (sc) {
             $('.sr-scene-title').textContent = isMobileMQ() ? sc.shortName : sc.name;
             const bHtml = [];
-            if (isMobileMQ() && sc.mobileBadgeText) bHtml.push(`<span class="sr-badge-pill">${sc.mobileBadgeText}</span>`);
-            else if (sc.badgeText) bHtml.push(`<span class="sr-badge-pill">${sc.badgeText}</span>`);
+            if (isMobileMQ() && sc.mobileBadgeText) bHtml.push(`<span class="sr-badge-pill">${BS.esc(sc.mobileBadgeText)}</span>`);
+            else if (sc.badgeText) bHtml.push(`<span class="sr-badge-pill">${BS.esc(sc.badgeText)}</span>`);
             $('.sr-badges').innerHTML = bHtml.join('');
           }
           ctx.syncPanoSize();
