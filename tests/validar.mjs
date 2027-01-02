@@ -2,6 +2,7 @@
 // 1) tour-data.js es el espejo de tour.json (--write lo regenera; solo se edita el JSON).
 // 2) Toda ruta local citada en HTML, CSS, JS y datos existe.
 // 3) Escenas, zonas y puntos de salto apuntan a identificadores que existen.
+// 4) Cada anuncio de ejemplo usa una ciudad del catálogo de lugares y cae dentro de Colombia.
 // Sale con código 1 y lista los fallos; un archivo ausente o un JSON roto detiene el proceso.
 import { existsSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
@@ -46,6 +47,12 @@ for (const { files, base } of sources) {
     }
     if (file.endsWith('.js')) execFileSync(process.execPath, ['--check', join(root, file)], { stdio: 'inherit' });
   }
+}
+
+const { listingPlaces, demoListings } = new Function(`${read('marketplace/demo-listings.js')}; return { listingPlaces, demoListings };`)();
+for (const x of demoListings) {
+  if (!listingPlaces[x.city] || !x.sector) errors.push(`anuncio ${x.id}: ciudad o sector sin registrar`);
+  if (!(x.lat > -4.3 && x.lat < 13.5 && x.lng > -82 && x.lng < -66)) errors.push(`anuncio ${x.id}: coordenadas fuera de Colombia`);
 }
 
 console.log(errors.length ? errors.join('\n') : `OK: ${checked} rutas, ${Object.keys(data.projects).length} proyectos`);

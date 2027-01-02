@@ -21,7 +21,7 @@ node tests/validar.mjs
 | `index.html` | Página principal |
 | `assets/` | Marca e imágenes propias de la página principal |
 | `src/` | Componentes, servicios y estilos de la página principal |
-| `marketplace/` | Catálogo de inmuebles de ejemplo |
+| `marketplace/` | Explorador de propiedades con mapa y anuncios de ejemplo |
 | `showroom/` | Recorrido 360° y estudio 3D: código, datos, imágenes y `vendor/` |
 | `tests/` | Validación de rutas, recorrido y maquetas |
 | `docs/` | Auditoría técnica y mapa de archivos |

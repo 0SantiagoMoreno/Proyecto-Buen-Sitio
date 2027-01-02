@@ -41,6 +41,7 @@
   <link rel="stylesheet" href="./src/styles/tokens.css">
   <link rel="stylesheet" href="./src/styles/tailwind.min.css">
   <link rel="stylesheet" href="./src/styles/main.css">
+  <link rel="stylesheet" href="./marketplace/marketplace.css">
 </head>
 <body class="bg-obsidian text-white selection:bg-accent selection:text-black">
 
@@ -909,12 +910,12 @@
 
         <div class="reveal flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-10">
           <div class="max-w-[680px]">
-            <p class="font-mono text-xs text-accent mb-3">06 / Marketplace inmobiliario</p>
+            <p class="font-mono text-xs text-accent mb-3">06 / Explorar propiedades</p>
             <h2 class="text-3xl sm:text-5xl font-semibold tracking-tight text-white mb-4">
-              Tu próximo buen sitio
+              Encuentra tu buen sitio en el mapa
             </h2>
             <p class="text-base text-neutral-400">
-              Explora propiedades de demostración, filtra por presupuesto o publica un anuncio de prueba para probar el flujo del ecosistema Buen Sitio.
+              Recorre Colombia por departamento, ciudad y sector. Los anuncios son de demostración y puedes publicar uno de prueba en tu navegador.
             </p>
           </div>
           <button type="button" data-publish class="shrink-0 inline-flex items-center gap-2 rounded-xl bg-accent text-obsidian px-5 py-3 text-sm font-semibold transition-[background-color,border-color,color,opacity,transform] duration-300 ease-fluid hover:brightness-110 active:scale-[0.98]">
@@ -923,54 +924,32 @@
           </button>
         </div>
 
-        <!-- Quick Search Bar -->
-        <form id="quickSearch" class="reveal rounded-2xl bg-charcoal border border-white/10 p-4 sm:p-5 grid grid-cols-1 md:grid-cols-12 gap-4 items-end mb-6">
-          <label class="md:col-span-3 block">
-            <span class="block font-mono text-xs text-neutral-400 mb-1.5">Tipo de inmueble</span>
-            <select id="quickType" class="w-full rounded-xl bg-obsidian border border-white/10 px-3.5 py-2.5 text-sm text-white focus:border-accent">
-              <option value="Todos">Todos los inmuebles</option>
-              <option>Casa</option>
-              <option>Apartamento</option>
-              <option>Cabaña</option>
-              <option>Lote</option>
-            </select>
-          </label>
-          <label class="md:col-span-4 block">
-            <span class="block font-mono text-xs text-neutral-400 mb-1.5">Ubicación</span>
-            <input id="quickLocation" type="text" placeholder="Ciudad o sector (ej. Santander, Manaure)" class="w-full rounded-xl bg-obsidian border border-white/10 px-3.5 py-2.5 text-sm text-white placeholder-neutral-400 focus:border-accent">
-          </label>
-          <label class="md:col-span-3 block">
-            <span class="block font-mono text-xs text-neutral-400 mb-1.5">Presupuesto máximo</span>
-            <select id="quickPrice" class="w-full rounded-xl bg-obsidian border border-white/10 px-3.5 py-2.5 text-sm text-white focus:border-accent">
-              <option value="all">Cualquier precio</option>
-              <option value="300">Hasta $300 millones</option>
-              <option value="700">Hasta $700 millones</option>
-              <option value="1000">Hasta $1.000 millones</option>
-            </select>
-          </label>
-          <button type="submit" class="md:col-span-2 rounded-xl bg-white text-obsidian px-4 py-2.5 text-sm font-semibold hover:bg-neutral-200 transition-colors active:scale-[0.98]">
-            Buscar
-          </button>
-        </form>
-
-        <!-- Category Filters + Count -->
-        <div class="reveal flex flex-wrap items-center justify-between gap-4 mb-6">
-          <div class="flex flex-wrap gap-2" id="marketFilters" aria-label="Filtrar tipo de inmueble">
-            <button type="button" data-market-filter="Todos" aria-pressed="true" class="market-filter-btn px-4 py-2 rounded-xl bg-white text-obsidian hover:text-obsidian text-sm font-semibold transition-[background-color,border-color,color,opacity,transform] duration-300 ease-fluid">Todos</button>
-            <button type="button" data-market-filter="Casa" aria-pressed="false" class="market-filter-btn px-4 py-2 rounded-xl bg-charcoal border border-white/10 text-neutral-300 hover:text-white text-sm font-medium transition-[background-color,border-color,color,opacity,transform] duration-300 ease-fluid">Casas</button>
-            <button type="button" data-market-filter="Apartamento" aria-pressed="false" class="market-filter-btn px-4 py-2 rounded-xl bg-charcoal border border-white/10 text-neutral-300 hover:text-white text-sm font-medium transition-[background-color,border-color,color,opacity,transform] duration-300 ease-fluid">Apartamentos</button>
-            <button type="button" data-market-filter="Cabaña" aria-pressed="false" class="market-filter-btn px-4 py-2 rounded-xl bg-charcoal border border-white/10 text-neutral-300 hover:text-white text-sm font-medium transition-[background-color,border-color,color,opacity,transform] duration-300 ease-fluid">Cabañas</button>
-            <button type="button" data-market-filter="Lote" aria-pressed="false" class="market-filter-btn px-4 py-2 rounded-xl bg-charcoal border border-white/10 text-neutral-300 hover:text-white text-sm font-medium transition-[background-color,border-color,color,opacity,transform] duration-300 ease-fluid">Lotes</button>
-          </div>
+        <div class="gx-filters">
+          <div id="gxTypes" class="gx-chips" role="group" aria-label="Tipo de inmueble"></div>
+          <input id="gxText" type="search" placeholder="Buscar ciudad, sector o nombre" aria-label="Buscar ciudad, sector o nombre">
+          <select id="gxPrice" aria-label="Presupuesto máximo">
+            <option value="all">Cualquier precio</option>
+            <option value="300">Hasta $300 millones</option>
+            <option value="700">Hasta $700 millones</option>
+            <option value="1000">Hasta $1.000 millones</option>
+          </select>
+        </div>
+        <div class="gx-bar">
+          <nav id="gxCrumbs" class="gx-crumbs" aria-label="Ubicación seleccionada"></nav>
           <div class="flex items-center gap-4 text-xs font-mono text-neutral-400">
-            <span id="listingCount">4 propiedades</span>
-            <button type="button" id="clearMarketFilters" class="hidden text-accent hover:underline">Limpiar filtros</button>
+            <button type="button" id="gxClear" class="hidden text-accent hover:underline">Limpiar filtros</button>
             <span class="px-2.5 py-1 rounded-full bg-charcoal border border-white/10 text-neutral-400">Catálogo de demostración</span>
           </div>
         </div>
-
-        <!-- Listings Grid -->
-        <div id="listingGrid" class="reveal grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+        <div class="gx-layout">
+          <aside class="gx-dir" aria-label="Directorio de ciudades"><h3>Directorio</h3><div id="gxDir"></div></aside>
+          <div class="gx-mapbox">
+            <div id="gxMap" role="region" aria-label="Mapa de propiedades en Colombia"></div>
+            <div id="gxMapState" class="gx-state bs-skeleton" role="status"><span>Cargando mapa…</span></div>
+          </div>
+        </div>
+        <div class="gx-resulthead"><h3 id="gxTitle"></h3><span id="gxCount" aria-live="polite"></span></div>
+        <div id="listingGrid" class="gx-grid"></div>
 
       </div>
     </section>
@@ -1219,13 +1198,20 @@
               <option>Apartamento</option>
               <option>Cabaña</option>
               <option>Lote</option>
+              <option>Por construir</option>
             </select>
           </label>
           <label class="block">
-            <span class="block text-xs font-medium text-neutral-300 mb-1.5">Ubicación</span>
-            <input name="location" type="text" required maxlength="80" placeholder="Ciudad o sector" class="w-full rounded-xl bg-obsidian border border-white/10 px-4 py-2.5 text-sm text-white focus:border-accent">
+            <span class="block text-xs font-medium text-neutral-300 mb-1.5">Departamento y ciudad</span>
+            <select name="city" id="publishCity" required class="w-full rounded-xl bg-obsidian border border-white/10 px-4 py-2.5 text-sm text-white focus:border-accent">
+              <option value="">Elige una ciudad</option>
+            </select>
           </label>
         </div>
+        <label class="block">
+          <span class="block text-xs font-medium text-neutral-300 mb-1.5">Sector o barrio</span>
+          <input name="sector" type="text" required maxlength="60" placeholder="Ej. Ruitoque" class="w-full rounded-xl bg-obsidian border border-white/10 px-4 py-2.5 text-sm text-white focus:border-accent">
+        </label>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <label class="block">
             <span class="block text-xs font-medium text-neutral-300 mb-1.5">Precio (COP)</span>
@@ -1281,6 +1267,7 @@
   <script src="./src/components/process-comparator.js"></script>
   <script src="./src/components/portfolio.js"></script>
   <script src="./marketplace/demo-listings.js"></script>
+  <script src="./marketplace/map.js"></script>
   <script src="./marketplace/marketplace.js"></script>
   <script src="./src/components/modals.js"></script>
   <script src="./src/services/contact.js"></script>

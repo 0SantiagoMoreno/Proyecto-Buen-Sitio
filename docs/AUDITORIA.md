@@ -17,7 +17,7 @@ Si la web publicada sale de `main`, el showroom no está publicado (la configura
 | `index.html` | Estructura de la página principal (89 KB) |
 | `assets/` | Imágenes y video de la página principal |
 | `src/` | `config/`, `styles/`, `utils/`, `components/`, `services/` de la página principal |
-| `marketplace/` | Anuncios de ejemplo y lógica local (`localStorage`) |
+| `marketplace/` | Explorador de propiedades: `demo-listings.js` (fuente única de lugares y anuncios de ejemplo), `map.js` (Leaflet 1.9.4 por CDN con SRI y teselas de OpenStreetMap, carga diferida), `marketplace.js` (filtros, directorio, fichas y publicación en `localStorage`) y su hoja de estilos. El mapa no carga en `file://` porque OpenStreetMap exige origen; su servicio gratuito es para tráfico moderado |
 | `showroom/index.html` + `styles/` | Estructura y estilos del showroom |
 | `showroom/js/core/` | Estado y vistas del recorrido; caché de imágenes |
 | `showroom/js/panorama/`, `controls/`, `components/` | Motor 360°, comparación, gestos, plantilla y enlace de la página |

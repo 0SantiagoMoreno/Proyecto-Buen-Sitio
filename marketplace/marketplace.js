@@ -1,26 +1,22 @@
-/* Buen Sitio — marketplace local (sin backend ni pagos) */
+/* Buen Sitio — explorador de propiedades: filtros, directorio, fichas y publicación local (sin backend ni pagos) */
 'use strict';
 
-// -----------------------------------------------------------------
-// 5. INTERACTIVE MARKETPLACE (SEARCH + FILTERS + LOCAL PUBLISH)
-// -----------------------------------------------------------------
-window.demoListings = demoListings;
-
 const MKT_ICONS = {
-  buildings: '<svg aria-hidden="true" class="w-8 h-8 mx-auto text-neutral-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="10" height="18" rx="1"/><path d="M14 9h6v12h-6M8 7h2M8 11h2M8 15h2M17 13h1M17 17h1"/></svg>',
   image: '<svg aria-hidden="true" class="w-6 h-6 mb-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.5"/><path d="m21 15-5-5L5 19"/></svg>',
-  x: '<svg aria-hidden="true" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>',
-  arrowRight: '<svg aria-hidden="true" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
+  x: '<svg aria-hidden="true" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>'
 };
-
 const NO_IMG_HTML = `<div class="w-full h-full flex flex-col items-center justify-center bg-graphite text-neutral-400">${MKT_ICONS.image}<span class="font-mono text-xs">Sin fotografía</span></div>`;
+const LISTING_TYPES = ['Todos', 'Casa', 'Apartamento', 'Cabaña', 'Lote', 'Por construir'];
+const PLACE_LEVELS = ['dep', 'city', 'sector'];
+// La foto de un proyecto por construir muestra una casa que no se vende con el terreno
+const photoNote = x => x.type === 'Por construir' && x.img ? '<span class="gx-note">Casa de referencia, no incluida</span>' : '';
 
 let savedListings = [];
 let storageWarned = false;
 try {
   const parsed = JSON.parse(localStorage.getItem('buensitio-listings') || '[]');
   // Un registro dañado (nulo o sin nombre o ubicación) no debe dejar el catálogo vacío
-  if (Array.isArray(parsed)) savedListings = parsed.filter(x => x && typeof x.name === 'string' && typeof x.location === 'string');
+  if (Array.isArray(parsed)) savedListings = parsed.filter(x => x && typeof x.name === 'string' && typeof (x.city ?? x.location) === 'string');
 } catch {
   storageWarned = true;
 }
@@ -35,197 +31,239 @@ function persistListings() {
   }
 }
 
-let marketFilter = 'Todos';
-let marketLocation = '';
-let marketPrice = 'all';
+// Departamento y coordenadas salen del catálogo de lugares, nunca de lo guardado en el navegador
+function locateListing(x, demo) {
+  const place = Object.hasOwn(listingPlaces, x.city) ? listingPlaces[x.city] : null;
+  const sector = typeof x.sector === 'string' && x.sector ? x.sector : 'Sin sector';
+  if (!place) return { ...x, demo, dep: 'Sin ubicar', city: String(x.city ?? x.location), sector, lat: null, lng: null };
+  const [dep, lat, lng] = place;
+  return { ...x, demo, dep, sector, lat: demo ? x.lat : lat, lng: demo ? x.lng : lng };
+}
+const allListings = () => [...savedListings.map(x => locateListing({ ...x, img: undefined }, false)), ...demoListings.map(x => locateListing(x, true))];
 
-function renderListings() {
-  const rows = [...savedListings, ...demoListings].filter(x => {
-    const typeOk = marketFilter === 'Todos' || x.type === marketFilter;
-    const locOk = !marketLocation || x.location.toLocaleLowerCase().includes(marketLocation.toLocaleLowerCase());
-    const priceOk = marketPrice === 'all' || x.price <= Number(marketPrice) * 1e6;
-    return typeOk && locOk && priceOk;
-  });
+const selection = { dep: null, city: null, sector: null };
+const filters = { type: 'Todos', price: 'all', text: '' };
+const plain = v => v.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase();
+const matches = (x, type = filters.type) =>
+  (type === 'Todos' || x.type === type) &&
+  (filters.price === 'all' || x.price <= Number(filters.price) * 1e6) &&
+  (!filters.text || plain(`${x.name} ${x.dep} ${x.city} ${x.sector}`).includes(plain(filters.text)));
+const inSelection = x => PLACE_LEVELS.every(k => !selection[k] || x[k] === selection[k]);
+const visibleListings = () => allListings().filter(x => matches(x) && inSelection(x));
+const byId = id => allListings().find(x => x.id === id);
+const goAttr = path => `data-go="${esc(JSON.stringify(path))}"`;
+const countLabel = n => `${n} ${n === 1 ? 'propiedad' : 'propiedades'}`;
 
-  document.getElementById('listingCount').textContent = rows.length + (rows.length === 1 ? ' propiedad' : ' propiedades');
-  document.getElementById('clearMarketFilters').classList.toggle('hidden', marketFilter === 'Todos' && !marketLocation && marketPrice === 'all');
+const listingsMap = createListingsMap({
+  el: document.getElementById('gxMap'),
+  stateEl: document.getElementById('gxMapState'),
+  onSelect: selectPlace,
+  onOpen: openListingModal
+});
 
-  document.querySelectorAll('.market-filter-btn').forEach(b => {
-    const active = b.dataset.marketFilter === marketFilter;
-    b.classList.toggle('bg-white', active);
-    b.classList.toggle('text-obsidian', active);
-    b.classList.toggle('hover:text-obsidian', active);
-    b.classList.toggle('font-semibold', active);
-    b.classList.toggle('bg-charcoal', !active);
-    b.classList.toggle('text-neutral-300', !active);
-    b.classList.toggle('hover:text-white', !active);
-    b.classList.toggle('border', !active);
-    b.classList.toggle('border-white/10', !active);
-    b.setAttribute('aria-pressed', String(active));
-  });
-
-  const grid = document.getElementById('listingGrid');
-  if (!rows.length) {
-    grid.innerHTML = `
-      <div class="col-span-full rounded-2xl bg-charcoal border border-white/10 p-10 text-center space-y-3">
-        ${MKT_ICONS.buildings}
-        <p class="text-base font-medium text-white">No encontramos propiedades con esos filtros</p>
-        <p class="text-sm text-neutral-400">Prueba otra ciudad, aumenta el rango de presupuesto o limpia los filtros.</p>
-      </div>`;
-    return;
-  }
-
-  grid.innerHTML = rows.map(x => {
-    const imgHtml = x.img
-      ? `<img src="${esc(x.img)}" alt="${esc(x.name)}" width="1280" height="720" loading="lazy" decoding="async" data-market-img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-fluid">`
-      : NO_IMG_HTML;
-    return `
-      <article class="group rounded-2xl bg-charcoal border border-white/10 p-2 flex flex-col transition-[border-color,transform] duration-300 ease-fluid hover:border-white/25">
-        <div class="relative rounded-lg overflow-hidden aspect-[16/10] bg-obsidian ${x.img ? 'bs-skeleton' : ''}">
-          ${imgHtml}
-          <span class="absolute top-3 left-3 rounded-full bg-obsidian/80 backdrop-blur-md border border-white/15 px-2.5 py-0.5 font-mono text-xs text-white">${esc(x.type)}</span>
-        </div>
-        <div class="p-4 flex-1 flex flex-col justify-between gap-4">
-          <div>
-            <p class="text-lg font-semibold text-accent">${money(x.price)}</p>
-            <h3 class="text-base font-semibold text-white mt-0.5">${esc(x.name)}</h3>
-            <p class="text-xs text-neutral-400 mt-1">${esc(x.location)} · ${esc(x.area)} m²</p>
-          </div>
-          <div class="pt-3 border-t border-white/10 flex items-center justify-between">
-            <span class="font-mono text-xs text-neutral-400">${x.demo ? 'Ejemplo' : 'Local'}</span>
-            <button type="button" data-listing="${esc(x.id)}" class="min-h-[36px] inline-flex items-center text-xs font-semibold text-white hover:text-accent transition-colors">Ver detalle →</button>
-          </div>
-        </div>
-      </article>`;
+function renderFilters(all) {
+  document.getElementById('gxTypes').innerHTML = LISTING_TYPES.map(t => {
+    const n = all.filter(x => matches(x, t) && inSelection(x)).length;
+    return `<button type="button" data-type="${t}" aria-pressed="${filters.type === t}" ${n || filters.type === t ? '' : 'disabled'}>${t}<small>${n}</small></button>`;
   }).join('');
+  const path = PLACE_LEVELS.map(k => selection[k]).filter(Boolean);
+  document.getElementById('gxCrumbs').innerHTML = ['Colombia', ...path].map((label, i) =>
+    `<button type="button" ${goAttr(path.slice(0, i))} ${i === path.length ? 'aria-current="location"' : ''}>${esc(label)}</button>`).join('<span aria-hidden="true">›</span>');
+  const untouched = !path.length && filters.type === 'Todos' && filters.price === 'all' && !filters.text;
+  document.getElementById('gxClear').classList.toggle('hidden', untouched);
+}
 
-  grid.querySelectorAll('img[data-market-img]').forEach(img => {
-    const clearSkel = () => { if (img.parentElement) img.parentElement.classList.remove('bs-skeleton'); };
-    if (img.complete && img.naturalWidth > 0) clearSkel();
-    else img.addEventListener('load', clearSkel, { once: true });
+function renderDirectory(all) {
+  const level = (items, [key, ...rest], path) => {
+    const groups = new Map();
+    items.forEach(x => groups.set(x[key], [...(groups.get(x[key]) || []), x]));
+    return `<ul>${[...groups].map(([name, list]) => {
+      const next = [...path, name];
+      const open = next.every((v, i) => selection[PLACE_LEVELS[i]] === v);
+      const current = open && (!rest.length || !selection[rest[0]]);
+      // Departamentos y ciudades siempre a la vista; los sectores al abrir su ciudad
+      const children = rest.length && (key === 'dep' || open) ? level(list, rest, next) : '';
+      return `<li><button type="button" ${goAttr(next)} aria-current="${current}"><span>${esc(name)}</span><b>${list.length}</b></button>${children}</li>`;
+    }).join('')}</ul>`;
+  };
+  const rows = all.filter(x => matches(x));
+  document.getElementById('gxDir').innerHTML = rows.length ? level(rows, PLACE_LEVELS, []) : '<p class="gx-empty">Sin resultados</p>';
+}
+
+function renderCards(rows) {
+  document.getElementById('gxTitle').textContent = selection.sector || selection.city || selection.dep || 'Todas las propiedades';
+  document.getElementById('gxCount').textContent = countLabel(rows.length);
+  const grid = document.getElementById('listingGrid');
+  grid.innerHTML = rows.length ? rows.map(x => `
+    <article class="gx-card">
+      <div class="gx-photo ${x.img ? 'bs-skeleton' : ''}">
+        <span class="gx-tag">${esc(x.type)}</span>
+        ${x.img ? `<img src="${esc(x.img)}" alt="${esc(x.name)}" width="1280" height="720" loading="lazy" decoding="async">` : NO_IMG_HTML}
+        ${photoNote(x)}
+      </div>
+      <div class="gx-info">
+        <span class="gx-price">${money(x.price)}</span>
+        <h4>${esc(x.name)}</h4>
+        <p>${esc(x.sector)}, ${esc(x.city)} · ${esc(x.area)} m² · ${x.demo ? 'Ejemplo' : 'Local'}</p>
+        <button type="button" class="gx-btn" data-listing="${esc(x.id)}">Ver ficha</button>
+      </div>
+    </article>`).join('') : '<p class="gx-empty">No hay propiedades con esos filtros. Cambia el presupuesto, el tipo o la ubicación.</p>';
+
+  grid.querySelectorAll('img').forEach(img => {
+    const box = img.parentElement;
+    const done = () => box.classList.remove('bs-skeleton');
+    if (img.complete && img.naturalWidth > 0) return done();
+    img.addEventListener('load', done, { once: true });
     img.addEventListener('error', () => {
-      clearSkel();
-      const box = img.parentElement;
-      if (box) img.replaceWith(Object.assign(document.createElement('div'), { className: 'w-full h-full flex flex-col items-center justify-center bg-graphite text-neutral-400', innerHTML: `${MKT_ICONS.image}<span class="font-mono text-xs">Sin fotografía</span>` }));
+      done();
+      img.insertAdjacentHTML('afterend', NO_IMG_HTML);
+      img.remove();
     }, { once: true });
   });
 }
-window.renderListings = renderListings;
 
-document.querySelectorAll('.market-filter-btn').forEach(b => b.addEventListener('click', () => {
-  marketFilter = b.dataset.marketFilter;
-  renderListings();
-}));
-
-document.getElementById('quickSearch').addEventListener('submit', e => {
-  e.preventDefault();
-  marketFilter = document.getElementById('quickType').value;
-  marketLocation = document.getElementById('quickLocation').value.trim();
-  marketPrice = document.getElementById('quickPrice').value;
-  renderListings();
-});
-
-document.getElementById('clearMarketFilters').addEventListener('click', () => {
-  marketFilter = 'Todos';
-  marketLocation = '';
-  marketPrice = 'all';
-  document.getElementById('quickSearch').reset();
-  renderListings();
-});
-
-document.addEventListener('click', e => {
-  if (e.target.closest('[data-publish]')) {
-    const pm = document.getElementById('publish-modal');
-    if (window.openModalDialog) window.openModalDialog(pm);
-    else { pm.classList.remove('hidden'); pm.classList.add('flex'); }
+function renderListings() {
+  const all = allListings();
+  const rows = all.filter(x => matches(x) && inSelection(x));
+  // Al redibujar se conserva el foco del teclado en el mismo control
+  const active = document.activeElement;
+  const box = active && active.closest('#gxTypes, #gxCrumbs, #gxDir');
+  renderFilters(all);
+  renderDirectory(all);
+  renderCards(rows);
+  if (box) {
+    const same = [...box.querySelectorAll('button')].find(b => b.dataset.go === active.dataset.go && b.dataset.type === active.dataset.type);
+    (same || box.querySelector('[aria-current="location"]'))?.focus({ preventScroll: true });
   }
-  const listBtn = e.target.closest('[data-listing]');
-  if (listBtn) openListingModal(listBtn.dataset.listing);
-});
+  listingsMap.render(rows, selection);
+}
+
+function selectPlace(dep = null, city = null, sector = null) {
+  Object.assign(selection, { dep, city, sector });
+  renderListings();
+  listingsMap.focus();
+}
+
+function resetFilters() {
+  Object.assign(filters, { type: 'Todos', price: 'all', text: '' });
+  document.getElementById('gxText').value = '';
+  document.getElementById('gxPrice').value = 'all';
+}
 
 function closePublishModal() {
-  const pm = document.getElementById('publish-modal');
-  if (window.closeModalDialog) window.closeModalDialog(pm);
-  else { pm.classList.add('hidden'); pm.classList.remove('flex'); }
+  closeModalDialog(document.getElementById('publish-modal'));
 }
 window.closePublishModal = closePublishModal;
 
+function closeListingModal() {
+  closeModalDialog(document.getElementById('listing-modal'));
+}
+window.closeListingModal = closeListingModal;
+
 function openListingModal(id) {
-  const x = [...savedListings, ...demoListings].find(v => v.id === id);
+  const x = byId(id);
   if (!x) return;
   const body = document.getElementById('listing-modal-body');
-  const imgBlock = x.img
-    ? `<img src="${esc(x.img)}" alt="${esc(x.name)}" width="1280" height="720" decoding="async" class="w-full h-52 object-cover rounded-2xl border border-white/10 mb-5">`
-    : '';
   body.innerHTML = `
-    <div class="flex items-start justify-between gap-4 mb-4">
-      <div>
-        <span class="font-mono text-xs text-accent">${esc(x.type)} · ${x.demo ? 'Ejemplo conceptual' : 'Publicación local'}</span>
-        <h3 class="text-2xl font-semibold text-white mt-1">${esc(x.name)}</h3>
+    <div class="gx-ficha">
+      <div class="flex items-start justify-between gap-4 mb-4">
+        <div>
+          <span class="font-mono text-xs text-accent">${esc(x.type)} · ${x.demo ? 'Ejemplo conceptual' : 'Publicación local'}</span>
+          <h3 class="text-2xl font-semibold text-white mt-1">${esc(x.name)}</h3>
+          <p class="font-mono text-xs text-neutral-400 mt-1">${[x.dep, x.city, x.sector].map(esc).join(' › ')}</p>
+        </div>
+        <button type="button" onclick="closeListingModal()" aria-label="Cerrar" class="w-9 h-9 rounded-full bg-graphite text-neutral-300 hover:text-white flex items-center justify-center shrink-0">${MKT_ICONS.x}</button>
       </div>
-      <button type="button" onclick="closeListingModal()" aria-label="Cerrar" class="w-9 h-9 rounded-full bg-graphite text-neutral-300 hover:text-white flex items-center justify-center shrink-0">
-        ${MKT_ICONS.x}
-      </button>
-    </div>
-    ${imgBlock}
-    <p class="text-2xl font-semibold text-accent mb-1">${money(x.price)}</p>
-    <p class="font-mono text-xs text-neutral-400 mb-4">${esc(x.location)} · ${esc(x.area)} m²</p>
-    <p class="text-sm text-neutral-300 leading-relaxed mb-6">${esc(x.description || 'Sin descripción adicional.')}</p>
-    <div class="flex flex-wrap gap-3">
-      <button type="button" id="askListingBtn" class="flex-1 inline-flex items-center justify-center gap-2 rounded-xl bg-accent text-obsidian px-5 py-3 text-sm font-semibold hover:brightness-110 transition-[filter,transform]">
-        <span>Consultar propiedad</span>
-        ${MKT_ICONS.arrowRight}
-      </button>
-      ${x.demo ? '' : `<button type="button" id="delListingBtn" class="rounded-xl bg-graphite border border-white/10 text-neutral-300 hover:text-white px-4 py-3 text-sm font-medium">Eliminar</button>`}
+      ${x.img ? `<img src="${esc(x.img)}" alt="${esc(x.name)}" width="1280" height="720" decoding="async">` : ''}
+      ${photoNote(x)}
+      <div class="gx-facts">
+        <div><small>Precio</small>${money(x.price)}</div>
+        <div><small>Área</small>${esc(x.area)} m²</div>
+        <div><small>Por m²</small>${x.area > 0 ? money(Math.round(x.price / x.area)) : '—'}</div>
+      </div>
+      <p class="text-sm text-neutral-300 leading-relaxed">${esc(x.description || 'Sin descripción adicional.')}</p>
+      <div class="gx-actions">
+        <button type="button" id="askListingBtn" class="gx-btn gx-btn-accent">Consultar propiedad</button>
+        ${x.lat === null ? '' : '<button type="button" id="locateListingBtn" class="gx-btn">Ver en el mapa</button>'}
+        ${x.demo ? '' : '<button type="button" id="delListingBtn" class="gx-btn">Eliminar</button>'}
+      </div>
     </div>`;
 
   const modalImg = body.querySelector('img');
   if (modalImg) modalImg.addEventListener('error', () => modalImg.remove(), { once: true });
+  const behavior = prefersReducedMotion() ? 'auto' : 'smooth';
 
   document.getElementById('askListingBtn').onclick = () => {
     closeListingModal();
-    document.getElementById('c-message').value = `Me interesa información sobre la propiedad: ${x.name} (${x.location}, ${x.area} m²).`;
-    const behavior = (typeof window.prefersReducedMotion === 'function' && window.prefersReducedMotion()) ? 'auto' : 'smooth';
+    document.getElementById('c-message').value = `Me interesa información sobre la propiedad: ${x.name} (${x.sector}, ${x.city}, ${x.area} m²).`;
     document.getElementById('contacto').scrollIntoView({ behavior });
     document.getElementById('c-name').focus();
   };
+  const locateBtn = document.getElementById('locateListingBtn');
+  if (locateBtn) {
+    locateBtn.onclick = () => {
+      closeListingModal();
+      selectPlace(x.dep, x.city, x.sector);
+      document.getElementById('gxMap').scrollIntoView({ behavior, block: 'center' });
+    };
+  }
   const delBtn = document.getElementById('delListingBtn');
   if (delBtn) {
     delBtn.onclick = () => {
       savedListings = savedListings.filter(v => v.id !== x.id);
       const ok = persistListings();
       closeListingModal();
-      renderListings();
+      selectPlace();
       if (ok) showToast('Publicación local eliminada.');
     };
   }
-
-  const lm = document.getElementById('listing-modal');
-  if (window.openModalDialog) window.openModalDialog(lm);
-  else { lm.classList.remove('hidden'); lm.classList.add('flex'); }
+  openModalDialog(document.getElementById('listing-modal'));
 }
 
-function closeListingModal() {
-  const lm = document.getElementById('listing-modal');
-  if (window.closeModalDialog) window.closeModalDialog(lm);
-  else { lm.classList.add('hidden'); lm.classList.remove('flex'); }
-}
-window.closeListingModal = closeListingModal;
+document.getElementById('publishCity').insertAdjacentHTML('beforeend', [...new Set(Object.values(listingPlaces).map(p => p[0]))].map(dep =>
+  `<optgroup label="${esc(dep)}">${Object.keys(listingPlaces).filter(c => listingPlaces[c][0] === dep).map(c => `<option>${esc(c)}</option>`).join('')}</optgroup>`).join(''));
+
+document.addEventListener('click', e => {
+  if (e.target.closest('[data-publish]')) openModalDialog(document.getElementById('publish-modal'));
+  const listBtn = e.target.closest('[data-listing]');
+  if (listBtn) openListingModal(listBtn.dataset.listing);
+  const goBtn = e.target.closest('[data-go]');
+  if (goBtn) selectPlace(...JSON.parse(goBtn.dataset.go));
+  const typeBtn = e.target.closest('#gxTypes [data-type]');
+  if (typeBtn) {
+    filters.type = typeBtn.dataset.type;
+    renderListings();
+  }
+});
+
+document.getElementById('gxText').addEventListener('input', e => {
+  filters.text = e.target.value.trim();
+  renderListings();
+});
+document.getElementById('gxPrice').addEventListener('change', e => {
+  filters.price = e.target.value;
+  renderListings();
+});
+document.getElementById('gxClear').addEventListener('click', () => {
+  resetFilters();
+  selectPlace();
+});
 
 document.getElementById('publishForm').addEventListener('submit', e => {
   e.preventDefault();
   const fd = new FormData(e.currentTarget);
+  const text = name => String(fd.get(name) || '').trim();
   const item = {
     id: 'p' + Date.now(),
-    name: String(fd.get('name') || '').trim(),
-    type: String(fd.get('type') || 'Casa'),
-    location: String(fd.get('location') || '').trim(),
+    name: text('name'),
+    type: text('type') || 'Casa',
+    city: text('city'),
+    sector: text('sector'),
     price: Number(fd.get('price')),
     area: Number(fd.get('area')),
-    description: String(fd.get('description') || '').trim(),
-    demo: false
+    description: text('description')
   };
-  if (!item.name || !item.location || !Number.isFinite(item.price) || item.price <= 0 || !Number.isFinite(item.area) || item.area <= 0) {
+  if (!item.name || !item.sector || !Object.hasOwn(listingPlaces, item.city) || !(item.price > 0) || !(item.area > 0) || !Number.isFinite(item.price + item.area)) {
     showToast('Completa todos los campos requeridos con valores válidos.');
     return;
   }
@@ -233,11 +271,8 @@ document.getElementById('publishForm').addEventListener('submit', e => {
   const persisted = persistListings();
   e.currentTarget.reset();
   closePublishModal();
-  marketFilter = 'Todos';
-  marketLocation = '';
-  marketPrice = 'all';
-  document.getElementById('quickSearch').reset();
-  renderListings();
+  resetFilters();
+  selectPlace(listingPlaces[item.city][0], item.city);
   if (persisted) showToast('Propiedad añadida al catálogo local.');
 });
 
