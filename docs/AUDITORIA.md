@@ -17,7 +17,7 @@ Si la web publicada sale de `main`, el showroom no está publicado (la configura
 | `index.html` | Estructura de la página principal (89 KB) |
 | `assets/` | Imágenes y video de la página principal |
 | `src/` | `config/`, `styles/`, `utils/`, `components/`, `services/` de la página principal |
-| `marketplace/` | Explorador de propiedades: `demo-listings.js` (fuente única de lugares y anuncios de ejemplo), `map.js` (Leaflet 1.9.4 por CDN con SRI y teselas de OpenStreetMap, carga diferida), `marketplace.js` (filtros, directorio, fichas y publicación en `localStorage`) y su hoja de estilos. El mapa no carga en `file://` porque OpenStreetMap exige origen; su servicio gratuito es para tráfico moderado |
+| `marketplace/` | Explorador de propiedades: `demo-listings.js` (fuente única de lugares y anuncios de ejemplo), `map.js` (Leaflet 1.9.4 por CDN con SRI y teselas de OpenStreetMap, carga diferida), `marketplace.js` (filtros, directorio, fichas y publicación en `localStorage`) y su hoja de estilos. El mapa no carga en `file://` porque OpenStreetMap exige origen; su servicio gratuito es para tráfico moderado. La CSP de `index.html` permite solo `unpkg.com/leaflet@1.9.4/dist/` (script y estilo) y `tile.openstreetmap.org` (imagen) |
 | `showroom/index.html` + `styles/` | Estructura y estilos del showroom |
 | `showroom/js/core/` | Estado y vistas del recorrido; caché de imágenes |
 | `showroom/js/panorama/`, `controls/`, `components/` | Motor 360°, comparación, gestos, plantilla y enlace de la página |
@@ -66,7 +66,6 @@ También: móvil horizontal, pestaña CAD a 320 px, botones pequeños, doble scr
 **No probado:** teléfono o tableta reales, Safari/iOS, Firefox (no está instalado), pantalla completa (el panel de vista previa la rechaza; el botón sí llama a la función), envío real por WhatsApp.
 
 ## 5. Pendiente
-- Ninguna de las dos páginas define política de seguridad de contenido (CSP).
 - ESLint y GitHub Actions: requieren autorización para instalar.
 - Google Fonts no permite fijar versión en su hoja CSS externa.
 - Claves de `tour.json` que ningún script lee: `category`, `compareReady`, `description`, `group`, `hasDayNight`, `spaceId`, `subtitle`, `version`. Confirmar antes de borrar.
@@ -93,3 +92,25 @@ También: móvil horizontal, pestaña CAD a 320 px, botones pequeños, doble scr
 
 **Verificado hoy:** `node tests/validar.mjs` (`OK: 226 rutas, 3 proyectos`), `http://` y `file://` (0 errores de consola/JS), 6 viewports sin desbordamientos (`320, 375, 768, 812×375, 1280, 1920`), `small32 = 0`, flujos de marketplace, contacto, modales, `prefers-reduced-motion`, banner offline, ciclo diferido 3D (`Recorrido` → `3D` → `Recorrido` → `BIM`), cambio responsive de `srcset`/`sizes` en `cerro` → `charta` → `ruitoque` → `cerro` y `?project=charta&embed=1`.
 **No re-ejecutado hoy:** `tests/prueba-recorrido.js` (excede 25 s bajo SwiftShader software), `tests/huella-3d.js` (18 vistas 3D bajo SwiftShader), dispositivos físicos, Safari/iOS y Firefox.
+
+## 7. Monitoreo QA y endurecimiento de ciberseguridad (2026-12-31)
+- **Baseline detectado antes de endurecer:**
+  - `index.html` (37 handlers inline), `showroom/index.html` (1 `onload` inline) y `marketplace/marketplace.js` (1 `onclick` inline + 2 `.onclick =`) carecían de `<meta http-equiv="Content-Security-Policy">` y `<meta name="referrer">`.
+  - Un registro corrupto en `localStorage['buensitio-listings']` (`location: null`, precio/área negativos, `img: 'https://tracker.invalid/x.png'`) se renderizaba sin filtrar y provocaba `TypeError: Cannot read properties of null (reading 'toLocaleLowerCase')` al filtrar.
+  - En `showroom/js/components/page.js`, un `postMessage` desde la misma ventana cuando estaba abierto fuera de un iframe (`window.parent === window.self`) era aceptado (detectado por la nueva suite automatizada).
+- **Endurecimiento aplicado (integrado sobre `origin/main` `c56a064`):**
+  - Eliminados el 100 % de `onclick`/`onload` inline en `index.html`, `showroom/index.html` y `marketplace/marketplace.js`, migrados a delegación `data-*`, `data-async-stylesheet` y `addEventListener`.
+  - Activada `<meta http-equiv="Content-Security-Policy">` con `script-src 'self'` (sin `'unsafe-inline'` ni `'unsafe-eval'`) y `<meta name="referrer" content="strict-origin-when-cross-origin">` en ambas páginas.
+  - Añadidas utilidades `clampText` e `isSafeAssetUrl` en `src/utils/helpers.js`; aplicadas en `modals.js` (`openLightbox`, `openLegalModal` con `hasOwnProperty`), `portfolio.js` (`swapProjectImage`) y `marketplace.js`.
+  - `marketplace/marketplace.js`: esquema estricto `sanitizeListing`, tipos permitidos, cotas `price` (`1..50 000 000 000`) y `area` (`1..1 000 000`), techo de `25` propiedades locales, saneado y reescritura al iniciar, prevención de doble envío (`1,5 s`).
+  - `src/services/contact.js`: `clampText`, listas blancas explícitas para `profile`/`land`, `maxlength` en HTML y `rel="noopener noreferrer"` (también en los 3 enlaces externos `wa.me`).
+  - `showroom/js/components/page.js`: bloquea `postMessage` cuando `window.parent === window.self`.
+  - `robots.txt` (`Disallow: /docs/`, `Disallow: /tests/`), `.gitignore` endurecido (`.env`, `.env.*`, `*.pem`, `*.key`, `*.p12`, `secrets/`, `node_modules/`, `dist/`), guía `docs/LANZAMIENTO_SEO.md`, `<h3 id="legal-title">Información legal</h3>` y reglas permanentes en `AGENTS.md` (conservando la política `Limpieza permanente` de `c56a064`).
+- **Guardas y monitoreo permanentes creados:**
+  - `tests/validar.mjs`: ampliado con chequeos estáticos de handlers inline, CSP/`referrer`, `rel="noopener noreferrer"`, `transition-all`, patrones de secretos y `robots.txt`.
+  - `tests/monitoreo_qa_seguridad.py`: 12 pruebas automatizadas de usuario real + seguridad defensiva (Playwright sobre `http://` y `file://`, CSP efectiva, `localStorage` hostil, manipulación de formularios, `postMessage`/parámetros hostiles en showroom, 6 viewports responsive y modo offline).
+- **Lighthouse medido en la pasada previa sobre `fb9dbb4` (tras endurecer CSP):**
+  - `index.html` Móvil: Perf **98**, A11y **100**, BP **100**, SEO **100** | FCP `1,8 s`, LCP `1,8 s`, TBT `0 ms`, CLS `0,055` | `console_errs=0`, `csp_xss_score=1`.
+  - `index.html` Escritorio: Perf **100**, A11y **100**, BP **100**, SEO **100** | FCP `0,4 s`, LCP `0,7 s`, TBT `0 ms`, CLS `0,026` | `console_errs=0`, `csp_xss_score=1`.
+  - `showroom/` Móvil: Perf **99**, A11y **100**, BP **100**, SEO **100** | FCP `1,1 s`, LCP `2,3 s`, TBT `20 ms`, CLS `0,01` | `console_errs=0`, `csp_xss_score=1`.
+  - `showroom/` Escritorio: Perf **100**, A11y **100**, BP **100**, SEO **100** | FCP `0,3 s`, LCP `0,6 s`, TBT `0 ms`, CLS `0,001` | `console_errs=0`, `csp_xss_score=1`.

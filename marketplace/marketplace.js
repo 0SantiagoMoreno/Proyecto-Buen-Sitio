@@ -8,18 +8,37 @@ const MKT_ICONS = {
 const NO_IMG_HTML = `<div class="w-full h-full flex flex-col items-center justify-center bg-graphite text-neutral-400">${MKT_ICONS.image}<span class="font-mono text-xs">Sin fotografía</span></div>`;
 const LISTING_TYPES = ['Todos', 'Casa', 'Apartamento', 'Cabaña', 'Lote', 'Por construir'];
 const PLACE_LEVELS = ['dep', 'city', 'sector'];
+const ALLOWED_TYPES = new Set(LISTING_TYPES.slice(1));
+const MAX_SAVED_LISTINGS = 25;
+const MAX_PRICE = 50_000_000_000;
+const MAX_AREA = 1_000_000;
+const MAX_NAME_LEN = 80;
+const MAX_LOCATION_LEN = 80;
+const MAX_DESC_LEN = 320;
+const LISTING_ID_RE = /^[a-zA-Z0-9_-]{1,32}$/;
 // La foto de un proyecto por construir muestra una casa que no se vende con el terreno
 const photoNote = x => x.type === 'Por construir' && x.img ? '<span class="gx-note">Casa de referencia, no incluida</span>' : '';
 
+// Frontera de todo anuncio local (formulario y almacenamiento): lista blanca, rangos y longitudes
+function sanitizeListing(raw) {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
+  const name = clampText(raw.name, MAX_NAME_LEN);
+  // Los registros anteriores al mapa solo guardaban «location»
+  const city = clampText(raw.city ?? raw.location, MAX_LOCATION_LEN);
+  const type = String(raw.type || '');
+  const price = Math.round(Number(raw.price));
+  const area = Math.round(Number(raw.area));
+  if (!name || !city || !ALLOWED_TYPES.has(type)) return null;
+  if (!(price >= 1 && price <= MAX_PRICE) || !(area >= 1 && area <= MAX_AREA)) return null;
+  const rawId = typeof raw.id === 'string' ? raw.id.trim() : '';
+  const id = LISTING_ID_RE.test(rawId) ? rawId : 'p' + Date.now() + Math.floor(Math.random() * 1000);
+  return { id, name, type, city, sector: clampText(raw.sector, MAX_LOCATION_LEN), price, area, description: clampText(raw.description, MAX_DESC_LEN) };
+}
+
 let savedListings = [];
 let storageWarned = false;
-try {
-  const parsed = JSON.parse(localStorage.getItem('buensitio-listings') || '[]');
-  // Un registro dañado (nulo o sin nombre o ubicación) no debe dejar el catálogo vacío
-  if (Array.isArray(parsed)) savedListings = parsed.filter(x => x && typeof x.name === 'string' && typeof (x.city ?? x.location) === 'string');
-} catch {
-  storageWarned = true;
-}
+let lastPublishSignature = '';
+let lastPublishAt = 0;
 
 function persistListings() {
   try {
@@ -31,15 +50,26 @@ function persistListings() {
   }
 }
 
+try {
+  const rawText = localStorage.getItem('buensitio-listings');
+  if (rawText) {
+    const parsed = JSON.parse(rawText);
+    if (Array.isArray(parsed)) savedListings = parsed.map(sanitizeListing).filter(Boolean).slice(0, MAX_SAVED_LISTINGS);
+    if (JSON.stringify(savedListings) !== rawText) persistListings();
+  }
+} catch {
+  storageWarned = true;
+}
+
 // Departamento y coordenadas salen del catálogo de lugares, nunca de lo guardado en el navegador
 function locateListing(x, demo) {
   const place = Object.hasOwn(listingPlaces, x.city) ? listingPlaces[x.city] : null;
-  const sector = typeof x.sector === 'string' && x.sector ? x.sector : 'Sin sector';
-  if (!place) return { ...x, demo, dep: 'Sin ubicar', city: String(x.city ?? x.location), sector, lat: null, lng: null };
+  const sector = x.sector || 'Sin sector';
+  if (!place) return { ...x, demo, dep: 'Sin ubicar', sector, lat: null, lng: null };
   const [dep, lat, lng] = place;
   return { ...x, demo, dep, sector, lat: demo ? x.lat : lat, lng: demo ? x.lng : lng };
 }
-const allListings = () => [...savedListings.map(x => locateListing({ ...x, img: undefined }, false)), ...demoListings.map(x => locateListing(x, true))];
+const allListings = () => [...savedListings.map(x => locateListing(x, false)), ...demoListings.map(x => locateListing(x, true))];
 
 const selection = { dep: null, city: null, sector: null };
 const filters = { type: 'Todos', price: 'all', text: '' };
@@ -172,7 +202,7 @@ function openListingModal(id) {
           <h3 class="text-2xl font-semibold text-white mt-1">${esc(x.name)}</h3>
           <p class="font-mono text-xs text-neutral-400 mt-1">${[x.dep, x.city, x.sector].map(esc).join(' › ')}</p>
         </div>
-        <button type="button" onclick="closeListingModal()" aria-label="Cerrar" class="w-9 h-9 rounded-full bg-graphite text-neutral-300 hover:text-white flex items-center justify-center shrink-0">${MKT_ICONS.x}</button>
+        <button type="button" data-close-modal="listing" aria-label="Cerrar" class="w-9 h-9 rounded-full bg-graphite text-neutral-300 hover:text-white flex items-center justify-center shrink-0">${MKT_ICONS.x}</button>
       </div>
       ${x.img ? `<img src="${esc(x.img)}" alt="${esc(x.name)}" width="1280" height="720" decoding="async">` : ''}
       ${photoNote(x)}
@@ -193,29 +223,29 @@ function openListingModal(id) {
   if (modalImg) modalImg.addEventListener('error', () => modalImg.remove(), { once: true });
   const behavior = prefersReducedMotion() ? 'auto' : 'smooth';
 
-  document.getElementById('askListingBtn').onclick = () => {
+  document.getElementById('askListingBtn').addEventListener('click', () => {
     closeListingModal();
-    document.getElementById('c-message').value = `Me interesa información sobre la propiedad: ${x.name} (${x.sector}, ${x.city}, ${x.area} m²).`;
+    document.getElementById('c-message').value = `Me interesa información sobre la propiedad: ${x.name} (${x.sector}, ${x.city}, ${x.area} m²).`.slice(0, 800);
     document.getElementById('contacto').scrollIntoView({ behavior });
     document.getElementById('c-name').focus();
-  };
+  });
   const locateBtn = document.getElementById('locateListingBtn');
   if (locateBtn) {
-    locateBtn.onclick = () => {
+    locateBtn.addEventListener('click', () => {
       closeListingModal();
       selectPlace(x.dep, x.city, x.sector);
       document.getElementById('gxMap').scrollIntoView({ behavior, block: 'center' });
-    };
+    });
   }
   const delBtn = document.getElementById('delListingBtn');
   if (delBtn) {
-    delBtn.onclick = () => {
+    delBtn.addEventListener('click', () => {
       savedListings = savedListings.filter(v => v.id !== x.id);
       const ok = persistListings();
       closeListingModal();
       selectPlace();
       if (ok) showToast('Publicación local eliminada.');
-    };
+    });
   }
   openModalDialog(document.getElementById('listing-modal'));
 }
@@ -231,17 +261,17 @@ document.addEventListener('click', e => {
   if (goBtn) selectPlace(...JSON.parse(goBtn.dataset.go));
   const typeBtn = e.target.closest('#gxTypes [data-type]');
   if (typeBtn) {
-    filters.type = typeBtn.dataset.type;
+    filters.type = LISTING_TYPES.includes(typeBtn.dataset.type) ? typeBtn.dataset.type : 'Todos';
     renderListings();
   }
 });
 
 document.getElementById('gxText').addEventListener('input', e => {
-  filters.text = e.target.value.trim();
+  filters.text = clampText(e.target.value, MAX_LOCATION_LEN);
   renderListings();
 });
 document.getElementById('gxPrice').addEventListener('change', e => {
-  filters.price = e.target.value;
+  filters.price = Number(e.target.value) > 0 ? e.target.value : 'all';
   renderListings();
 });
 document.getElementById('gxClear').addEventListener('click', () => {
@@ -251,22 +281,20 @@ document.getElementById('gxClear').addEventListener('click', () => {
 
 document.getElementById('publishForm').addEventListener('submit', e => {
   e.preventDefault();
-  const fd = new FormData(e.currentTarget);
-  const text = name => String(fd.get(name) || '').trim();
-  const item = {
-    id: 'p' + Date.now(),
-    name: text('name'),
-    type: text('type') || 'Casa',
-    city: text('city'),
-    sector: text('sector'),
-    price: Number(fd.get('price')),
-    area: Number(fd.get('area')),
-    description: text('description')
-  };
-  if (!item.name || !item.sector || !Object.hasOwn(listingPlaces, item.city) || !(item.price > 0) || !(item.area > 0) || !Number.isFinite(item.price + item.area)) {
-    showToast('Completa todos los campos requeridos con valores válidos.');
+  if (savedListings.length >= MAX_SAVED_LISTINGS) {
+    showToast(`Alcanzaste el límite de ${MAX_SAVED_LISTINGS} propiedades locales de prueba. Elimina una para agregar otra.`);
     return;
   }
+  const item = sanitizeListing({ ...Object.fromEntries(new FormData(e.currentTarget)), id: 'p' + Date.now() });
+  if (!item || !item.sector || !Object.hasOwn(listingPlaces, item.city)) {
+    showToast('Completa los campos con valores válidos (tipo permitido, precio y área positivos dentro del rango).');
+    return;
+  }
+  const signature = JSON.stringify({ ...item, id: '' });
+  if (signature === lastPublishSignature && Date.now() - lastPublishAt < 1500) return;
+  lastPublishSignature = signature;
+  lastPublishAt = Date.now();
+
   savedListings.unshift(item);
   const persisted = persistListings();
   e.currentTarget.reset();

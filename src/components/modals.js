@@ -31,6 +31,7 @@ function closeModalDialog(modal) {
 window.closeModalDialog = closeModalDialog;
 
 function openLightbox(src, caption) {
+  if (typeof window.isSafeAssetUrl === 'function' && !window.isSafeAssetUrl(src)) return;
   document.getElementById('lightbox-img').src = src;
   document.getElementById('lightbox-caption').textContent = caption || 'Buen Sitio Arquitectura';
   openModalDialog(document.getElementById('lightbox'));
@@ -53,6 +54,7 @@ const legalCopy = {
   }
 };
 function openLegalModal(type) {
+  if (!Object.prototype.hasOwnProperty.call(legalCopy, type)) return;
   document.getElementById('legal-title').textContent = legalCopy[type].title;
   document.getElementById('legal-body').textContent = legalCopy[type].body;
   openModalDialog(document.getElementById('legal-modal'));
@@ -64,11 +66,41 @@ function closeLegalModal() {
 }
 window.closeLegalModal = closeLegalModal;
 
+const modalClosers = {
+  lightbox: closeLightbox,
+  legal: closeLegalModal,
+  publish: () => { if (window.closePublishModal) window.closePublishModal(); },
+  listing: () => { if (window.closeListingModal) window.closeListingModal(); }
+};
+
+document.addEventListener('click', e => {
+  const lbSrcBtn = e.target.closest('[data-lightbox-src]');
+  if (lbSrcBtn) {
+    openLightbox(lbSrcBtn.dataset.lightboxSrc, lbSrcBtn.dataset.lightboxCaption);
+    return;
+  }
+  const lbTargetBtn = e.target.closest('[data-lightbox-target]');
+  if (lbTargetBtn) {
+    const targetImg = document.getElementById(lbTargetBtn.dataset.lightboxTarget);
+    if (targetImg) openLightbox(targetImg.getAttribute('src') || targetImg.src, lbTargetBtn.dataset.lightboxCaption);
+    return;
+  }
+  const legalBtn = e.target.closest('[data-legal-modal]');
+  if (legalBtn) {
+    openLegalModal(legalBtn.dataset.legalModal);
+    return;
+  }
+  const closeBtn = e.target.closest('[data-close-modal]');
+  if (closeBtn && Object.prototype.hasOwnProperty.call(modalClosers, closeBtn.dataset.closeModal)) {
+    modalClosers[closeBtn.dataset.closeModal]();
+  }
+});
+
 [
   ['lightbox', closeLightbox],
   ['legal-modal', closeLegalModal],
-  ['publish-modal', () => { if (window.closePublishModal) window.closePublishModal(); }],
-  ['listing-modal', () => { if (window.closeListingModal) window.closeListingModal(); }]
+  ['publish-modal', modalClosers.publish],
+  ['listing-modal', modalClosers.listing]
 ].forEach(([id, closeFn]) => {
   const el = document.getElementById(id);
   if (el) el.addEventListener('click', e => { if (e.target === el) closeFn(); });

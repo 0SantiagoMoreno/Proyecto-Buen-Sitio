@@ -1,6 +1,14 @@
 /* Buen Sitio — página del showroom: proyecto, pestañas, día/noche y enlaces */
 (function () {
   'use strict';
+  document.querySelectorAll('link[data-async-stylesheet]').forEach(link => {
+    const activate = () => { link.media = 'all'; };
+    if (link.sheet) activate();
+    else {
+      link.addEventListener('load', activate, { once: true });
+      link.addEventListener('error', activate, { once: true });
+    }
+  });
   const data = window.__SHOWROOM_DATA__;
   let currentTab = 'Recorrido';
   let currentProject = 'cerro';
@@ -218,7 +226,7 @@
   }
 
   window.addEventListener('message', function (e) {
-    if (e.source !== window.parent || e.origin !== window.location.origin) return;
+    if (window.parent === window.self || e.source !== window.parent || e.origin !== window.location.origin) return;
     if (!e.data || e.data.type !== 'buensitio:selectProject') return;
     const target = String(e.data.project || '').toLowerCase();
     if (isProject(target)) selectProject(target);

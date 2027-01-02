@@ -24,7 +24,7 @@ function createListingsMap({ el, stateEl, onSelect, onOpen }) {
     stateEl.innerHTML = `<span>${esc(message)} El directorio y las fichas siguen disponibles.</span>`;
     if (!retry) return;
     const button = Object.assign(document.createElement('button'), { type: 'button', className: 'gx-btn', textContent: 'Reintentar' });
-    button.onclick = () => { showLoading(); retry(); };
+    button.addEventListener('click', () => { showLoading(); retry(); });
     stateEl.append(button);
   }
 
@@ -102,12 +102,12 @@ function createListingsMap({ el, stateEl, onSelect, onOpen }) {
     if (location.protocol === 'file:') return showError('El mapa necesita abrir el sitio desde internet o desde un servidor local.');
     const style = Object.assign(document.createElement('link'), { rel: 'stylesheet', href: `${LEAFLET_URL}css`, integrity: 'sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=', crossOrigin: '' });
     const script = Object.assign(document.createElement('script'), { src: `${LEAFLET_URL}js`, integrity: 'sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=', crossOrigin: '' });
-    script.onload = start;
-    script.onerror = () => {
+    script.addEventListener('load', start);
+    script.addEventListener('error', () => {
       style.remove();
       script.remove();
       showError('No se pudo cargar el mapa. Revisa tu conexión.', load);
-    };
+    });
     document.head.append(style, script);
   }
 
