@@ -48,5 +48,64 @@ for (const { files, base } of sources) {
   }
 }
 
+// 4) Guardas permanentes de seguridad, CSP, enlaces externos, animaciones y SEO
+for (const htmlFile of ['index.html', 'showroom/index.html']) {
+  const html = read(htmlFile);
+  if (/\bon(?:click|load|error|change|submit)\s*=/i.test(html)) {
+    errors.push(`${htmlFile}: contiene handlers inline prohibidos (onclick/onload/...)`);
+  }
+  const cspMatch = html.match(/<meta\s+http-equiv=["']Content-Security-Policy["']\s+content=(?:"([^"]+)"|'([^']+)')/i);
+  if (!cspMatch) {
+    errors.push(`${htmlFile}: falta <meta http-equiv="Content-Security-Policy">`);
+  } else {
+    const csp = cspMatch[1] || cspMatch[2];
+    if (/frame-ancestors/i.test(csp)) errors.push(`${htmlFile}: frame-ancestors no es válido dentro de <meta> CSP`);
+    const scriptSrc = csp.match(/script-src\s+([^;]+)/i);
+    if (!scriptSrc || /'unsafe-inline'|'unsafe-eval'/i.test(scriptSrc[1])) {
+      errors.push(`${htmlFile}: script-src debe evitar 'unsafe-inline' y 'unsafe-eval'`);
+    }
+  }
+  if (!/<meta\s+name=["']referrer["']/i.test(html)) {
+    errors.push(`${htmlFile}: falta <meta name="referrer">`);
+  }
+  for (const [tag] of html.matchAll(/<a\b[^>]*target=["']_blank["'][^>]*>/gi)) {
+    const rel = tag.match(/rel=["']([^"']+)["']/i);
+    if (!rel || !/\bnoopener\b/i.test(rel[1]) || !/\bnoreferrer\b/i.test(rel[1])) {
+      errors.push(`${htmlFile}: enlace target="_blank" sin rel="noopener noreferrer"`);
+    }
+  }
+}
+
+for (const jsFile of walk('marketplace').filter(f => f.endsWith('.js'))) {
+  if (/\bon(?:click|load|error|change|submit)\s*=/i.test(read(jsFile))) {
+    errors.push(`${jsFile}: contiene handlers inline prohibidos`);
+  }
+}
+
+const allCheckedFiles = ['index.html', 'showroom/index.html', ...walk('src'), ...walk('marketplace'), ...walk('showroom/js'), ...walk('showroom/styles')];
+const secretPatterns = [
+  /ghp_[A-Za-z0-9]{30,}/,
+  /github_pat_[A-Za-z0-9_]{20,}/,
+  /AIza[0-9A-Za-z_-]{35}/,
+  /sk-[A-Za-z0-9]{20,}/,
+  /AKIA[0-9A-Z]{16}/,
+  /BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY/
+];
+for (const file of allCheckedFiles) {
+  const txt = read(file);
+  if (/\btransition-all\b/.test(txt)) errors.push(`${file}: contiene transition-all prohibido`);
+  for (const re of secretPatterns) {
+    if (re.test(txt)) errors.push(`${file}: posible secreto detectado (${re.source})`);
+  }
+}
+
+if (!existsSync(join(root, 'robots.txt'))) {
+  errors.push('robots.txt no existe');
+} else {
+  const robots = read('robots.txt');
+  if (!/^Sitemap:\s*https:\/\//m.test(robots)) errors.push('robots.txt: falta directiva Sitemap');
+  if (!/^Disallow:\s*\/docs\//m.test(robots)) errors.push('robots.txt: falta Disallow: /docs/');
+}
+
 console.log(errors.length ? errors.join('\n') : `OK: ${checked} rutas, ${Object.keys(data.projects).length} proyectos`);
 process.exitCode = errors.length ? 1 : 0;

@@ -61,3 +61,8 @@ function jumpToStudio(modelKey) {
   document.getElementById('estudio').scrollIntoView({ behavior });
 }
 window.jumpToStudio = jumpToStudio;
+
+document.addEventListener('click', e => {
+  const btn = e.target.closest('[data-jump-studio]');
+  if (btn) jumpToStudio(btn.dataset.jumpStudio);
+});

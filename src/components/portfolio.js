@@ -6,6 +6,8 @@
 // -----------------------------------------------------------------
 function swapProjectImage(targetImgId, src, btn) {
   const target = document.getElementById(targetImgId);
+  if (!target || !btn) return;
+  if (typeof window.isSafeAssetUrl === 'function' && !window.isSafeAssetUrl(src)) return;
   const resolved = src;
   if (typeof window.prefersReducedMotion === 'function' && window.prefersReducedMotion()) {
     target.src = resolved;
@@ -22,6 +24,12 @@ function swapProjectImage(targetImgId, src, btn) {
   btn.classList.remove('opacity-60');
 }
 window.swapProjectImage = swapProjectImage;
+
+document.addEventListener('click', e => {
+  const btn = e.target.closest('[data-swap-target][data-swap-src]');
+  if (!btn) return;
+  swapProjectImage(btn.dataset.swapTarget, btn.dataset.swapSrc, btn);
+});
 
 document.querySelectorAll('.filter-btn').forEach(btn => {
   btn.addEventListener('click', () => {

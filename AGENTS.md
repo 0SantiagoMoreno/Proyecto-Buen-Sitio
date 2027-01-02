@@ -102,8 +102,15 @@ No basta con que una funcionalidad funcione: debe cumplir estándares modernos d
 - Implementar cuando corresponda: metadatos descriptivos, Open Graph, títulos únicos y claros, HTML semántico, `sitemap.xml`, `robots.txt`, datos estructurados (JSON-LD) fieles al contenido real, favicon y URLs coherentes.
 
 ## Seguridad
-- Sin claves, tokens ni secretos en el repositorio.
-- Validar toda entrada externa (URL, mensajes, formularios, `localStorage`) y escapar lo que vaya a `innerHTML`.
+- Sin claves, tokens ni secretos en el repositorio ni en el historial (`.gitignore` excluye `.env`, `.env.*`, `*.pem`, `*.key`, `*.p12`, `secrets/`).
+- **CSP estricta y sin código inline:** `index.html` y `showroom/index.html` mantienen `<meta http-equiv="Content-Security-Policy">` con `script-src 'self'` y `<meta name="referrer" content="strict-origin-when-cross-origin">`. Prohibido usar atributos `onclick`/`onload`/`onerror`/`onchange`/`onsubmit` inline (usar delegación `data-*` y `addEventListener`).
+- **Validación en fronteras (las 12 puertas aplicadas):**
+  - Validar y acotar toda entrada externa (URL, `postMessage` con verificación de `window.parent !== window.self`, `source` + `origin`, formularios, `localStorage`) con listas blancas explícitas, rangos numéricos positivos y límites de longitud/cantidad (`clampText`, `sanitizeListing`).
+  - Validar rutas de imagen/recursos con `isSafeAssetUrl` (sin `javascript:`, `data:`, `vbscript:`, `//`, `..` ni orígenes externos no autorizados).
+  - Escapar todo contenido que entre a `innerHTML` (`esc`).
+  - Nunca confiar en botones ocultos ni en la validación HTML (`maxlength`/`min`/`max`) como frontera de seguridad: repetirla siempre en JS (y en servidor si en el futuro existe backend).
+  - Enlaces externos con `target="_blank"` llevan siempre `rel="noopener noreferrer"`.
+  - Si se incorpora backend en el futuro: control de acceso/propiedad por recurso (anti-IDOR), cálculo de precios en servidor, idempotencia, rate limiting y validación de contenido real en subidas de archivos.
 
 ## Git
 - No hacer force push, borrar ramas, fusionar ni publicar sin autorización.
@@ -123,8 +130,8 @@ Cero código muerto, duplicados injustificados y archivos innecesarios. Antes de
 - Una tarea no está terminada si deja desorden.
 
 ## Antes de decir «listo» (Verificación profesional)
-1. Ejecutar `node tests/validar.mjs` y `git diff --check`.
-2. Abrir el sitio en un servidor local y verificar con Lighthouse y DevTools del navegador: rendimiento (LCP, INP, CLS), accesibilidad, buenas prácticas, SEO, consumo de memoria, errores de consola, solicitudes fallidas y recursos innecesarios.
+1. Ejecutar `node tests/validar.mjs`, `python3 tests/monitoreo_qa_seguridad.py` y `git diff --check`.
+2. Abrir el sitio en un servidor local y verificar con Lighthouse y DevTools del navegador: rendimiento (LCP, INP, CLS), accesibilidad, buenas prácticas, SEO, consumo de memoria, errores de consola, violaciones CSP, solicitudes fallidas y recursos innecesarios.
 3. Probar lo afectado en escritorio y móvil (y sus estados Loading/Success/Error/Empty/Offline/Disabled/Retry). Recorrido: `tests/prueba-recorrido.js`; maquetas: `tests/huella-3d.js`.
 4. Corregir únicamente problemas comprobados sin introducir regresiones y actualizar la documentación (`docs/AUDITORIA.md` cuando corresponda).
 

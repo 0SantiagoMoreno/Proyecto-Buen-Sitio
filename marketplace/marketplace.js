@@ -15,15 +15,50 @@ const MKT_ICONS = {
 
 const NO_IMG_HTML = `<div class="w-full h-full flex flex-col items-center justify-center bg-graphite text-neutral-400">${MKT_ICONS.image}<span class="font-mono text-xs">Sin fotografía</span></div>`;
 
+const ALLOWED_TYPES = new Set(['Casa', 'Apartamento', 'Cabaña', 'Lote']);
+const MAX_SAVED_LISTINGS = 25;
+const MIN_PRICE = 1;
+const MAX_PRICE = 50_000_000_000;
+const MIN_AREA = 1;
+const MAX_AREA = 1_000_000;
+const MAX_NAME_LEN = 80;
+const MAX_LOCATION_LEN = 80;
+const MAX_DESC_LEN = 320;
+const LISTING_ID_RE = /^[a-zA-Z0-9_-]{1,32}$/;
+
+function sanitizeListing(raw) {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
+  const cleanText = typeof window.clampText === 'function' ? window.clampText : (v, n) => String(v ?? '').trim().slice(0, n);
+  const name = cleanText(raw.name, MAX_NAME_LEN);
+  const location = cleanText(raw.location, MAX_LOCATION_LEN);
+  const type = String(raw.type || '');
+  const price = Number(raw.price);
+  const area = Number(raw.area);
+  if (!name || !location || !ALLOWED_TYPES.has(type)) return null;
+  if (!Number.isFinite(price) || price < MIN_PRICE || price > MAX_PRICE) return null;
+  if (!Number.isFinite(area) || area < MIN_AREA || area > MAX_AREA) return null;
+  const rawId = typeof raw.id === 'string' ? raw.id.trim() : '';
+  const id = LISTING_ID_RE.test(rawId) ? rawId : ('p' + Date.now() + Math.floor(Math.random() * 1000));
+  const safeImg = (typeof raw.img === 'string' && typeof window.isSafeAssetUrl === 'function' && window.isSafeAssetUrl(raw.img))
+    ? raw.img.trim()
+    : '';
+  return {
+    id,
+    name,
+    type,
+    location,
+    price: Math.round(price),
+    area: Math.round(area),
+    description: cleanText(raw.description, MAX_DESC_LEN),
+    img: safeImg,
+    demo: false
+  };
+}
+
 let savedListings = [];
 let storageWarned = false;
-try {
-  const parsed = JSON.parse(localStorage.getItem('buensitio-listings') || '[]');
-  // Un registro dañado (nulo o sin nombre o ubicación) no debe dejar el catálogo vacío
-  if (Array.isArray(parsed)) savedListings = parsed.filter(x => x && typeof x.name === 'string' && typeof x.location === 'string');
-} catch {
-  storageWarned = true;
-}
+let lastPublishSignature = '';
+let lastPublishAt = 0;
 
 function persistListings() {
   try {
@@ -35,6 +70,24 @@ function persistListings() {
   }
 }
 
+try {
+  const rawText = localStorage.getItem('buensitio-listings');
+  if (rawText) {
+    const parsed = JSON.parse(rawText);
+    if (Array.isArray(parsed)) {
+      const cleaned = parsed.map(sanitizeListing).filter(Boolean).slice(0, MAX_SAVED_LISTINGS);
+      savedListings = cleaned;
+      if (cleaned.length !== parsed.length || JSON.stringify(cleaned) !== rawText) {
+        persistListings();
+      }
+    } else {
+      persistListings();
+    }
+  }
+} catch {
+  storageWarned = true;
+}
+
 let marketFilter = 'Todos';
 let marketLocation = '';
 let marketPrice = 'all';
@@ -42,7 +95,7 @@ let marketPrice = 'all';
 function renderListings() {
   const rows = [...savedListings, ...demoListings].filter(x => {
     const typeOk = marketFilter === 'Todos' || x.type === marketFilter;
-    const locOk = !marketLocation || x.location.toLocaleLowerCase().includes(marketLocation.toLocaleLowerCase());
+    const locOk = !marketLocation || String(x.location || '').toLocaleLowerCase().includes(marketLocation.toLocaleLowerCase());
     const priceOk = marketPrice === 'all' || x.price <= Number(marketPrice) * 1e6;
     return typeOk && locOk && priceOk;
   });
@@ -76,12 +129,13 @@ function renderListings() {
   }
 
   grid.innerHTML = rows.map(x => {
-    const imgHtml = x.img
-      ? `<img src="${esc(x.img)}" alt="${esc(x.name)}" width="1280" height="720" loading="lazy" decoding="async" data-market-img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-fluid">`
+    const imgUrl = (x.img && (typeof window.isSafeAssetUrl !== 'function' || window.isSafeAssetUrl(x.img))) ? x.img : '';
+    const imgHtml = imgUrl
+      ? `<img src="${esc(imgUrl)}" alt="${esc(x.name)}" width="1280" height="720" loading="lazy" decoding="async" data-market-img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-fluid">`
       : NO_IMG_HTML;
     return `
       <article class="group rounded-2xl bg-charcoal border border-white/10 p-2 flex flex-col transition-[border-color,transform] duration-300 ease-fluid hover:border-white/25">
-        <div class="relative rounded-lg overflow-hidden aspect-[16/10] bg-obsidian ${x.img ? 'bs-skeleton' : ''}">
+        <div class="relative rounded-lg overflow-hidden aspect-[16/10] bg-obsidian ${imgUrl ? 'bs-skeleton' : ''}">
           ${imgHtml}
           <span class="absolute top-3 left-3 rounded-full bg-obsidian/80 backdrop-blur-md border border-white/15 px-2.5 py-0.5 font-mono text-xs text-white">${esc(x.type)}</span>
         </div>
@@ -106,7 +160,12 @@ function renderListings() {
     img.addEventListener('error', () => {
       clearSkel();
       const box = img.parentElement;
-      if (box) img.replaceWith(Object.assign(document.createElement('div'), { className: 'w-full h-full flex flex-col items-center justify-center bg-graphite text-neutral-400', innerHTML: `${MKT_ICONS.image}<span class="font-mono text-xs">Sin fotografía</span>` }));
+      if (box) {
+        const fallback = document.createElement('div');
+        fallback.className = 'w-full h-full flex flex-col items-center justify-center bg-graphite text-neutral-400';
+        fallback.innerHTML = `${MKT_ICONS.image}<span class="font-mono text-xs">Sin fotografía</span>`;
+        img.replaceWith(fallback);
+      }
     }, { once: true });
   });
 }
@@ -119,9 +178,11 @@ document.querySelectorAll('.market-filter-btn').forEach(b => b.addEventListener(
 
 document.getElementById('quickSearch').addEventListener('submit', e => {
   e.preventDefault();
-  marketFilter = document.getElementById('quickType').value;
-  marketLocation = document.getElementById('quickLocation').value.trim();
-  marketPrice = document.getElementById('quickPrice').value;
+  const nextType = document.getElementById('quickType').value;
+  marketFilter = (nextType === 'Todos' || ALLOWED_TYPES.has(nextType)) ? nextType : 'Todos';
+  marketLocation = (typeof window.clampText === 'function' ? window.clampText(document.getElementById('quickLocation').value, MAX_LOCATION_LEN) : document.getElementById('quickLocation').value.trim());
+  const nextPrice = document.getElementById('quickPrice').value;
+  marketPrice = (nextPrice === 'all' || (Number.isFinite(Number(nextPrice)) && Number(nextPrice) > 0)) ? nextPrice : 'all';
   renderListings();
 });
 
@@ -154,8 +215,9 @@ function openListingModal(id) {
   const x = [...savedListings, ...demoListings].find(v => v.id === id);
   if (!x) return;
   const body = document.getElementById('listing-modal-body');
-  const imgBlock = x.img
-    ? `<img src="${esc(x.img)}" alt="${esc(x.name)}" width="1280" height="720" decoding="async" class="w-full h-52 object-cover rounded-2xl border border-white/10 mb-5">`
+  const imgUrl = (x.img && (typeof window.isSafeAssetUrl !== 'function' || window.isSafeAssetUrl(x.img))) ? x.img : '';
+  const imgBlock = imgUrl
+    ? `<img src="${esc(imgUrl)}" alt="${esc(x.name)}" width="1280" height="720" decoding="async" class="w-full h-52 object-cover rounded-2xl border border-white/10 mb-5">`
     : '';
   body.innerHTML = `
     <div class="flex items-start justify-between gap-4 mb-4">
@@ -163,7 +225,7 @@ function openListingModal(id) {
         <span class="font-mono text-xs text-accent">${esc(x.type)} · ${x.demo ? 'Ejemplo conceptual' : 'Publicación local'}</span>
         <h3 class="text-2xl font-semibold text-white mt-1">${esc(x.name)}</h3>
       </div>
-      <button type="button" onclick="closeListingModal()" aria-label="Cerrar" class="w-9 h-9 rounded-full bg-graphite text-neutral-300 hover:text-white flex items-center justify-center shrink-0">
+      <button type="button" data-close-modal="listing" aria-label="Cerrar" class="w-9 h-9 rounded-full bg-graphite text-neutral-300 hover:text-white flex items-center justify-center shrink-0">
         ${MKT_ICONS.x}
       </button>
     </div>
@@ -182,22 +244,22 @@ function openListingModal(id) {
   const modalImg = body.querySelector('img');
   if (modalImg) modalImg.addEventListener('error', () => modalImg.remove(), { once: true });
 
-  document.getElementById('askListingBtn').onclick = () => {
+  document.getElementById('askListingBtn').addEventListener('click', () => {
     closeListingModal();
-    document.getElementById('c-message').value = `Me interesa información sobre la propiedad: ${x.name} (${x.location}, ${x.area} m²).`;
+    document.getElementById('c-message').value = `Me interesa información sobre la propiedad: ${x.name} (${x.location}, ${x.area} m²).`.slice(0, 800);
     const behavior = (typeof window.prefersReducedMotion === 'function' && window.prefersReducedMotion()) ? 'auto' : 'smooth';
     document.getElementById('contacto').scrollIntoView({ behavior });
     document.getElementById('c-name').focus();
-  };
+  });
   const delBtn = document.getElementById('delListingBtn');
   if (delBtn) {
-    delBtn.onclick = () => {
+    delBtn.addEventListener('click', () => {
       savedListings = savedListings.filter(v => v.id !== x.id);
       const ok = persistListings();
       closeListingModal();
       renderListings();
       if (ok) showToast('Publicación local eliminada.');
-    };
+    });
   }
 
   const lm = document.getElementById('listing-modal');
@@ -214,21 +276,32 @@ window.closeListingModal = closeListingModal;
 
 document.getElementById('publishForm').addEventListener('submit', e => {
   e.preventDefault();
-  const fd = new FormData(e.currentTarget);
-  const item = {
-    id: 'p' + Date.now(),
-    name: String(fd.get('name') || '').trim(),
-    type: String(fd.get('type') || 'Casa'),
-    location: String(fd.get('location') || '').trim(),
-    price: Number(fd.get('price')),
-    area: Number(fd.get('area')),
-    description: String(fd.get('description') || '').trim(),
-    demo: false
-  };
-  if (!item.name || !item.location || !Number.isFinite(item.price) || item.price <= 0 || !Number.isFinite(item.area) || item.area <= 0) {
-    showToast('Completa todos los campos requeridos con valores válidos.');
+  if (savedListings.length >= MAX_SAVED_LISTINGS) {
+    showToast('Alcanzaste el límite de 25 propiedades locales de prueba. Elimina una para agregar otra.');
     return;
   }
+  const fd = new FormData(e.currentTarget);
+  const item = sanitizeListing({
+    id: 'p' + Date.now(),
+    name: fd.get('name'),
+    type: fd.get('type'),
+    location: fd.get('location'),
+    price: fd.get('price'),
+    area: fd.get('area'),
+    description: fd.get('description'),
+    img: '',
+    demo: false
+  });
+  if (!item) {
+    showToast('Completa los campos con valores válidos (tipo permitido, precio y área positivos dentro del rango).');
+    return;
+  }
+  const sig = `${item.name}|${item.type}|${item.location}|${item.price}|${item.area}`;
+  const now = Date.now();
+  if (sig === lastPublishSignature && now - lastPublishAt < 1500) return;
+  lastPublishSignature = sig;
+  lastPublishAt = now;
+
   savedListings.unshift(item);
   const persisted = persistListings();
   e.currentTarget.reset();

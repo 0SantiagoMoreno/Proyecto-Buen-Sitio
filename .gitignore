@@ -5,6 +5,16 @@ scratch/
 *.log
 *.bak
 
+# Secrets and local environments (never commit)
+.env
+.env.*
+*.pem
+*.key
+*.p12
+secrets/
+node_modules/
+dist/
+
 # QA / inspection outputs
 prerelease_qa_*
 fase*
